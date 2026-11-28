@@ -16,6 +16,8 @@ void func_0052B6A0(struct Obj *, U64, int, u32);
 int func_0052B610(struct Obj *obj) {
     U64 addr;
     int len;
+    /* initialised at declaration as in retail (two zero stores): the counter's address is
+       handed to the API before its first assignment in the loop */
     u32 count = 0;
     do {
         count = 0;
