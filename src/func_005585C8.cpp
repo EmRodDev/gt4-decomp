@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Self { char pad[0x7A0]; Self(float volume); };
+struct Self { char pad[0x7A0]; Self(float volume) __asm__("func_00557C70"); };
 struct Callback { void (*fn)(void); int zero; };
 
 extern "C" {
@@ -10,7 +10,6 @@ extern void *D_0064D258;
 extern void *D_0064D254;
 extern Self *D_00873560;
 void *func_005C1498(unsigned int);
-void func_00557C70(Self *self, float volume);
 Handle func_005782E8(int a0, int a1);
 void *func_00578B50(unsigned int mode, int c);
 void *func_00578610(void *);
