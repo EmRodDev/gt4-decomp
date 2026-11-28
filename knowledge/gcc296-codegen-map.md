@@ -1052,3 +1052,46 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - `handled = 1` written after the byte store of 1 stops cse from reusing its register.
 - gcse: a reg-reg copy is not recorded for copy propagation if its source or destination is set again later in the same basic block.
 - Open: 004BDB48 (2 off, `sw zero,0(s7)` vs spill of `count`), 00251300, 0031A6A0, 004C81D8.
+
+## 22. Second pass of 2026-11-28 (wA5 / wB5)
+
+- Sum grouping follows inline boundaries: an inline `rows(t)` returning `data + (a+b)*6` indexed `rows(t)[i].b[k]` gives `off + (data + n6)`; macros reassociate to `(off + n6) + data`. An inline `row(base, i)` with the `n*6` term inside the memory index gives retail's `n6 + (data + off)` (004BF938).
+- One shared `return -1` block: `if (p == 0 || p >= END - 1) return -1;` keeps the failure block multi-predecessor and stops `li v0,-1` being hoisted (004BC978).
+- An early `Desc *pd = &d;` is an invisible sched1 filler: reload deletes its init and rematerialises `daddu a2,sp` at each use, pushing `count = 0` one cycle down (004BDB48; same idiom as `Rec *pr = &rec` in 004BF4D0).
+- `s16 k = node->score; score = k;` with `int bestScore` gives `lh` + `sh` of one register; plain assignment gives `lhu` (004C6C90).
+- Real out-of-line ctors/dtors via `__asm__("func_XXXXXXXX")` names (ABI passes in-charge 2 itself) plus a declared copy constructor give a 16-byte BLKmode slot; fixed the s3/s4 swap in 0031ADF8 and matched 0031E830, 00319040, 0022FBE0.
+- A non-inline ctor of a temporary evaluates its argument before the temporary's address, so the address pseudo is born late.
+- A `const T &` inline parameter hides a load from cse1 (bound temporary is an addressof store): `left.get() == 0 || isNull(right.get())` with `isNull(Object *const &)` gives retail's `daddu a3,v1` copy (0031A6A0). Only the right operand through the reference works.
+- loop.c hoist order depends on the first-pass insn count: a life-1 `high` moves only while threshold (64, minus 3 per move) >= insn count. A bool accessor `it->isNull()` supplies the missing insn (002EEA88).
+- cse1 swaps `A = expr; B = A` into `B = expr; A = B` when B's last mention is later; a function-scope scratch reused after the loop keeps A canonical (00328DD0).
+- `throw()` on an earlier same-unit callee turns a branch-slot `nop` into the fallthrough insn (00328DD0).
+- `++count`, not `count++`, on a member (post-increment builds an address pseudo).
+- Open: 002F4A10 (3 off; dtor address unified with the this-copy in cse1), 004C81D8 (1 off), 004C6C90 (38 off).
+
+## 23. Third pass of 2026-11-28 (wA6 / wB6)
+
+- An `s16` return on an inline hides a recompute from cse1: the wide arm's `return count * 40` is not folded into a copy of `base` (004C81D8).
+- gcse's final copy propagation only reaches other basic blocks; a PRE-made copy and its same-block uses keep the copy register. A test gcse folds away still ends the block (002F4A10; the match needs a never-set local flag that leaves no code).
+- A set block written three times in an if / else-if chain is forwarded from the stores by cse1 (no frame reloads) and merged back by jump2; compares must use a scratch copy (004C6C90, 3 off).
+- A pass-through inline on an address (`same(&n->header)`) delays if-conversion to the ce pass and keeps `xori reg,reg,0` + `movz` (00529770, 23 off). A local without a register is computed by reload straight into the argument register and stored to its slot. A 4-byte header declared as a word-aligned union takes a 4-byte slot; `{u16,u16}` struct is BLKmode and rounds to 16.
+- An inline-constructed temporary has its address taken before the new-expression is evaluated; a pointer temp bound to `T *const &` computes it late (002B4A00). Inline ctor body order: vtable store, then fields.
+- Temp-slot sharing between types (`assign_stack_temp`) only happens under no-strict-aliasing, so two types in one 16-byte slot signals an nsa unit.
+- Unused 16-byte slots are dead by-value return slots of inline wrappers (00165390).
+- An inline accessor at every use makes each switch case reload the handle; a named reference lets gcse keep the checked value (002AD388). Conversely one named reference for a far member keeps `lui/ori; addu; lb` instead of a folded big-offset load (00165390).
+- `bool x : 8` gives the word and/or store; unsigned/int/enum `: 8` give `sb`.
+- Jump tables need the empty `case N:` labels; four labels give a compare tree.
+- Index the array, not a pointer copy: `buf[i]` keeps `daddu t0,s0` (002AD388).
+- Open: 0023E740 and 002B7310 (2 off each), 0026F0A8 (3 off), 004C6C90 (3 off), 00529770 (23 off), 0052C640 (2 off).
+
+## 24. Fourth pass of 2026-11-28 (wA7 / wB7)
+
+- A guarded call (`if (e) f(n, &x);` where cse folds the guard away) followed by a label keeps flow's `(use (const_int 0))`, lengthening the live range of every pseudo live across it by one insn; this fixed an s0/s1 priority swap (00529770).
+- A load from a union member has alias set 0, so later stores become its dependents and it issues first in sched2; `struct { u16; u16; } __attribute__((aligned(4)))` keeps the 4-byte SImode slot with a u16 alias set and ties the counts (00529770). A plain two-u16 struct is BLKmode in a 16-byte slot.
+- A 64-bit scratch (`long m = length;`) is not unified by cse (one mode per class) and shows up as a plain `daddu` copy (004C6C90).
+- `struct Node : Link, Entry` with `e = n->used ? (Entry *)n : 0` equals the inline null-checked cast (00529770).
+- Reference local vs pointer local in a loop: `ReplayCar &rc = r->cars[i];` keeps an unbiased cursor; a pointer local is strength-reduced and biases the cursor (00388E38). Block-move scratch registers are reload registers taken round-robin from the spill pool.
+- `int` accessor into a `u8` keeps `lw` + `sb`; a direct `u8 = int field` narrows to `lbu` at expand.
+- Float constants as early locals: cse1 merges per-call constant pseudos into one callee-saved register; gcse cprop undoes it only if the single set is in another block than the use. `float w = 640.0f;` before an earlier `if` gives `li.s` at each call (00342B28). Pointer locals for `base + K` arguments are placed early by sched1.
+- `spin / 2.0f` always folds to `* 0.5f`; `spin / (float)(passes - 1)` with `int passes = 3` keeps `div.s` with the constant loaded in the loop (003E0FF8). Members read through an inline `get()` get their `this` address hoisted by loop.c.
+- A const member through a ctor-`this` register survives calls in cse; at `sp+N` it is reloaded.
+- Open: 00338088 (32 off), 0039A908 (22 off), 0052C640, 0023E740, 00214D28, 002B7310 (2 off each).
