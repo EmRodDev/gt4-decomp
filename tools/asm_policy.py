@@ -14,6 +14,14 @@ Sources that predate the limit are listed in config/asm_grandfathered.txt (one a
 they are skipped by the count check until they are rewritten or moved to asm_functions.txt, and
 the list only ever shrinks.
 
+The functions in config/asm_unaligned.txt store a VU0 value to an unaligned stack slot, which the
+compiler cannot emit from C. In those only, `usd` and `usw` (one per statement) do not count towards
+MAX_ASM. The project owner approved that list; do not add to it without asking.
+
+The functions in config/asm_vu0.txt are VU0 vector code. In those only, VU0/COP2 instructions,
+MMI instructions and `usd`/`usw` (one per statement, written as named macros, everything else in C)
+do not count towards MAX_ASM. The project owner approved that list too.
+
     asm_policy.py FILE...    print the violations; exit 1 if any
 """
 import os
@@ -31,18 +39,27 @@ ASM_BLOCK = re.compile(r'\b(?:__asm__|asm)\s*(?:volatile|__volatile__)?\s*\(\s*(
 FILE_SCOPE = re.compile(r'^(?:__asm__|asm)\s*\(', re.M)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _grandfathered = None
+UNALIGNED_STORES = {"usd", "usw"}
+VECTOR = re.compile(r"(?:v[a-z0-9]+|qmfc2|qmtc2|lqc2|sqc2|cfc2|ctc2|usd|usw|"
+                    r"p(?:cpy|ext|pac|add|sub|and|or|xor|nor|sll|srl|sra|max|min|rot|ex[ec]|inte|cgt|ceq|mfhl|mult|madd)"
+                    r"[a-z0-9]*)(?:\.[a-z]+)*$")
+
+
+def address_list(name):
+    out = set()
+    path = os.path.join(ROOT, "config", name)
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8"):
+            w = line.split("#")[0].split()
+            if w:
+                out.add(int(w[0], 16))
+    return out
 
 
 def grandfathered():
     global _grandfathered
     if _grandfathered is None:
-        _grandfathered = set()
-        path = os.path.join(ROOT, "config", "asm_grandfathered.txt")
-        if os.path.exists(path):
-            for line in open(path, encoding="utf-8"):
-                w = line.split("#")[0].split()
-                if w:
-                    _grandfathered.add(int(w[0], 16))
+        _grandfathered = address_list("asm_grandfathered.txt")
     return _grandfathered
 
 
@@ -76,12 +93,17 @@ def violations(src, addr=None):
         out.append("register variable pinned to a machine register (register ... asm(\"$n\")); "
                    "the original code did not choose its registers by hand")
     count = 0
+    exempt = INTRINSICS
+    if addr is not None and addr in address_list("asm_unaligned.txt"):
+        exempt = INTRINSICS | UNALIGNED_STORES
+    vector = addr is not None and addr in address_list("asm_vu0.txt")
     for text in statements(src):
-        insns = [s for s in re.split(r'\\n|;', text) if s.strip() and not s.strip().startswith(".")]
-        if len(insns) > 1:
+        insns = [s for s in re.split(r'\\n|[\r\n;]', text) if s.strip() and not s.strip().startswith(".")]
+        # The SDK's enable-interrupts macro is the one two-instruction idiom allowed.
+        if len(insns) > 1 and [s.strip() for s in insns] != ["sync", "ei"]:
             out.append(f"inline block of {len(insns)} instructions")
         first = text.strip().split()[0].lower() if text.strip() else ""
-        if first not in INTRINSICS:
+        if first not in exempt and not (vector and VECTOR.match(first)):
             count += 1
     if count > MAX_ASM and (addr is None or addr not in grandfathered()):
         out.append(f"{count} inline asm statements (at most {MAX_ASM}): a body made of them is assembly, "

@@ -1,5 +1,8 @@
 // Addresses of symbols matched sources use, read back from the original's relocated words
 // (tools/resolve_symbols.py). They resolve but never name an address (tools/symbols.py).
+// libio stream virtual-base tables and array deletion: relocation targets agree
+// across the recovered stream constructors/destructors (tools/resolve_symbols.py).
+// Derived stream identities confirmed by the original tables' RTTI getters.
 PDISTD__global_font_manager_ = 0x00654D8C; // type:data
 _M_erase__t8_Rb_tree5ZiZt4pair2ZCiZP4ItemZt10_Select1st1Zt4pair2ZCiZP4ItemZt4less1ZiZt9GameAlloc1Zt4pair2ZCiZP4ItemPt13_Rb_tree_node1Zt4pair2ZCiZP4Item = 0x0060C130; // type:func
 _M_insert_aux__t6vector2Z4ElemZt9GameAlloc1Z4ElemP4ElemRC4Elem = 0x005DB7E0; // type:func

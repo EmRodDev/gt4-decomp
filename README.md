@@ -26,16 +26,16 @@ to the other (`tools/crossgame.py`).
 - A first pilot matched 13 of 20 randomly picked functions by hand; see [PILOT.md](PILOT.md).
 - 14% of the functions are exact copies of another; one match settles a whole group.
 <!-- progress:start -->
-- **Progress (November 2026, commit `0aef39dfffee`): 30,394 of 30,874 functions match (98.4%), 93.1% of the code bytes; 87.4% of the sources are clean.**
-  Clean source: 87.4% of the 30,394 function sources are free of m2c
+- **Progress (December 2026, commit `81e8fa507732`): 30,528 of 30,874 functions match (98.9%), 95.8% of the code bytes; 87.4% of the sources are clean.**
+  Clean source: 87.4% of the 30,528 function sources are free of m2c
   macros, raw offset casts, temp_/var_ names and pasted headers (`tools/clean_report.py`).
   The live numbers are on the `progress` branch (objdiff report format); this paragraph is written by
   `tools/update_readme.py` from `progress/report.json`, never by hand.
 - **The full build reproduces the original executable** (both loaded segments, SHA-1 checked):
-  30,367 functions, 92.9% of the code bytes, are linked from C/C++
+  30,500 functions, 95.6% of the code bytes, are linked from C/C++
   source at their original addresses, and the rest is assembled from splat's disassembly of your own
-  executable. 775,798 of 2,664,152 data bytes (29.12%; `.data` plus `.bss`)
-  are byte-proven from source: the constants of 1,563 functions plus 15,240 typed
+  executable. 775,575 of 2,664,152 data bytes (29.11%; `.data` plus `.bss`)
+  are byte-proven from source: the constants of 1,573 functions plus 15,208 typed
   strings, pointer tables, vtables and arrays under `data/`, all placed at their original addresses. The
   `.bss` has no bytes to compare: its 18,875 variables (1,885,020 bytes) are declared
   under `data/bss/`, located by the link, and the code that uses them stays identical.
@@ -94,8 +94,10 @@ Requirements: Python 3.11+ with `rabbitizer` (`pip install rabbitizer`), and Lin
 2. Set up the Linux side once: `bash tools/setup_linux.sh` (compiler, MIPS binutils, permuter).
 3. Split the executable with splat (assembly for every function, under `build/splat/`):
    `bash tools/splat.sh` (in WSL/Linux).
-4. Build the function list, which the build reads:
-   `python tools/find_functions.py orig/SCUS-97328/files/CORE.GT4 build/functions.csv`.
+4. Build the function list, which the build and the judge read, from splat's split:
+   `python tools/inventory.py` (every function, including those reached only through pointers
+   and vtables; `find_functions.py` lists call targets only, and `match.py` then rejects the
+   pointer-only ones as "not a known function start").
 5. Check that the full build reproduces your executable: `python tools/build.py`.
 6. Build the duplicate groups: `python tools/dedup.py scan`.
 

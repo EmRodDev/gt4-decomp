@@ -207,6 +207,22 @@ shows X, write Y. "(probe)" marks rules re-checked by compiling the C++ shown wi
   the call right after the branch was enough (00564990, 00556BB8, both 1 off for several tiers).
   It works the other way too: 00559808 needed `throw()` on the callee to get retail's `bnel`.
   Whenever the only difference is a branch's likely bit, try `throw()` on each nearby callee.
+  The mark is per callee, and the right set can be mixed: func_0020EEB8 (3104 B) needed every
+  callee without `throw()` (ten exits otherwise became `beql`) except the ungetc func_0020E6F8.
+  That one decides a plain slot's *choice*. At a branch target `a1 = c; jal ungetc; a0 = r(slot)`,
+  reorg leaves a `(use (a0 = r))` marker, so a0 looks live there. Only when the scan can pass
+  the (nothrow) call does its clobber kill a0 again, and then the fall-through's `a0 = tok` may
+  fill the branch slot (ours took `a2 = 0`; 2 off to MATCH). Sweep `throw()` one callee at a time
+  (traced with gdb: cc1plus has debug info; break at `fill_slots_from_thread` and
+  `mark_target_live_regs`).
+- **Loop-shape levers found on func_0020EEB8.** (1) `(u32)(c - '0') < N` as a do-while predicate
+  emits the body first and gcse's `c - '0'` takes v1. Written as a nested inline
+  (`inRange(c, lo, n)` called by `isBin`/`isOct`), g++ emits the check first like the ctype-based
+  loops, and the register is v0 as in retail. Single-level inlines, `if`, ranges and `bool`/`int`
+  forms changed nothing. (2) A loop exit that returns the call result (`c = get(); if (c == -1)
+  return c;` at the top of `for (;;)`) leaves the `v0 = c` copy in the block right after
+  `s0 = v0`. Postreload drops it and the branch goes straight to the epilogue. A
+  `while (... != -1 && ...)` with a post-loop test keeps a redundant `beq` or if-converts to `movz`.
 - **A `b` to the epilogue with an empty slot (`nop`) where ours copies the epilogue's `ld $s0`**
   into it, after a loop whose exit sets the return value: the shared `return K;` block sits in the
   middle of the function, not at the end. Placing `fail: return K;` right after the loop (later
@@ -985,6 +1001,11 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
   pseudo: the reference returned by an inline accessor (`const Quat &rotation() const`). A plain
   `const Quat &r = j.rot;` is set twice (0, then the address) at expansion and is not unchanging;
   reload copies the flag to the spill slot and sched2's true_dependence lets the load pass stores.
+  The same works for a plain object pointer: `Automobile &automobile() const { return *car_; }`
+  and `Automobile &vehicle = self->automobile(); Automobile *car = &vehicle;` made the spilled car
+  pointer's reloads (`lw a0, slot` before each callee) pass the pointer stores in a wheel loop
+  (func_003B5E80, last 12 of 735). A local `Automobile *const`, or a const reference bound to a
+  temporary, is never unchanging.
 - **A reload order that retail swaps at a call (v0 vs v1 first) can come from the previous call's
   return type.** A call that sets `$v0` (callee declared returning a pointer, result unused) resets
   sched_analyze's last uses/sets of v0, so the next reload into v0 stops depending on earlier v0
@@ -1020,3 +1041,69 @@ Applied to the 3,708 near misses of at most 12 instructions (`fragments.py apply
   differ only in the reload register; cross-jumping then merges them in the draft and not in
   retail until the earlier reload count matches. Fix the earlier differences first.
 - The `-991111-01` build differs from `-991111` in hazard nops (mtc1 -> c.eq.s, loop heads).
+
+## One local reused for three values; `else if` vs `||` and cse's jump following (func_00353EE8, 2960 B, 162 -> 0)
+- **Retail puts three successive float values in one register (`neg.s f5` slip, `sub.s f5 = 1 - ...`,
+  `div.s f5`) and issues the multiply that reads the second before the divide that writes the
+  third; yours issues the divide first and spreads them over more registers**: the source reuses
+  one local (`x = |slip|; x = 1 - x * a; k += x * b; x = (p + q) / r; k += x * c;`). The single
+  pseudo's anti-dependence orders sched1, and every later register shifts by one. The same goes for
+  `s = load; s = (s + C1) / C2; v *= s;`, which reuses the load's register for the divide.
+- **`if ((a > 0 && 0 < f) || (a < 0 && f < 0)) f *= g;` reuses an earlier zero register in the
+  second test; retail loads a fresh `mtc1 $zero` there but still has a single `f *= g`**: write
+  `if (a > 0 && 0 < f) f *= g; else if (a < 0 && f < 0) f *= g;`. The `else` label has two uses,
+  so cse1 neither follows the jump into it (`LABEL_NUSES == 1` is required) nor skips around the
+  first test. The second test keeps its own constant pseudo. jump2 then cross-jumps the two
+  `f *= g` into retail's single one, with a `bc1tl` whose delay slot holds the multiply.
+- **`&table[i].member` with `+0x70` folded into the symbol (`lui at; addiu at, 0x3720`) where retail
+  keeps the base in a register and adds `idx + 0x70` first**: read the fields directly
+  (`table[i].tone.b79`) rather than through a `T *p = &table[i].tone` pointer or an array member.
+
+## Scheduling differences are not a compiler or flag problem (measured 2026-12-05)
+
+- 46 matched functions rebuilt with one extra flag each: still matching 4 with -fno-schedule-insns2,
+  2 with -fno-delayed-branch, 11 with -mcpu=r8000, 22 with -mcpu=r5000. The configuration is pinned.
+- Best draft of 94 unmatched functions with 40 flags not in the earlier sweep: 0 matches.
+- 26 order-only drafts with the 11 other installed compiler builds: none closer.
+- Conclusion: do not add profiles for scheduling mismatches. Work them one by one in the source
+  (tools/schedtrace.py, -fsched-verbose=5). Where -fno-sched-interblock helps, suspect that the
+  original source had more basic blocks in that region (unverified per function).
+
+## Constant stores swapped with a spill store (func_003B4040, 6 KB, 2 -> 0)
+
+In a two-insn arm `obj.field = 2; flag = 1;` where `flag` is later spilled, sched1 issues `li 2`
+and `li 1` together at t=0 (two ALUs). Reload puts the spill store right after `li 1`, so it gets
+the earlier luid, and sched2 (same priority, same class, no dependents) then emits it before the
+field store. Source order, `flag = field - 1`, `++flag` and copies from other variables do not
+help: cse and gcse fold them all back to `li 1`. What works is holding the 2 in a local set once,
+earlier (`s32 shiftSide = 2;` before the enclosing if). gcse cannot propagate a non-zero constant
+into a memory store, so the store keeps reading a long-lived pseudo. sched1 then sees store and
+`li 1` with equal rank and keeps source order. Reload rematerializes the REG_EQUIV constant
+(`li 2`) right before the store. Signature: retail has `li a,2; li b,1; sw a,field; sw b,spill`
+and yours swaps the two stores.
+
+A 16-byte slot reserved in one arm but never written (no store anywhere, so flow did not delete
+one) matched with an unused block-scope `Vec` declared before the arm's temporaries. A
+Vec-returning inline with no `return` gives the same slot; m2-style `v = f(...)` stores into it.
+
+## Filter pointers from gcse, case constants from an early variable (func_0037EA78, 2640 B, 581 -> 0)
+
+- **Per-branch `addiu sN, self, OFF` reused after the if.** Retail computes a filter's address in
+  both arms (`if (first) init(self + OFF, ...) else step(self + OFF, ...)`) and reads the value later
+  through the same saved register. A pointer variable declared before the if computes it once, and
+  `M2C_FIELD(self, f32 *, OFF)` folds the offset into the load. What works is reading back through an
+  inlined getter, `static inline f32 current(char *f) { return *(f32 *)f; }` with
+  `current(self + OFF)`. The parameter is a separate `(set p (plus self OFF))`, and gcse PRE finds it
+  fully redundant with the two arms' argument computations, so it reuses their register. 581 -> 78
+  in one step.
+- **`beq v0, sN` for a `case 1:` with `li sN, 1` far above.** A switch compares against a constant
+  that MIPS must load into a register. cse substitutes an older pseudo known to hold 1 in the same
+  extended block. That pseudo must have a real use, or the jump pass deletes it before cse; an
+  unused `s32 one = 1` does nothing. Retail had the variable passed where a literal 1 would go (the
+  flag of both `func_00384EE8` calls, which gcse later folds back to `li a2, 1`).
+- **Switch layout.** Both case tests come first, then `b out`, then the bodies in source order, and
+  the identical `count = N` tails are cross-jumped into one `sw v0, 0(s0)`. An if/else-if puts body 0
+  right after its test.
+- **A delay slot that holds a load from the then-block on a non-likely `bc1f`.** That load sat
+  before the branch in the source (`f32 fadeEnd = self->f250;` above `if (fadeStart < fade)`).
+  Otherwise dbr fills the slot with the last store before the branch.

@@ -1095,3 +1095,1198 @@ the clamp temporary both in `$f1` and the velocity reload in `$f0`. 38 -> 0 by t
 - `spin / 2.0f` always folds to `* 0.5f`; `spin / (float)(passes - 1)` with `int passes = 3` keeps `div.s` with the constant loaded in the loop (003E0FF8). Members read through an inline `get()` get their `this` address hoisted by loop.c.
 - A const member through a ctor-`this` register survives calls in cse; at `sp+N` it is reloaded.
 - Open: 00338088 (32 off), 0039A908 (22 off), 0052C640, 0023E740, 00214D28, 002B7310 (2 off each).
+
+## 25. Large-function round (2026-12-02), gcc 2.96
+
+- `if (c < -1) c += 0x10000;` produces the `slt` + `mult` shape.
+- A pointer taken after a loop recreates the `b` + `lbu` exit.
+- `if (x == 0) v = 1.0f; else v = x * k;` keeps the reloads.
+- `throw()` on a callee changes the delay-slot branch (`bnez` vs `bnel`).
+- `*const` on stack-passed pointer parameters marks the argument reloads unchanging, so sched2 hoists them.
+- `int idx = s[strlen(s) - 1] - '1';` as its own statement avoids folding.
+- Literals bound to `const f32 &` create temporaries right to left.
+- `(unsigned)(x - 1) < 2` gives `addiu` / `sltiu`.
+- A duplicated tail in both arms lets sched2 order the arguments per arm before jump2 merges them.
+- gcse PRE orders loop-hoisted addresses by the first set of each address pseudo.
+- A POD `struct Iter { Entry *p; }` with inline `operator*` / `operator++` keeps the iterator in a stack slot. A plain pointer loses the slot.
+- `operator!=(Entry *const &)` against an `end()` returning `Entry *` fixes a v0/v1 swap at the loop tail.
+- A virtual prototype written float-first, `fn(this, f32, s32...)`, keeps the EABI registers but changes argument evaluation order.
+- `s32 *p = &self->field;` declared inside the loop body is hoisted to the preheader and spilled; declared before the loop it is set before the guard.
+- Identical tail calls in two switch cases add weighted references (shifting register allocation) while jump2 still merges the code.
+- Flag bytes inside a `u64` overlapping the next field: `*(u64 *)&f` with two separate `&= ~mask` statements. Bitfields emit `sb`.
+
+## 26. Online script event dispatch, func_001FADB0 (PR #90, mellotroniac-collab)
+
+- Handlers that run in sequence and reuse one stack area: a `union` of per-handler frame structs, with a size assertion.
+- Placement-new of a `Value[N]` array into frame storage recovers the register assignment that pointer arithmetic does not.
+- Reusing an existing pointer local for a callback result, while taking the argument array directly from its frame, only works in combination: each change alone left the diff score unchanged.
+
+## 27. Mid-size round (2026-12-02), func_003AB570 / 0049B850
+
+- Which use of a shared variable comes last decides the scheduler's tie-break (the dying use is favoured). Moving the last use changes issue order and with it the float register assignments. This closed 003AB570 after a 600 s permuter run found nothing.
+- Where an expression's first use sits can fix where its instructions land (a `nreg << 60` moved inside the first block that uses it placed the `dsll32`).
+- Recomputing a cursor after the stores, or an inline helper around the tag write, does not keep a separate copy of the cursor.
+## func_001FADB0 (3256 B, 2026-12-02): retail `addiu $s2,$sp,N; daddu $s6,$s2; jal f; daddu $a0,$s6`
+
+- Pass: regmove `optimize_reg_copy_1`. For a copy `dst = src` where `src` does not die, it scans
+  forward in the basic block; if `src` dies before `src` or `dst` is set again, every use of
+  `src` in between becomes `dst`. That is how retail's call reads the copy (`$s6`) while the
+  first pseudo (`$s2`) holds the address.
+- Source that gives it: `target = &h; ph = target; f(target); ...; target = 0;` with `target` a
+  function-scope scratch pointer reused later (here as the argument string's address in two blocks).
+  The reset in the same basic block does two things. gcse records no copy whose source is set
+  again in its block, so cprop leaves `ph` alone. And `target` dies at the call argument, which
+  lets regmove fire. Life deletes the reset, so it leaves no code. The later reuses keep `target`
+  live across calls (a saved register) and make it cse's class head, so cse1 leaves `f(target)`
+  alone. Without the reset, cprop folds `ph` into `target` (811 instead of 813 instructions).
+  Without the later reuse, combine merges the copy.
+- Allocation: the extra reference from `a0 = ph` lifts `ph`'s priority above `hi(D_00645570)`;
+  without it the two swap `$s6`/`$s7`.
+- The same file also needed `func_002FA120` declared as returning `void *` (it fixes the v0/v1
+  swaps in the string constructors), `new (pa) Value[2]` with `&args[1]` taken before the
+  string conversion, and an `if / else if / else` chain for a constant chosen around a wait loop.
+  A shared `msg = X` before the inner `if` makes gcse keep the constant's high half in a saved
+  register.
+
+### Two zero holders across an if/else: cse path TAKEN vs AROUND (func_0037FFB0, 2026-12-02)
+- Symptom: retail keeps 0.0 in two registers (`mtc1 $zero,$fA` before a call, `mov.s $fB,$fA` after
+  it); early compares read `$fB`, while the compare and `x = 0` inside an else arm read `$fA`.
+- cse.c cse_end_of_basic_block follows a conditional jump as TAKEN when its label comes after a
+  BARRIER (an else arm). That path invalidates nothing, so the class head is the same in both
+  arms. Only an AROUND skip (a branch around a block with no barrier in front of the label) calls
+  invalidate_skipped_block. For the else arm to fall back to `$fA`, the head holder `$fB` must be
+  set inside that arm, before the use.
+- Source that reproduced it: the holder is a zero-initialised local declared after the call
+  (cse turns it into a copy of the earlier zero). Its last mention falls after the other zero's
+  (so it becomes the head at the early compares) and before the arm's result variable's (so
+  `holder = a + b; result = holder;` in the arm leaves `result` as head and combine folds the
+  copy). 0037FFB0 went from 22 to 14 differing lines.
+- regmove optimize_reg_copy_1 turns `t = load; a = t; b = t;` into `b = a` when `t` dies at
+  `b = t` in the same block. That lets sched move `b`'s copy past a call. Setting `t` in both
+  arms of a preceding if/else and copying `b = t` after the join puts a block end between the
+  copies, so `b` keeps reading `t`.
+  - Why the copy moves (haifa-sched.c): sched1 pins a use of a pseudo that crosses no call before
+    the next call (`sched_before_next_call`, REG_N_CALLS_CROSSED == 0). `b = t` reads `t`, which
+    crosses no call, so it stays before the call. After regmove `b = a` reads `a`, which lives
+    across calls, so nothing pins it and the copy waits for `a`'s latency, past the call.
+  - Knock-on in reload: once `t` dies at the first copy, its hard register (here `$f0`) is free at
+    the next spilled load, and reload takes it. Retail's `$f1` there shows `t` was still live.
+  - Stop conditions (regmove.c `optimize_reg_copy_1`, `perhaps_ends_bb_p`): the scan stops at a
+    label, a jump, a new set of `t` or `a`, or a call (only with exceptions on or nonlocal gotos).
+    Statement order inside the block does not matter; neither do chained forms (`a = b = t`). A
+    later use of `t` only moves its death, and regmove rewrites that use too.
+  - Seen in func_0037FFB0, open at 17/807. The arms form above stops the rewrite, but it loads
+    `t` in the arms, so the copies issue before the call's argument load (retail loads `t` after
+    the join). Loading `t` after the join brings the rewrite back.
+  - Related cse1 swap (cse.c, end of cse_insn): for `(set REG0 REG1)` where REG0 is the class
+    head, cse rewrites the pair `REG1 = load; REG0 = REG1` into `REG0 = load; REG1 = REG0`, but only
+    when the copy immediately follows the insn that sets REG1. One statement between them keeps the
+    source's direction (`b = load; other; a = b;`). That decides which of the two gcse cprop can fold.
+- Reload picks reload registers round-robin (reload1.c allocate_reload_reg): the search starts
+  after `last_spill_reg`, the spill register the previous reload took (integer ones count too),
+  "to use all spill regs equally". A spilled pseudo loaded and stored right away
+  (`lwc1 $fN; swc1 $fN,slot`) therefore takes `$f0` or `$f1` depending on the reloads before it,
+  not on what is live. If retail and yours differ only in that register, look for one reload more
+  or less earlier on: a spilled
+  pseudo set straight from a load costs an output reload, while a copy from a register pseudo
+  costs none. (func_0037FFB0: `panXBase = o->x` instead of `x = o->x; panXBase = x` moved fov's
+  reload from `$f0` to `$f1`, as in retail.)
+- (0037FFB0, cont.) `f32 roll = orbit.z; ...; f32 startRoll = roll;` lets gcse cprop rewrite the
+  later `startRoll` compares and adds to `roll` ("COPY-PROP: Replacing reg S ... with reg R" in the
+  .08.gcse dump). Retail keeps them on the copy (`lwc1 $f25; mov.s $f22,$f25`, compares on
+  `$f22`). Reading the second value through a pointer cse1 cannot resolve (`startRoll = o->z`
+  with `Vec4 *o = &orbit`) means the copy only appears in cse2, after gcse. Resets in the same
+  block (`roll = startRoll;`) do nothing, because cse1 deletes them first.
+- Two virtual calls in a row through one reused `VEntry *e` tie the second call's `fn` to the
+  entry's register (`jalr $v0`); retail has the entry in `$v0` and `jalr $v1`. Separate locals
+  (or a block for each call) give retail's form.
+- Check a callee's return type against matched sources before chasing a `$v0`/`$v1` swap after
+  the call: an `int` prototype for a `void` function (func_004A06F0) swapped the registers of the
+  next two insns.
+- **Two zero holders with separate final values** (func_0037FFB0, open): retail keeps a zero in
+  Z (set before a call) and its copy H (after the call) while the later `dx`/`dy` live in other
+  registers. Write Z as `f32 rest = 0.0f;` before the call, H as `f32 delta = rest;` after it,
+  and give H a late dead store (`delta = 0.0f;` near the end): cse/cse2 compare REGNO_LAST_UID,
+  so the dead store keeps H the class head for every `!= 0.0f` until H is reassigned, and flow
+  deletes the store before allocation (H's life ends where retail's does). Without it, cse2 makes
+  the zero pseudo it created for a later compare the head and copies H into it.
+- **One C variable reused for unrelated values raises its global priority** (func_0037FFB0):
+  retail `$f21` holds the 0.05 constant, the zoom input and then the X stick. A separate stick
+  local (3 refs) is allocated late; reusing the zoom-input variable for it adds the refs
+  (floor_log2(refs)*refs/len over the union) and lands it in `$f21` ahead of longer-lived values.
+- **An argument pointer computed before the branches that decide another argument**
+  (`char *panRamp = self + 0x1B0;` before `s32 panning = 0; if (x || y) panning = 1;`): retail's
+  `addiu $a0` sits in the block before the tests; writing `self + 0x1B0` in the call puts it in
+  the call block.
+
+## 28. Near-miss round (2026-12-02), no new matches
+
+- 00376638 (12 -> 2 of 302): moving the `fmt` declaration after the `func_00400BA0` call. Left: order of two argument copies before a `jal` (sched2 tie broken by insn order).
+- 0023E740: sched1 shows retail's order needs the a1 copy not ready, or after a2; a plain call emits argument registers in order.
+- cse1 starts a pass at a loop exit test and follows the jump back into the body when the body label has a single use, folding addresses through equivalences set at the test. A second use of the label, or something before it, would block this (00338088).
+- 00338088: an `s32 n` inline parameter passed on to `pop(n)` lets cse reuse a saved register for a later `== 1` compare.
+
+## 29. Quad aggregate initialization, func_00453A58
+
+- With sched2 enabled, local-alloc's widened fake lifetimes can prevent reuse of a floating-point register even when the true lifetimes do not overlap.
+- A single-level aggregate initializer emits a code-free memory CLOBBER in store_constructor. The BLK reference conservatively depends on earlier scalar stores; it consumes a sched1 issue slot, separating the sine's final use from the first corner's birth. Flattening the four Point subobjects into eight float fields leaves exactly one such CLOBBER and closes this 5/85 residual.
+- Causal controls with the original compiler under GDB: one canonical BLK CLOBBER inserted before sched1 gives 85/85, two give 23/85 differences. These are diagnostic only; the submitted aggregate initialization matches without debugger intervention or changed flags. Nested aggregates emit multiple CLOBBERs and can move other allocations.
+
+## 30. Fable near-miss round (2026-12-03): 00376638, 0023E740, 00411628
+
+- A draft that calls the float-to-double libcall explicitly (as m2c shows it) misorders arguments. Pass the float straight to the varargs function (00376638).
+- `path`/`name` initialised to 0 and read through an inline `text_of(Value *)` before the call gives retail's argument copy order (0023E740).
+- A redundant store of a value already in the slot survives to sched1 and local-alloc and leaves no code; it takes an issue slot and delays the next load, which can equalise two pointer lifetimes. Here it is a plausible `fix(...); *t = 0.0f;` (00411628).
+- A pre-call `T *p = array;` used after the call takes a sched1 ALU slot and leaves no code when it gets no register (003CA698, still 3/268).
+- A hard-register first operand blocks local-alloc tying (`px = $1 + k4` against `px = pw + k4`).
+- regmove rewrites `w2 = w + 16` into `w2 = t + 16` after `t = w` only if the destination is a different pseudo (read in regmove.c, 0049B850).
+- Not adopted: 0052C640 and 00214D28 match the judge only through zero offsets such as `((v | M) - M)` and `(x & 1) >> 1` written to steer scheduling. No plausible source contains them, so they stay unmatched.
+- The judge does not compare jump tables, so a MATCH can still send a case to the wrong body. The full build catches it ("differs from the original"): in 00376638 `case -1` is `goto done`, not part of `default`. Check that the function links before counting it.
+
+## 31. Worker fU2 round (2026-12-03): 003D4C38 (8/291), 003CAAC8 (26/256), no new matches
+
+- **sched1 flushes its memory lists every 33 references.** `sched_analyze_1` (haifa-sched.c): a store reached with
+  `pending_lists_length > 32` (pending reads + writes of the block, in insn order before scheduling) becomes a
+  barrier: it depends on every pending reference, and every later memory insn depends on it. Reading it in a listing:
+  in a long straight-line block of stores, one cheap store (a constant or an already loaded value) that is NOT used
+  as a filler right after the preceding load, but waits for the computed stores written before it in source order,
+  while the stores after it float freely again. Count the block's memory reads and writes in source order: the 34th
+  reference, if a store, is the barrier (a block copy counts 2). When the barrier sits N references earlier than in
+  the draft with the same instructions, retail's RTL had N more memory references before it (loads cse did not merge
+  that a later pass removed, or a different statement order). 003CAAC8: barrier is y's `w[7] = 0.6f`, the draft's is
+  two stores later.
+- **A `float` field set to `0.0f` is stored as `sw $zero`** when the constant is not shared into a hoisted FP
+  register (one 0.0 per straight-line fill): no FP register appears, and as a float store it still makes the next
+  float load through a pointer wait two clocks. An `int` field gives the same instruction but no dependence, so the
+  first load is scheduled before it (003CAAC8: this alone orders the top of the block).
+- **Stores to a union-typed stack object are alias set 0**: a later `lw` from an int array at a variable index depends
+  on them with latency 2 (store unit), so they stay ahead of the address computation and other loads fill the gap.
+  Two listings that differ only in "float store before or after the next int array load" = union or plain struct
+  (003D4C38: `union Vec` for the two stack points and for the destination pair fixes 20 rows).
+- **Hoisted-constant order names the inline helper.** loop.c emits the moved constant loads in order of first use, and
+  a weight passed to an inline `lerp(a, b, t) { return a * (1.0f - t) + b * t; }` appears as `t`, then `1.0`, then the
+  folded `1 - t`. A `1.0` load between two unrelated constants, and pairs such as 0.333/0.667 in "t first" order, mean
+  the folded value came from such a helper; writing both products with literal weights gives another order. The folded
+  constant with a short lifetime (`1.0f - 0.9f`, used once right after) is not hoisted (loop.c's
+  `threshold * savings * lifetime >= insn_count` test) and stays in the body.
+- Decimal literals are truncated, not rounded, by this compiler for these values: `0.4f` = 0x3ECCCCCC, `0.6f` =
+  0x3F199999, `0.1f` = 0x3DCCCCCC, `0.333f` = 0x3EAA7EF9, `0.666f` = 0x3F2A7EF9; `1.0f - 0.9f` folds to 0x3DCCCCD0 and
+  `1.0f - 0.666f` to 0x3EAB020E. Such "off by one ulp" constants are plain decimal source literals.
+- Stack slots are not shared between named locals, nested-block locals, inline-function locals, constructor
+  temporaries or by-value argument copies in any of 20 forms probed (each BLKmode object gets its own 0x40 slot). A
+  listing that builds at slot N+1 and copies to slot N three times in a row (003CAAC8) is reproduced only by four
+  named objects `a, b, c, d` with `fill(b); a = b; fill(c); b = c; fill(d); c = d;`.
+- `x = px; if (...) r = x - w; else r = x + w; p.x = r;` loads once before the branch and keeps the result in its own
+  register; writing `p.x - w` in both arms loads in each arm (reorg may still hoist one copy into the delay slot, which
+  looks the same for the second of two such tests but changes local-alloc's spans).
+- Open (003D4C38): `addr v0 / value v1` against `addr v1 / value v0` for `lw; andi; bnez` = whether the value+andi
+  quantity spans 2 or 3 insns after sched1; retail has one more insn (the next FP load) between `lw` and `andi`.
+
+## 32. Worker fU1 round (2026-12-03): matched 00501C68, 004C7478, 00508840; 00533790 left at 61/341
+
+- Several lock guards sharing ONE stack slot (sp+0) = the guard object lives inside an inline method
+  (`void clear() { Guard g(mutex); a = 0; b = 0; c = 0; }`) compiled under no-strict-aliasing. The strict compiler
+  gives each inlined guard its own slot, addressed through a saved register.
+- `addiu tmp,sN,K; sw tmp,slot` copies of `&self->member` set in several branches (gcse-PRE leftovers) = the member is
+  reached through inline member wrappers (`self->list.add(n)`, `.remove()`, `.find()`, `.first()`): the wrapper's
+  `this` pseudo is PRE'd and spilled. Passing `&self->list` straight to the extern gives `addiu a0,sN,K` at each call.
+- `daddu v1,a0,zero` right after `lw a0`, one copy sign-tested (`bltz`) and the other used by `div` = an extra `long`
+  copy of the int: `long lidx = idx; if (lidx >= 0) r = idx % n;`. The SI->DI extension is emitted as a plain move.
+- Stack slots of spilled pseudos follow pseudo creation order: declare locals at first use to order the slots.
+- Back branch testing `next` instead of `n` (`daddu s1,s2; bnel s2,...`) = `if (n) do { ...; n = next; } while (next);`.
+  `for (...; n; n = next)` tests `n`.
+- Stores in the first basic block are permuted by sched: three zero stores written a,b,c come out a,c,b; four stores
+  written [204,A8,AC,A4] come out [AC,204,A8,A4]. Try permutations of the source order before anything else.
+- `while (n-- != 0) { if (skip) { p++; continue; } ...; p++; }` (explicit increments) gives the increment in each
+  continue-branch delay slot and `bnel` + first loop insn in the back-branch slot. `for (; n-- != 0; p++)` lets reorg
+  put the increment into the back-branch slot (plain `bne`).
+- `addiu v0,sp,N; daddu aK,v0` at every use of a local struct's address (never CSE'd into a saved register) =
+  function-scope pointer variable `Entry *e1 = &e1s;`: the invariant pseudo stays unallocated and reload
+  rematerialises it at each use. Direct `&local` gives `addiu aK,sp,N`.
+- `best = -1;` written AFTER `n1 = -1; n2 = -1;` keeps a separate `addiu v0,zero,-1` for the stores; written before
+  them, cse reuses best's register for the stores.
+- Per-arm `sll v0,X,16` joined by one `sra`, with `lh` loads = one conditional expression assigned to a short:
+  `score = best + (c1 ? 0 : (c2 ? e->hC : e->h8));`. if/else assignments give `lhu` and a different shape.
+- One function-scope variable used in every arm (e.g. `u16 tag`) gets one saved register; block-scoped copies get
+  temporaries.
+- A store sitting in a `beqz` delay slot after the load that feeds the test (`lw flags; andi; beqz; sw`) under
+  no-strict-aliasing = the tested bit was read into a block-scoped local BEFORE the store
+  (`int has = p->flags & 2; blk->id = 1; if (has)`), with a second local `flags = p->flags` kept in a register across
+  later stores. const pointer, `*const` parameter, const member and bitfield do not produce it (C or C++).
+- Block copies: `struct { int d[25]; }` assignment = `lw/sw` tail with a runtime `& 7` alignment check;
+  `struct { char d[100]; }` = `lwl/lwr` tail. 7/9-byte `ldl/lwl` copies from rodata = `strcpy(dst, "literal")`.
+  `D[cnt++] = x` reuses the loaded count.
+- A label that follows a barrier (`b`, `jr`) is aligned to 8 bytes, so a stray `nop` between two arms of an if/else
+  chain moves when the code before it is one instruction too long or short. Fix the length first; the nop is not a
+  source difference.
+- An IGNORED non-void result still shapes local-alloc. `lw v1,D; lw v0,off(v1); jalr v0` (table in v1, function in
+  v0) followed by the next test using v1 (`lw v1,..; beqz v1`) = the callee is declared returning `int` and the result
+  is dropped. Declared `void`, the table goes to v0 and the function to v1, and the following test uses v0. Same for a
+  direct `jal` followed by `lw v1,local; sltiu v1,...`.
+- Deciding the aliasing mode from load/store order: under no-strict-aliasing a load through one pointer never moves
+  above a store through another, so `lw A; lw B; sw A'; sw B'` needs source temporaries. Under the strict compiler it
+  needs only DIFFERENT FIELD TYPES (function pointer against int, enum against int): sched1 floats loads up to the
+  last same-typed store, in pairs because of the load latency. A union member store (alias set 0) pins a later load
+  of any type. Typing the fields (callbacks as function pointers) took 00533790 from 322/353 to 61/341.
+- Open (00533790, draft `build/swarm/fU1/strict61.c`): stores stay in source order while loads float in pairs
+  (`sw 15C; lw B4; lw sock; sw 104; sw 160; lw B8; lw d34; sw 134; sw 148; sw 138; ...`). A grid over field types
+  (int / `void *` / enum / same or distinct function-pointer types) stays at 60; the Event fill
+  (`li 3; lw arg; li 1; sw f8; sw fC; sw f10; sw f0; sw f4; lw notify; jalr`) resists all 24 store permutations.
+
+## 33. Worker fU3 round (2026-12-03), library lane: matched 00564C10, 005666E0, 0057A680
+
+- `lhu` + `sll 16` + `sra 16` left unfolded on every value of a group (instead of `lh`) = the load and the sign
+  extension could not be combined: a store or call lies between them, or the pseudo is used in more than one block.
+  Source that gives it: a `u16` array element read as `(s16)items[k]` and passed (twice) to small static inline
+  helpers that modify their `int` parameter in place and return early
+  (`static inline int below(int n) { n = 0x7F - n; if (n < 0) return 0; return n; }`). The early return keeps the
+  clamp a branch until the post-combine `ce` pass, so the values are multi-block pseudos: `sra` into a fresh
+  register plus a `daddu` copy, as in the original (00564C10).
+- Compare order `beq x,1 / beqz x / slti x,6` with one shared tail = a `switch` with fallthrough
+  (`case 2: case 3: case 4: case 5: {...} case 1: {...}`), not a flag or `do {} while (0)`. `beql` where an
+  `if (t < 4 && t != 0)` gives `beqz` + a fallthrough delay slot = `switch (t) { case 1: case 2: case 3: ... }`.
+- `x.flags &= p->flags` with v0/v1 swapped against the original: pass the loaded value through an `int`
+  (`int f = p->flags; x.flags &= f;` or a static inline taking an `int` parameter).
+- `or s1,v0,s1` kept immediately after a `jal`, not sunk into the following stores = its basic block ends there:
+  the code after it is entered through a label from another arm (`goto steering;` from a later `case`). Duplicated
+  bodies (cross-jumping) and `do {} while (0)` do not reproduce it. `buttons = f() | buttons;` against
+  `buttons |= f();` picks the operand order of the `or` (005666E0).
+- `do {} while (0)` as a substitute for `break`/`goto` is not neutral: the loop notes stop strength reduction of the
+  inner loops it encloses.
+- A constant in an odd register far from its use (`li t0,1` in the delay slot of an unrelated `bnez flag`, used only
+  by `beq type,t0` two branches later, while the neighbouring case constants are plain `li v0,2` / `li v0,3` at their
+  compares) = a source variable holding that constant earlier in the same extended block, whose own use vanished:
+  `bool resolved = true; if (!resolved) continue;`. The dead test is folded, but CSE has already made the older
+  register the canonical holder of `1` and the switch reuses it; the register lives across the preceding
+  computation (hence t0) and reshuffles that block's v0/v1/a0-a3 layout and the order of the loads around it.
+  What does NOT give it: comparing the flag itself with the constant (`fresh != true` gives `beq flag,t0` and the
+  switch compares against the flag), an unused or `(void)`-used local (never expanded), an empty `if`,
+  `do {} while (0)`, reading the flag through a reference or volatile (0057A680).
+- Pointer-to-member constants: `ldl/ldr` from rodata + `sdl/sdr` to the stack, then `lh idx; bltz idx` and
+  `ld -8(vtbl + idx*8); dsra32` = `(self->*apply)(a, b)` with `apply = &Class::method`. Non-virtual targets that
+  are plain `func_ADDR` symbols can be declared inside the class with an asm label
+  (`void add32(int, int) asm("func_0057A5D0");`); the judge then checks the 8-byte constants against the
+  original rodata.
+- A static library function can already be matched inside a libmatch source group: 005BD2C0 (`throw_helper`) is the
+  last body of the 005BCF00 group (`old_find_exception_handler.c`, 467 instructions). The queue still lists it
+  because the static has no `func_` symbol; check `config/libs/*_symbols.txt` and the group source before working
+  on an address inside a `source_groups` range.
+
+## 34. Worker fU1 round 2 (2026-12-03): matched 00533CE8, 0053CE50, 00508F90; 00533790 at 12/341, 004BDF68 at 13/275, 00514D90 structure only
+
+- **Read the solved siblings first.** The "Solved example" blocks of `swarm.py prompt` are usually the same
+  source file: 00533CE8 and 00533790 use the struct types of func_005341C0, 00508F90 is func_00508840 with other
+  globals, 0053CE50 is the twin of func_0053D450. Copy the types, do not re-derive them.
+- **Function-pointer typedefs are alias sets.** Under the strict compiler a field declared `void (*cb)(Event *)`
+  and one declared through `typedef void (*EventCb)(Event *)` get different alias sets, and loads float past
+  stores between them. Use the one typedef everywhere (00533790: 61 -> 12 with real types and typedefs).
+- **Which compiler: a load hoisted above stores of the same C type decides it.** 00508F90: retail reads
+  `D_0064A26C` (unsigned) before three `blk->x = 0` int stores. The no-strict-aliasing compiler cannot move that
+  load (12 off, and a local `n = D_...` copy changes the allocation); the default strict compiler gives it at once.
+  The sibling 00508840 is a no-strict-aliasing match, so siblings do not share the marker reliably: try both.
+- **A load that stays before a store of another type = the stored field has the load's type.** 00508F90 kept
+  `lw err` between `sw zero,addr` and `sw zero,res.list` only with `Result.list` typed `int` (a pointer-typed
+  field has another alias set and sched1 puts the store first). Statement and declaration order did nothing.
+- **An argument register that already holds the right value is the argument.** `jal f; nop` with `$a1` holding a
+  global loaded for the compare just before: the call is `f(&list, capacity)`, not `f(&list, p->index + 1)`.
+- **Statement order is a search space under strict aliasing.** Stack and field stores keep source order on sched
+  ties, but saved-register choice and load pairing follow the exact statement order; brute-force permutation of a
+  fill block (5 s per judge run) found the retail order three times in 00533790/00533CE8.
+- **Flag locals: declaration-with-initialiser order picks the saved registers and the spilled one**; the emitted
+  init order is not the source order (0053CE50: `client, udp, port, ext`).
+- `cond1 && cond2` in one `if` with a single `else` (local `Conn *c = self->conn`) gives `bne ..; daddu a1,a0` with
+  the copy in the slot; nested ifs with duplicated else bodies coalesce the copy away.
+- `if (err == 0) { ...; return err; }` returns `daddu v0,zero,zero`; an if/else falling into the common
+  `return err` gives `daddu v0,s3`. `out->err = 3; err = 1; out->x0 = err;` (variable assigned after the first
+  store) gives `li v0,3` before `li s2,1`.
+- A value in `$a0` from `lw a0,0x40(v1)` in each arm with a joined `addiu s1,a0,N` = the add written in each arm
+  (`p = tbl->e[i].p + N;` twice, cross-jumped), not a shared `base` variable. A second assignment to the same
+  variable makes a call result a real variable (`daddu a0,v0`).
+- **C++ vs C for `&local` call arguments (004BDF68, open).** g++ 2.96 builds the whole function as trees first, so
+  an address-taken local is in the stack before any RTL: `&name` expands to a pseudo `fp+N`, gcse shares it
+  between two calls and reload rematerialises it through `$v0` (`addiu v0,sp,N; daddu t0,v0`, +4 instructions).
+  The C front end expands statement by statement and passes `(addressof)` straight into the argument register
+  (`addiu t0,sp,N`). But the same function needs its callees nothrow (three plain `beqz`/`blez` where C without
+  the mark gives `beql`/`blezl`, section 8c), which only `throw()` in C++ provides for declared-only callees.
+  Both at once need the callee bodies in the file; no single-function source reached it. Do not retry 004BDF68
+  without a way to mark C callees nothrow or to keep g++ from sharing the address pseudo.
+- **Packet readers with unaligned block moves (00514D90, open).** Every `H2`/`W4`/`B16`/`B20`/`B100` struct
+  assignment is a `movstrsi_internal` with four scratch registers that reload hands out round-robin, so one
+  different reload early in the function shifts the scratch register of every later copy: a 225-instruction diff
+  can be a single cause. Count the rotation (print the `lwl`/`ldl` registers of both sides), do not read the diff
+  line by line. Retail there has `li v0,2` (the first `case` constant) as the first body instruction and the id
+  copy on `$v1/$a0`; `int n = 2; ... p += n;` plus a `do { } while (0)` header block reproduces the first 17
+  instructions but not the rest. Byte-wise copies give `lbu`, packed-int copies to a stack slot give `sw`: both
+  wrong, retail's `lb`/`swl` come from block moves.
+
+## 35. Worker fV2 round (2026-12-03), library lane: matched 005570E0 (1608 B, soft-double loop)
+
+Read the loop pass's own log (`tools/rtl_dumps.py FILE --as ADDR`, then the `.loop` dump: "giv at N combined
+with giv at M", "reduced to", "not worth while, A vs B", "Reversed loop") before guessing at strength-reduction
+residuals: every difference below was read there, and none of them needed a pointer or volatile hack.
+
+- **Which base register an array address gets is decided by the field offset mod 16.** For `p->f[i]` with a
+  variable index, expand forms `(p + (offset mod 16)) + (i*size + offset - offset mod 16)` (DECL_OFFSET_ALIGN
+  is 128 bits on the EE), so a field at 0x88 goes through an invariant `p+8` and one at 0x90 through `p`
+  (or `p+16` for a member at +8 of an element whose array starts at +8). Loop's `combine_givs` only merges
+  givs whose bases are the same pseudo, so **rows of `struct Vec3 {double x,y,z} a[6]` give two pointer
+  families (x and z together, y alone), where `double a[6][3]` gives one**. Retail keeping two induction
+  pointers 8 bytes apart for one table (`-0x90(fp)` and `-0x90(v1)`) is this: write the element as a struct.
+- **An unreduced `addu v0,idx8,base; sd v, K(v0)` next to reduced pointers** is a store whose giv stood alone:
+  one DEST_ADDR giv has benefit 4, lifetime 1 (4*1*33 = 132 against the loop's insn count), not worth reducing,
+  while two combined ones are. In a then/else pair of stores to the same element both combine and both are
+  reduced, unless the then-store's address giv "cannot derive": a CODE_LABEL between the address computation
+  and the store of a conditionally executed assignment sets `cant_derive`. The label comes from an inline
+  conditional in the right-hand side that is not a call: **builtin `fabs(x)` on soft doubles** (ABS_EXPR
+  expands to move, `dpcmp`, `bgez`, `0 - x`). A `static inline` abs function does not do it (calls are
+  pre-expanded before the lhs address), a ternary does not either (fold distributes the outer `- 50.0` into
+  both arms and duplicates the store). Once that store stays unreduced, `i` is still used, so the loop is no
+  longer reversed to a count-down and the invariant `p+8` survives: three retail features from one source fact.
+- **Soft-double code: reading the shapes.** `daddu a0,zero; jal dpsub` is unary minus (0 - x). Constants come
+  as `ori; dsll32` when the upper 16 bits suffice (decode `ori K; dsll32 n` as `K << (32+n)` truncated to 64
+  bits: `0xFF80 << 46` is +0.5, not -0.5) and from .rodata otherwise; .rodata doubles with a zero low word and
+  29 zero bits are float-precision values: write them as hex doubles (`0x1.22f368p+9`).
+- **A value copied to a callee-saved register just to be squared** (`daddu s5,v0; daddu a0,s5; jal dpmul;
+  daddu a1,a0`) is one source variable reused later for something that does live across calls (here `t` for
+  the three coordinate differences and then for the average). Separate variables put it straight in `$a0`.
+- **Spill slot order = pseudo number order** (reload's `alter_reg` loop): parameters first (0x50, 0x54 after
+  a 0x48-byte local array), then locals in declaration order, then loop's new pointers. A frame that shows
+  `this` and another argument between an array and three doubles means the doubles are scalar locals, not a
+  second array.
+
+## 36. Worker fV1 round (2026-12-03): matched 004BD4A8; 004C4218 at 18/259, 0049BE10 at 36/178
+
+- **A recorded match whose source is gone is a recipe, not a loss.** 004BD4A8's wB3 draft had been deleted; the
+  diary line plus the solved siblings (004BC978 types and `ENT` macro) rebuilt it in three judge runs. New detail:
+  the empty-slot test is written `(p[0] | p[1]) == 0` (a bare `or`), not through the `get16` inline (`sll 8; or`);
+  `int` count/first/last/j (u16 locals add `andi` and turn `slt` into `sltu`).
+- **cse1 reuses a value across skipped if-blocks by value, not by register.** On the path "around b, around c, into
+  d" a second `x | C` in block d is replaced by block 1's result even when written with another variable holding
+  the same value. Retail recomputing `or v0,t3,a2` in a later block, with the operand held in a copy
+  (`sra a0,v0,2; daddu t3,a0`), = the source assigns ONE function-scope variable in several blocks
+  (`q = (r*3) >> 2; ... if (c) { q = r >> 2; ... } if (d) { q = (r*3) >> 2; ... }`): the skipped block's set
+  invalidates q, cse1 cannot reuse, gcse (one pass, one expression level) PREs only the `sra` into a new register
+  and leaves the copy, and the `or` above it stays in each block (0049BE10: 127 -> 36).
+- **The copy left by that PRE is not tied** (both registers are multi-block pseudos, so local-alloc never sees
+  them); regmove then rewrites the later use in the first block to the copy. A `daddu rX,rY` right after the
+  instruction that computes rY, with rX used from there on, is this pattern, not a `long` conversion.
+- **Masks on a byte-assembled word survive only where their constants are shared.** `GET32(p)` with
+  `& 0xff000000` / `& 0xff0000` masks: the first use in the function folds the masks away (combine sees the
+  constants), but the hoisted `lui 0xFF00` / `lui 0xFF` stay at the top for the later uses. An unmasked first
+  read with masked later reads and both `lui` in the prologue = the same masked macro everywhere (004C4218).
+- **Slot offsets added as separate index registers** (`addiu a0,t0,0x10; addiu t3,t0,0x20`, every store at
+  `0..0xC(base+idx)`) = `int o1 = i * 0x2C + 0x10;` locals added to `(char *)root->s`; a `u32` sum inside one
+  macro folds the constant into the displacement.
+- A shared fail block in the middle of a function (`lui; b; ori`) reached by several tests = one `if` with
+  `||` and comma expressions (`length < 12 || (n = ..., n < 7) || (n -= 6, q == 0) || ...`); separate
+  `if (...) return E;` lines each put `ori` in their own delay slot.
+- `count * 4 + (int)q + 0x24` gives `addu v0,v0,s5` (index first); pointer forms give `addu v0,s5,v0`.
+- `s->weight += x - 2` is refolded to `(weight + x) - 2`; `int w = x - 2; s->weight += w;` keeps `addiu -2` first.
+- Read order of byte-assembled locals is a search space: 120 orders of five `RAW32` reads ranged 18..135.
+- Open (004C4218, `build/swarm/fV1/004c4218.cpp`): `addu a1,a0,t3; lw v1,4(a1); daddu a0,a1; ...; sw v0,0(a0)`.
+  Sixteen source forms give `addu a0,a0,t3` with no copy; by the rule above the store base is probably a
+  multi-block variable, but duplicating the store into both `kind` arms is worse (46).
+- Open (0049BE10, `build/swarm/fV1/0049be10.cpp`): constant 0x30000000 and `r << 16` take each other's
+  register (a2/t0), and blocks b/c compute w1 before w0.
+
+## 37. Worker fW2 round (2026-12-03): matched 00525390; 0052B6A0 at 2/267
+
+- **Which locals live in memory, and in what order (C front end).** `put_var_into_stack` uses the lazy
+  `ADDRESSOF` form only when the variable's mode equals its promoted mode. So in C:
+  - a `u16`/`short`/`char` local (promoted to SImode) goes to the stack AT ONCE, at the first textual `&x`, in
+    first-`&` order, 2-byte aligned (`((u8 *)&a)[0] = p[0]` gives `sb; sb; lhu; andi; sh` on the slot);
+  - an `int`/pointer local whose address is taken gets its slot later, at `purge_addressof` (after all the
+    promoted ones), only if the address really is needed;
+  - a `union { u16 s; u8 b[2]; }` local is HImode but NOT promoted: it stays a register and `u.b[0] = x` becomes
+    `lhu; andi 0xFF00; or; sh` bit inserts once it is forced to memory;
+  - any BLKmode local (a struct of u16 fields, even 8 bytes) is 16-byte aligned on the stack;
+  - a plain flag kept on the stack with `sw zero` at entry and `lw` at each use can simply be the pseudo that
+    lost the last callee-saved register (spill slots come after the locals).
+  Retail's `sp+8 ext, +A a, +C k, +E e, +10 size1, +12 h, +14 size2, +18 slot, +1C raw, +20 extra` in 0052B6A0 is
+  exactly that: seven address-taken `u16` in first-use order, two SImode addressable locals, one spill.
+  `volatile` gives the same layout but kills the `daddu a0,v0; beqz a0; sw v0,slot` forwarding. C++ (trees
+  first) puts every address-taken local on the stack in declaration order, but copies a by-value
+  `struct { int a, b; }` argument through `ldl/sdl` temporaries; C passes it with one `ld` from its home.
+- **A local load hoisted above a store to a stack scalar = the load is a struct member through a pointer.**
+  `lhu k; lhu 0(s1); andi; andi; beqz; sh k`: alias.c's fixed-scalar-against-varying-struct rule says a scalar
+  at a fixed address never conflicts with `p->field`, under any aliasing mode. `msg[0]` with `u16 *msg` keeps
+  the order `lhu; andi; sh; lhu`; `msg->flags` lets sched1 float the load (0052B6A0: 26 -> 21).
+- **A stray register copy of a pointer computed before a loop (`addu s0,s1,s3; daddu s2,s0`) = gcse PRE.**
+  Source computes the same expression twice: `first = (u8 *)msg + pos;` before the loop and
+  `p = (u8 *)msg + pos;` as the FIRST statement of the `while` body. PRE moves the loop's copy to the back edge
+  (`bnez; addu s0,s1,s3` in the delay slot) and leaves `first = T` as an untied copy. Writing `first = p` or
+  `p = first` gets copy-propagated away and loses the register (and here the tenth pseudo, so a spill too).
+- **Unaligned 4-byte read into an int that is later passed by value**: `int raw; __builtin_memcpy(&raw, q, 4);`
+  gives `lwl/lwr/swl/swr` with the slot assigned at purge time (after other SImode addressable locals). A union
+  with a `char[4]` struct member gets its slot earlier and changes the frame order.
+- **`ori s5,K` before a call and `bnez v0,ret; daddu v0,s5` after it** = `status = K; if (call()) break;` with the
+  loop followed by `return status`. `return status` right there is constant-propagated (`ori v0,K`) and the
+  assignment dies.
+- **Global-alloc order of two callee-saved variables is refs weighted by loop depth over live length**: one
+  `return status` inside the loop counts double. `if (status) goto done; } done: return status;` against
+  `if (status) return status; } return status;` emit the same instructions but swap `status` and the context
+  pointer between s4/s5 (0052B6A0: 21 -> 2). `if (status) break;` changes the loop shape instead.
+- `if (a == 0) { r = f(); if (r) return r; } else more = 1;` gives `bnel a,join; li more,1` then the call with
+  `beqz v0,join; nop; b ret`; the arms the other way round give `beqz` + `b join`.
+- An ignored `int` result again: `lhu v1; andi v1,v1,K; beqz v1` right after a call whose result is unused =
+  the callee returns `int` (v0 is still the dead result's register); `void` gives v0.
+- **Local-alloc: a store's constant against the slot address (00525390).** `li v1,8; addu a0,s1,v0; sw v1,4(a0)`
+  (constant in the lower register) = the length is a function-scope variable, `int len = sizeof(h);`, used for
+  `total + len`, `.size = len`, `total += len`. A literal 8 gives `li a0,8; addu v1,...`. Nothing else in the
+  block moved it (statement order, index local, pointer local, inline `add()` member: 4/174 each).
+- `i = 0; if (o->count) do { ...; i++; } while (i < o->count);` gives `daddu n,0; beqz; daddu i,0`; the `for`
+  form initialises `i` first. A local `Entry *entries = o->entries;` before `c2 = chan * 2;` puts the `lw` first
+  in the pair of loads (statement order is the load order here).
+- Open (0052B6A0, `build/swarm/fW2/0052b6a0_best.c`): `if (slot == 0)` after the `& 0x8000` test loads the
+  stack variable into `a2` in retail (`lw a2,0x18(sp); bnel a2`), a block-local pseudo (v0) in every draft. It
+  looks like a reload register or an `a2` copy preference: a temp `s = slot` shared with the `C300`/`C640`
+  argument is either merged away or spilled to its own slot (+4 instructions); arm order and `!slot` do nothing.
+
+## 38. Worker fW1 round (2026-12-03), near-miss lane: no new matches; one class closed as not C, 00565EF8 60 -> 39
+
+- **`sdr; sdl` / `swr; swl` to an aligned `$sp` slot is assembly text, not compiler output.** The compiler's
+  `movdi_usd` / `movsi_usw` patterns (mips.md) print plain `sd` / `sw` whenever the address is `$sp` or `$fp` plus
+  a multiple of 8 / 4, and its block moves print `sdl` before `sdr`. The reversed order is the later assembler's
+  expansion of a literal `usd` / `usw`. Exactly ten functions have it on the stack, always
+  `qmfc2.ni $v0,$vfN; pcpyud $v1,$v0,$v0; usd $v0,N($sp); usw $v1,N+8($sp)`, and all ten are unmatched: 003905B0,
+  00390980, 003B8530, 003B8EA0, 003D51B0, 003E2710, 003E8790, 0044DCC0, 004522D8, 0049E2D8. The original stored
+  the VU0 register through an inline-asm macro with a memory operand; through a pointer in a register the same
+  macro is indistinguishable from the C packed store (twin 00390660 matches in C). 21 C forms of the local
+  (inline helper with pointer or reference parameter, union / packed / array / `char[12]` locals, integer pointer
+  casts, volatile, pointer variable, the local owned by an inline or a constructor) all give `sd`. These stay open
+  under asm_policy (the store would be asm statements 3 and 4); do not spend C attempts on them.
+- **sched1's register-pressure tie-break reads the death notes of the source order.** `INSN_REG_WEIGHT` is
+  computed before scheduling, so an argument copy `$f13 = v` written after five stores of `v` carries v's
+  REG_DEAD note (weight +1 - 1 = 0) and ties with the stores; the next tie-break is the dependents count, and the
+  copy (the other argument copies and the calls depend on it) wins and is hoisted. `v` then overlaps `$f13` and
+  cannot take it (0039A480: `lwc1 $f0` + `mov.s $f13,$f0` against retail's `lwc1 $f13`). Retail's stores read
+  the hard register, which only regmove's `optimize_reg_copy_1` produces, and only when the copy precedes the
+  stores in the insn stream before sched1. Read `-fsched-verbose=5` (prio, cost, dependents per insn) before
+  trying statement orders: `build/swarm/fW1/dumps.py SRC OUTDIR` keeps all dumps with that trace on Windows
+  (`tools/schedtrace.py` only runs under Linux, its shell command uses `$HOME`).
+- **Equal-priority loads: memory dependents decide, then the unit.** A load through a pointer that later stores
+  may alias collects those stores as dependents and is issued before stack loads of the same priority
+  (00423DD8: `in[0]`, `in[1]` before the sine/cosine slots). With an issue rate of 2 and one memory unit, a
+  low-priority address add fills the free ALU slot beside the second load, so it lands between the loads in
+  local-alloc's numbering and lengthens every quantity born before it. Write the quantity spans down
+  (refs / span, span counted on the sched1 order) before sweeping: there the four orders that keep `c` before `s`
+  all break one inequality, which 106 source forms confirmed.
+- **A pointer with no base keeps a reload in a loop arm.** A slot pointer assigned back into the parameter
+  variable (`o = (Obj *)&o->slots[idx]`), or computed from an `int` handle, has no REG_BASE_VALUE, so a stack
+  store in the loop kills the `p->len` expression in gcse and PRE re-inserts the load at the end of the arm
+  (`lw` only on the path that stored). With a single-set pointer derived from a pointer parameter the store is
+  known not to alias, the load is fully redundant and loop.c hoists it. Sony's gcse prints an `LDST list` and kills
+  loads by `true_dependence`, not by the snapshot's any-store-in-block rule (00565EF8: 56 -> 39).
+- **Local slots are 16-byte aligned per object in declaration order** (C++): `u8 buf[32]; Res r; int idx;` gives
+  0x00 / 0x20 / 0x30 and the by-value return copy 0x40; a buffer at `$sp+0` needs no saved register for its
+  address (`daddu a1,sp,zero`). A struct of four `u16` returned in `$v0` is copied to a temp and assembled with
+  four `lhu` + mask + `or` steps (expand_return on a BLKmode value): that tail is the return type, not source.
+- Open (00565EF8, `build/swarm/fW1/00565ef8_best39.cpp`): retail reads `sl->len` before the stores to the result
+  (ahead of the loop and in the arm: `lhu; lw len; or; sh`) and still reloads it per stored iteration: free in
+  sched, killed in gcse. In alias.c only `fixed_scalar_and_varying_struct_p` separates the two (sched passes
+  `rtx_varies_p`, gcse `rtx_addr_varies_p`): strict aliasing, the result store flagged scalar (`mem/f`) and `len`
+  alias-compatible with it. 150 variants did not produce a `mem/f` half-word store inside the 8-byte result.
+
+## 39. Worker fX1 round (2026-12-03): matched 003A7AB8 (2008 B); 00175920 at 2/374, structure solved
+
+- **Class neighbours beat byte similarity.** 003A7AB8 (RaceSimplePanel setLocation) shares no long instruction
+  runs with its solved siblings (RaceOnboardPanel / RacePriusPanel setLocation), yet their header, compiler
+  marker (no-strict-aliasing) and statement style made the kept m2c draft match in two judge runs. For a named
+  method, grep `src/` for the other classes' method of the same name and for the callees before anything else.
+- **m2c address temporaries are not variables.** In a layout function of call triples
+  (`setLocation(obj, x, y); setSize(obj, w, h); setAlignment(obj, a, b);`) every `temp_sN = arg0 + K` and
+  `temp = right - 0x1A` of the draft is cse output: write `arg0 + K` and the coordinate expression at each
+  call and let cse, the allocator and sched place them (149 -> 0 of 501 with one more rule below).
+- **`addiu a3,s6,K; lw v0,0(a3); ...; sw v0,0(a3)`** (an address kept in a register for one read-modify-write,
+  not folded into the offsets) = the field is reached through a block-local pointer:
+  `{ s32 *p = (s32 *)(arg0 + 0x290); *p &= ~0xFF; }`. `FIELD(arg0, 0x290) &= ~0xFF` folds to `lw/sw 0x290(s6)`.
+- **`lui v1,HI; addiu v0,v1,LO` (high part and address in different registers) for a constant address stored
+  once** = the high part is a pseudo shared across blocks that got no register, re-emitted by reload into the
+  next free register. The source that gives it: the same symbol stored earlier in a store that flow deletes as
+  dead. Typical C++: constructor writes the base vtable then the derived one (`pc->vtbl = BaseVt;
+  pc->vtbl = DerivedVt;`, only the second `sw` survives), destructor resets the base vtable in every exit
+  path. gcse makes the later `(high BaseVt)` reuse the first one, flow (mem_set_list) deletes the overwritten
+  store, the hi pseudo crosses calls with all saved registers taken and stays unallocated. Tried and NOT
+  giving it: a temp or function-wide variable for the address, inline destructor, a doubled store at the
+  tail, `Sym + 0x20` spellings, symbol type shapes (00175920).
+- **All nine saved registers in use = function-scope pointer locals stop getting registers.** `Cb *pc = &c;`
+  then shows as `sw v0,0x20(sp)` for `pc->vtbl = ...` (reload substitutes the equivalent address) and as
+  `addiu v0,sp,0x20; daddu a3,v0` where it is passed. The sibling with one saved register free keeps the same
+  source in `$s5` (001756A0 against 00175920): do not change the source, count the saved registers.
+- **Ignored `int` results, three more sightings** (section 32): `jal ctor; lw v1,0(fp)` (next load in v1),
+  `jal f; li v1,1; beq s0,v1` (switch constant in v1) and `jal dtor; lui v1` each needed the preceding callee
+  declared `int`. With the shared-hi rule above the destructor goes back to `void`.
+- **An early-exit arm that ends in the function's cleanup shows as `b` into the middle of the main arm's
+  tail** (here onto `jal dtor` with only `daddu a0,sN` in the slot). Write the cleanup twice (`...; return;`
+  in the arm); one shared tail gives `jal; li; b` in the arm instead. A phi pointer (`del = pa` in both arms,
+  one call) compiles to the same code.
+- `default: ok = 0;` in a switch whose other cases leave `ok` alone is what puts `daddu s7,zero,zero` in the
+  delay slot of both default branches although `ok` was initialised to 0 above.
+- **Global-alloc order is priority, then pseudo number; one insn of live length flips it.** Two pseudos with
+  the same reference count take saved registers in the order of `floor(log2(refs)) * refs * 10000 / length`
+  (`tools/alloc_table.py ADDR FILE`, column `pri`). 00175920 with the constructor rule: `arg0` 7 refs / 261
+  insns (536) against the main arm's array pointer 7 / 260 (538) = `$s5`/`$s6` swapped in 20 rows and nothing
+  else wrong. Insns that leave no code still count (unallocated pointer definitions, the shared hi, no-op
+  copies, `(use (const_int 0))` after a call that ends an `if` body). Open: one such insn less in block 1 or
+  the else arm, or one more between the last `*arg0 = nv` and the array destructor
+  (`build/swarm/fX1/y2.cpp`; `li4.cpp` is the 2/374 draft without the constructor rule).
+
+## 40. Worker fX2 round (2026-12-03), unit_00494578 network senders: no match; 00530630 at 3/308, 005303F0 structure solved, 0052B6A0 still 2/267
+
+Drafts: `build/swarm/fX2/00530630_best.cpp` (C++ exceptions-as2004), `build/swarm/fX2/005303f0_best.c`
+(C, as2004g). Rules that moved rows (each checked with the judge):
+
+- **Frame slots of C++ locals follow declaration order** when all are declared at function scope; a BLK
+  struct takes a 16-byte-rounded, 16-aligned slot. `struct {int a,b;} __attribute__((aligned(8)))` is DImode:
+  `x = T()` zeroes it with one `sd zero`. A plain (BLK) pair needs `*(long*)&tmp = 0` for the same `sd zero`.
+- **Two `lhu` of the same stack u16 around a compare** (`lhu v1; sltu; beqz; lhu v0; subu`) = the clamp
+  variable is `unsigned short n` (`n = 8; if (len < 8U) n = len;`): shorten_compare makes a HImode compare
+  whose load does not CSE with the later zero-extended load. `int`/`unsigned n` gives one load.
+- **`addiu sN,sp,K` hoisted into a saved register + `ldl/ldr K(sN)`** = the local is used through a pointer
+  local (`Id *hp = &h; f(hp); x = *hp;`), not `&h` twice.
+- **`beql` to the return right after a call in only one arm** = the null check lives in that arm only
+  (`else { ...; conn = get(0); if (conn == 0) return ...; }`), not after the join.
+- **Two stores in swapped order** (`sw` of the constant before the loaded value): load into a local first
+  (`int ga = G->a; src.a = 1; src.b = ga;`).
+- **Declaring an ignored callee `int` instead of `void`** shifts the next temp from v0 to v1.
+- **`ld a0,K(sp); lw v0,off(v1); jalr v0` with the 8-byte id never spilled to a temp** = `struct {int a,b}`
+  passed BY VALUE from C (as2004g). The same in C++ adds a 0x20 temp to the frame. 005303F0 uses it for
+  both the vtable `bad(key)` call and `func_00531F40(0, key, ...)`.
+- **Loaded `r->id` / `r->arg` shared between global stores and the next call's arg registers** = the call
+  passes the globals just stored (`open(&key, api, Hook.data, Hook.id)`); cse forwards the stored regs.
+  Passing `r->arg, r->id` again reloads.
+- **A vtable fn-pointer load that stays after preceding int stores** = the slot has the stores' alias set:
+  declare it `int open;` and cast at the call. A real function-pointer field (own alias set) lets sched1
+  hoist the load above the stores.
+- `addu s1,v1,s1` (operands swapped) = `p = r->len + p`.
+- Open, 00530630 tail: retail `andi v1; sh v1,0(fp); daddu t0,v1; ldr/ldl a1` (total not tied to t0). The
+  unaligned U64 field load is `unspec [mem:BLK alias 0]` (movdi_uld), so it always depends on the `sh` and
+  sched puts the store last; a typed `*(U64*)p` load gives retail's order but `ld`. Not tried: the whole
+  function as C with the id passed as a by-value pair (as in 005303F0).
+- Open, 005303F0 vcall block: retail loads call, id, api, arg in one group, then the three stores in source
+  order, then the fn pointer, `a0 = &key` in the delay slot. Pointer-typed hook or request fields let the
+  loads float but reverse the stores and swap s1/s2; locals for id/arg do the same.
+
+## 41. Worker fY2 round (2026-12-03), sibling lane: matched 004E7600 (2128 B) and mMBox__doRenderChildren 002B8778 (1320 B)
+- Finding candidates: masked-opcode similarity of every open function against every matched one
+  (opcode/funct 3-grams, then difflib on the opcode sequence; build/swarm/fY2/scan.py) plus
+  same-named methods in config/symbol_addrs.txt (build/swarm/fY2/scan3.py). Two open functions had
+  a donor nobody had used: 004E7600 <- 002EAFE0 (0.82) and mMBox <- mDBox (by name only, 656 B vs
+  1320 B, similarity too low for the scan).
+- **Inlined `map<string,string>::erase(iterator)`** (004E7600): take the SGI
+  `_Rb_tree_rebalance_for_erase` text from func_002EAFE0 and the Rep/Str/Pair/Tree header of
+  func_004EA4B0; `if (!value) { Iter it = m.find(Str(key)); ... m.erase(it); } else
+  m.insert(Pair(Str(key), Str(value)));` gave 18/531 on the first compile.
+- **A bool-returning inline in an `if` gives REG_BR_PROB 5000, a pointer compare written in the
+  `if` gives 3999** (predict.c: the bp pass sees `sltu`/`xor` feeding the branch, not EQ/NE, and
+  falls to PROB_EVEN; reorg's `mostly_true_jump` treats >= 5000 as likely and fills the slot from
+  the target). Symptom: retail `beq a,b,epilogue` with the first fall-through insn in the slot,
+  draft `beq a,b,epilogue+4` with `ld s0` stolen from the epilogue. Fix: `if (it.node !=
+  e.node)` instead of `if (it != end())`.
+- **Then read the `end()` temporary through a const reference**: `const Iter &e = m.end(); if
+  (it.node != e.node)` keeps the stored header in its register (the reference is the same address
+  pseudo as the store); `Iter e = m.end(); if (it.node != e.node)` or `m.end().node` reloads it
+  from the slot (`lw v0,0x10(sp)`, header moved to a0: 20/531).
+- **`a[var] = 0` vs `a[0] = 0` before a loop** (mMBox): initialising the row arrays as
+  `rowH[rows] = 0; rowE[rows] = 0;` right after `int rows = 0;` (not with a literal 0) took the
+  draft from 318/333 to 34/330: the pre-loop address expressions make the float array's address
+  its own giv (`addiu v0,sp,0x190; move s4,v0`) and leave the int array on base + PRE'd
+  `rows*4` (`sll s2,s6,2` on the bnel path, `move s2,fp` on the other).
+- **Order of the reset inside a wrap block decides giv order and s-register homes**: `if (col ==
+  n) { col = 0; rows++; ... }` (reset first) emits the giv initialisers as rows*4, &rowH, &colW,
+  col*4 and matched; `rows++; ...; col = 0;` emits the column givs first. Same in the second
+  loop: `c = 0;` before the call in the row-end block moved c/&colW/&rowE/c*4 from s6/s2/s5/s4
+  to retail's s5/s6/s4/s2 (15/330 -> MATCH).
+- Two out-parameters whose stack slots swap roles between calls (`get(child, &h, &w)` then
+  `getWindowSize(self, &w, &h)`) are one pair of locals passed in the other order, not four.
+
+## 42. Worker fY1 round (2026-12-03), near-miss lane: matched 00175920 (1496 B); 00530630 still 3/308 with the scheduler tables read
+
+- **`if (p) v = call(...);` leaves a `(use (const_int 0))` insn after the call; `v = p ? call(...) : 0;` does
+  not.** The insn makes no code but counts in the live length of every pseudo live there, so it can flip a
+  global-alloc priority tie (section 39). A hand-written `dynamic_cast` (null test + `__dynamic_cast` call)
+  is a conditional expression in the front end: write it as `?:`. 00175920: `arg0` 261 -> 260 insns, equal to
+  the array pointer's 260, the lower pseudo number wins, `$s5`/`$s6` right, 20 -> MATCH
+  (`src/gamedata/unit_001742D0/mMemoryCardFile__m_loadInstance.cpp`). When a saved-register pair is swapped
+  on a one-insn margin, look in the `.19.lreg` dump for `use`, unallocated definitions and no-op copies
+  inside the longer range before touching statements.
+- **Scheduler tables on demand.** `-fsched-verbose=9` next to `-da` prints, per block and per pass
+  (`.17.sched`, `.25.sched2`), each insn's priority, cost and forward dependences plus the ready list of
+  every cycle (`build/swarm/fY1/sv.sh FILE`, run inside WSL). Read these before guessing why a store or a
+  copy moved: priority = longest cost path to the block end; ties go to the earlier insn.
+- **A hard-register argument copy `tN = A` ties A to tN only if A dies there.** `andi v1; ...; daddu t0,v1`
+  (value kept in v1, copied to the argument) means that after sched1 some use of A (typically the store of
+  the same value) still came after the copy. A store whose only successor is the call has priority 2 in
+  sched1 and sinks to the end, so A stays untied; a store that a later load depends on gets the load's
+  priority plus 2, runs first, and A becomes the argument register (`andi t0`).
+- **C and C++ differ in sched2 for a store before a call.** C: the store->call link is free, the store keeps
+  priority 2 and ends in the call's delay slot (`jal; sh` in 005303F0). C++ (-fexceptions profile): the link
+  costs 2, the store is pulled up to just after its operands. Language of a function in a mixed-looking unit
+  can be read from this.
+- **Alias sets of 8-byte reads.** C++: every aggregate access and every unaligned (`uld`) read is
+  `unspec [mem/s:BLK ... 0]`, alias set 0, whatever the spelling (aligned(4) typedef field, packed field or
+  struct, union, by-value struct through `...`); only an aligned `ld` carries the scalar's alias set. C: a
+  by-value `struct {int a,b}` argument read from a 4-aligned field is `uld` with the struct's own alias set
+  and no temporary (C++ copies it to a 0x20 frame temp first, except through an ellipsis).
+  Typed pointers, references and array typedefs of an aligned(4) typedef all drop the alignment (`ld`).
+- **A link can exist in one scheduling pass only.** Before reload a store through a pointer pseudo set once
+  from a frame address has a known stack base: it is independent of loads from symbols
+  (`base_alias_check`). After reload the same store through a hard register has no base and depends on
+  every alias-set-0 load before it (00530630: `sh v1,0(fp)` gains a link from the `D_0064B47C` load in
+  sched2 only).
+- Open, 00530630 tail (`andi v1; sh v1,0(fp); daddu t0,v1; ldr/ldl a1`): needs sched1 to leave `sh` after the
+  t0 copy and sched2 to see `sh` before the `uld` with a link. `uld` before the store (comma expression,
+  fX2 draft) gives the first but an anti link in sched2 (store after `ldl`); `uld` after the store (inline
+  with `const` reference to a packed member, `build/swarm/fY1/q1.cpp`) gives the second but `andi t0`.
+  The same inline over an aligned field (`p7.cpp`) is retail exactly, with `ld`. Whole function as C
+  (`n4.c`): tail registers right, `sh` in the delay slot, `&src` hoisted out of the loop, 66.
+
+## 43. Worker fZ1 round (2026-12-03), donor lane: matched 004CB7B0, 00606020, 001D4698; 004A0F68 94 -> 7/117
+- Finding candidates beyond section 41's scans (all in `build/swarm/fZ1/`): `scan_callees.py seq`
+  (difflib on the ordered `jal` targets against every matched function: 004A0F68 <- 004A21F0 at
+  1.00 although the opcode scan did not pair them), `scan_stl_neighbors.py` (open functions whose
+  nearest matched neighbours carry the stl marker or include `stl_*.h`), `scan_fresh_donors.py`
+  (donor source newer than the open function's last diary entry; file dates are blurred by
+  organize.py moves, read the diary dates too). Also grep the diary of open functions for
+  "spelled out"/"STL": two of the three matches were hand copies of template code.
+- **A hand-struct or spelled-out copy of STL code that stalls on s-register homes: use the real
+  template.** 004CB7B0 (72-78 off for every earlier draft, 9/78 on the first compile): the unit's
+  own header (`GameAlloc`, `map<int, void *>` from 004CB040) and `m.clear()`, `m.~Map()`, a
+  `Map::const_iterator` loop. 00606020 (`__default_alloc_template<false,0>::_S_chunk_alloc`,
+  10-27 off spelled out with extern globals): `#include <stl_alloc.h>` and the explicit
+  instantiation of the one member, `template char *__default_alloc_template<false, 0>::
+  _S_chunk_alloc(size_t, int &);` (class statics get other address pseudos than file externs).
+  Before the include: `#define malloc func_00575DC8` and `#define __THROW_BAD_ALLOC ...` (no
+  iostream). `template class X<..>;` instantiates every member and the judge takes the first.
+  asm labels on `template<>` declarations of members are ignored: the mangled statics resolve
+  through tools/resolve_symbols.py after a full build; record the function's own mangled name
+  with `stl.record_symbols` (config/stl_symbols.txt).
+- **`delete p` of a class whose destructor is `throw()`** (`struct Sub { ~Sub() throw()
+  asm("func_004CA4D0"); }; delete self->sub;`) gives `beqz p` + the two-argument call (p, 3);
+  without `throw()` (or as `if (p) dtor(p, 3)`) the null test is `beql`.
+- **`const_iterator it = m.begin()`** stores the begin node twice (iterator temporary at its own
+  slot, then `it`); `iterator it = m.begin()` stores it once. Retail's `sw v0,0(s1); sw v0,0(sp)`.
+- **A stride kept in a register (`li t1,0x2E0` before the loop, `addu p,p,t1` inside)**
+  (001D4698): the stride is a variable set BEFORE the loop and the access is indexed with a
+  multiply, `int stride = 0x2E0; ... *(char *)(p + i * stride)`. gcse's constant propagation
+  cannot put a constant into the `mult` insn, and loop.c reduces the giv with a register
+  `mult_val`. Folded to `addiu p,p,0x2E0` by: `p += stride` (cprop into the add), `i * 0x2E0`,
+  and an inline `mul(i, 0x2E0)` inside the loop (its parameter set is a movable, which
+  `simplify_giv_expr` reads through). Outside loops the inline `mul(v, K)` is what keeps a real
+  `mult` by a `li` register.
+- **Index-first `addu` on a scratchpad slot** (004A0F68: `addu v0,idx,base; addiu s1,v0,0x1D`):
+  the address is integer arithmetic, `(volatile u8 *)(ch * 12 + (int)p + 0x1D)`. Every pointer or
+  array spelling (`&p->chan[ch].flag`, `p->chan + ch`, byte arrays, `ch*12 + (char *)p`) is
+  canonicalised base first.
+- **A pointer in one saved register for the entry test and a second one for the loop test, with a
+  call-crossing value pushed to the stack** (004A0F68): the flag is read through a small
+  `static inline volatile u8 *flagp(...)` called at both places (not one pointer local: 86, not a
+  value-returning inline: 28). loop.c hoists the second call's address as a copy of the first.
+- **An s-register home that differs between a parameterised inline and the open-coded loop**
+  (004A0F68 unlink loop, open): global.c pass 0 keeps a pseudo out of the registers a
+  lower-priority conflicting pseudo prefers; that pseudo's preference for `$v0` is pruned as soon
+  as a block-local load sits in `$v0` while it is live. A multi-block `n = local.next` (one
+  global pseudo) restores the preference and moves the others to retail's a1/a2; see the diary.
+- Not C under the policy: 00562820 waits with Sony's `bc0f` loop block (5 `nop`, `bc0f`, 2 `nop`).
+- **Masked byte-assembled words, second case (004C9BD0, MATCH):** retail shows masks only on the
+  SECOND big-endian word (`lui 0xFF00` / `lui 0xFF` right at its use, after two calls) and none on
+  the first. Same cause as 004C4218: one macro with all four masks used for both words,
+  `(p[0]<<24 & 0xFF000000) | (p[1]<<16 & 0xFF0000) | (p[2]<<8 & 0xFF00) | (p[3] & 0xFF)`. cse1 makes
+  the second word reuse the first word's mask pseudos; they cross the calls without a saved
+  register, so reload rematerialises the `lui` at the use. Masking only the word where retail
+  shows masks lets combine fold them (14-36 off for three workers).
+- **`lw G; xori c,c,0; movn; sw G` for `if (c) G = 1;` on a global** needs the then-block to be ONE
+  insn: the `1` must already be in a pseudo, i.e. another `H = 1;` store sits BEFORE the `if` in
+  the source (cse shares the constant). Then the ce pass converts the conditional store (load,
+  `xor c,0`, cmove, store). With the constant store after the `if` (or no other use of 1) the
+  then-block is `li` + `sw` and the branch stays (00508488: 61 -> 40, still open on sched order).
+- **Two shapes of a `switch` dispatch.** Folded: `sll; lui; addu; lw r,%lo(tbl)(r); jr r` (combine
+  merges high + lo_sum + plus + load). Unfolded: `[lui/addiu | addiu r,sN,%lo] ; addu; lw a0,0(r);
+  jr a0` when the `(high tbl)` insn is not in the dispatch block: gcse PRE hoists it out of a
+  `for (;;)` whose every path reaches the dispatch (expat getAtts, 004E0AA0/004DC560); the load
+  then lands in `$a0` (local-alloc's widened life conflicts with both `$v0`/`$v1`), and a hoisted
+  pseudo without a hard register is rematerialised by reload as `lui` next to the `addiu`.
+  loop.c never does this hoist: an insn with a REG_LABEL note marks every loop holding the table
+  invalid (`find_and_verify_loops`). Open: 004DEDC8 (little2_scanLt) has the unfolded form inside
+  a `while (ptr != end)` with a range check, where PRE has nothing to hoist (0 substs), and the
+  unmodified expat source gives the folded one (big2/normal instances fold in retail too).
+- **`ulw` has one base.** A packed/unaligned member read is one `movsi_ulw` insn, printed as the
+  `ulw` macro; ee-as expands it to `lwl r,off+3(base); lwr r,off(base)` on the SAME base (checked).
+  A retail pair on two bases (`addiu v0,sp,0x122; lwl a1,0x125(sp); lwr a1,0(v0)`, 00549130)
+  cannot come from a packed member, a pointer to a packed struct or a block move (all tried); it
+  reads like an asm macro with two independent memory operands. A pointer-to-packed local set
+  before an early exit does give the separate `addiu a0,p,2` + `lwl/lwr 3(a0)/0(a0)` form.
+- **sched2 issues two insns per cycle and `sync` (asm) takes a slot** (0054D0F0, open at 2/85): after
+  `sq; sync` in one cycle, a split address `li` (hi, lo) and an independent value `lui` come out
+  hi+value, lo. Retail's hi, lo, value order needs the hi to share a cycle with something else
+  (as after a call: call+hi, then lo+value). `do { } while (0)` barriers, 64-bit values, pointer
+  locals and inline setters do not change it.
+
+## 44. Worker gA1 round (2026-12-03), donor lane: matched 00526C00; 00450310 left with a partial lever
+- **Read the callee's own matched source (and the matched function at the next address) before
+  counting argument registers.** 00526C00 stalled at 18-52 for four tiers because every draft passed
+  a 4th argument in `$a3` (`rec`): func_00528600's matched source takes three, `$a3` was only the
+  allocator's home for `records + slot`. The invented argument copy (`$a3 = rec`, scheduled above
+  the stores by sched1) cost one move and shifted every t-register. The prefix came verbatim from
+  the address neighbour 00526D28 (`values = e->items; records = o->recs; n = e->uses;
+  values[slot] = records + slot; n++; e->uses = n;`), the tail from 00525190 (`Request::add`).
+  The opcode-similarity scans paired neither: `grep -l func_CALLEE src` finds such twins.
+- **`volatile` as a store/load order lever is half a lever** (00450310): a `volatile Blob *` keeps
+  `sw f1; lw f2` in source order with folded `base+const` addresses (header block exact), but a
+  volatile load is never copied into a `bnel` delay slot (retail `bnel; lw a0,0x18(s0)` becomes
+  `bnez; nop`), and a volatile store alone does not hold back the next plain load.
+
+## 45. Worker gB1 round (2026-12-03), donor lane: no match; 00611CF0 40 -> 6/164, cause of the residual read from local-alloc.c
+- **A loop-hoisted constant in the LAST free s-register where retail has it in the middle**
+  (00611CF0: `li s7,1` vs retail `li s3,1`, every s-home after it rotated, 36 of 40 rows; three
+  tiers stalled there). `update_equiv_regs` (local-alloc.c) doubles `REG_LIVE_LENGTH` of every
+  pseudo whose first set in insn order is a function invariant (`REG_EQUIV` constant), "to
+  decrease the priority of that register": `alloc_table.py` shows it as a `len` about twice the
+  loop's insn count (r137: refs 9, len 158, pri 1708; undoubled 3417 = retail's rank). The same
+  holds for a flag set to 0 then 1 (doubled at the first set).
+- The pseudo is NOT doubled when an earlier insn (stream order) sets it to something that is not
+  invariant: then `REG_N_SETS != 1` with no constant note calls `no_equiv` and every later set is
+  skipped. So retail's constant sits in a user variable that also has a non-constant assignment.
+  Checked: holding the 1 in a reused variable (`first = 1;` then `v->type = first; ...`) moved the
+  constant to retail's s3 and every other s-register with it (40 -> 6).
+- **loop.c hoists such an assignment only from the top of the loop body.** A register that is
+  also set or used outside the loop is a movable only while `maybe_never` is clear, i.e. before
+  the first call or conditional exit of the body (scan_loop); written after them it stays in the
+  loop as `li` per iteration (112 off). A single-set temporary has no such limit.
+- Not levers for this (no change): a struct local holding the constant (`K k = {0}; k.v = 1`, no
+  CLOBBER is emitted), `int one = one`, `bool`, an inline taking the constant, an explicit
+  `one = 1` before a do-while (single set: doubled). `do { } while (0)` around the uses: worse.
+- Open on 00611CF0: retail's s3 holds only the 1, so the variable's other assignment is not
+  visible in the listing; reusing `first`/`delta` leaves their own early home in s3 (6-8 rows).
+  Also there: `lb b3` in `$v1` with `$v0` free reads like two scratch variables reused for each
+  field pair (b2/b3, x/y, v/b4); one shared variable fixes only the first of each pair.
+
+## 46. Worker gC3 round (2026-12-03/04), unit_00415E90 floats: matched 0041C6F8; 0041CB20 left at 5/392; 00421828 still 9/45
+
+Profile `ee-gcc2.96-no-strict-aliasing` for all three. The stack frame was the main evidence:
+
+- **Read the temp slots before guessing the expression shape** (function.c
+  `assign_stack_temp_for_type`). Class objects live in 16-byte temp slots, the free list is
+  newest-first, a slot is freed at the end of the full expression (temporaries, locals of inlined
+  functions) or of the block (named variables), and adjacent free slots are merged. One nested
+  expression `Vec n = normalized(m * (*target - *base));` allocates n, the product, the difference
+  and then the inlines' `r` in that order, so retail's offsets say which calls were nested in one
+  statement and where a `{ }` block closed. Address-taken scalars (`s32 flag`, a `f32` passed by
+  const ref) and the operand of `-Angle(x)` get permanent `assign_stack_local` slots instead.
+- `*out = f();` through a pointer shows two `sq` (result temp, then target); `Vec n = f();` one.
+- By-value `Vec(f32, f32, f32)` loads its arguments before the stores; the const-ref constructor
+  loads each after the previous store.
+- A dot product whose operands are read differently (`f32 bx = b[0], ax = a.x, by = b[1], ...`:
+  `operator[]` on one, members on the other) decides which base address becomes a register and
+  the load order; plain `a.x * b.x` on both does not give it.
+- `normalizeSafe(Vec *v) { f32 l = v->lengthSq(); if (0.0f < l) *v = scaled(*v, rsqrt(l)); }`
+  called twice on the out pointer reproduces the reloads through the pointer.
+- **A dead float store just before a `Quat q` copy** is an `Angle(x).value()` temporary taking
+  the newest free slot; write the read as `Angle(p->f).value()`.
+- **A tree constant as the first `mul.s` operand** needs it in a register at expand time: an
+  inline `mulf(-5.0f, 0.0f)` keeps the multiply (the `-0.0` product is not folded) and cse reuses
+  a pseudo already holding 0.0 or 1.0 on that path.
+- `clampMap(const LinearMap &m, const f32 &v, f32 lo, f32 hi)` with v by const ref puts the lo/hi
+  stores before the load of v; by value the load comes first.
+- `Vec f = m * D; dbg->forward = f;` folds the member offset into the `sq`; assigning the call
+  result directly leaves `addiu` + `sq 0()`.
+- Declaring a callee with its real, unused pointer return type keeps `$v0` busy after the call
+  and flips a `$v0`/`$v1` tie in local-alloc (func_00418FF8 as `Debug *`). The same change on a
+  callee whose result register is not contended only adds rows (func_004878C0: 5 -> 11).
+- A constant in a user variable set at function top (`s32 mode = 1;`, section 45) fixed the whole
+  s-register rotation of 0041CB20.
+- Open on 0041CB20 (`build/swarm/gC3/cb20_r6.cpp`): one sched2 pick. Retail issues the second
+  `mul.s` (k*l1) right after the first and before `sq`/`jal` of the next call; here the store and
+  the call outrank it for two cycles. `tools/alloc_table.py ADDR FILE --fresh --sched` shows it:
+  the first mul becomes ready 8 cycles after `div.s`, and retail's order needs the preceding `lq`
+  issued in that same cycle (one later than here). Naming the two products as variables, in any
+  order or position, moves the mul but swaps the l0/l1 registers or a `$v0`/`$v1` tie (7 rows).
+- Open on 00421828: retail's `mov.s $f1,$f0` with w stored from `$f1` (9/45), see the diary.
+
+## 47. Reference locals keep loop pointers unreduced; a jump-to-next-label decides a global tie (func_00392640, 2026-12-03)
+- **Base reduced, offset added at the use** (`addiu $a2,$s0,0x64` / `addiu $s0,$s0,8` each
+  iteration, instead of one pointer that already includes 0x64): g++ 2.96 sets every C++ reference
+  variable twice in .00.rtl (`ref = 0`, then `ref = &x`), so loop.c sees n_times_set 2 and does
+  not treat it as a giv: only `base + i*stride` is strength-reduced and the field offset stays at
+  the use. Write the element as a reference local in the loop body
+  (`const PlayerParam &param = info->players[i]; SePlayer &player = self->players[i];`) and use it
+  directly in later blocks: `SePlayer__Play(&player, ...)` with the call written directly
+  (arguments are evaluated last to first, so `&player` is read after the volume branches), and
+  smoothing written on `f32 &level`. Passing the reference to an inline helper's pointer parameter
+  undoes it: cse substitutes it into the parameter copy, which is a single-set giv again and is
+  reduced together with the offset (as is a temporary like `&self->groups[n].listener` passed
+  straight to a call, which retail also reduces with the offset).
+- **Invisible jump lengthens a live range**: `if (p < 0) f = -p; else f = p;` leaves a jump from the
+  then-arm to the label that follows it (deleted only by jump2) in each loop body that inlines it,
+  one more insn at lreg time. Here that made the reduced info base live 34 insns instead of 33,
+  priority 4117 against the hoisted `0x7FFFFFFE` limit's 4125 (11 refs, 40 insns x2 for its
+  constant `lui` set), and swapped `$s0`/`$s1`. `if (p < 0) p = -p; f32 magnitude = p;` emits
+  the same instructions without the jump and matches. When a global tie differs by 1 in live
+  length and every body insn reaches the output, look in the lreg dump for a jump to the next
+  label or a copy that reload deletes later.
+
+### Code-free references, reload's round robin, regmove/cprop on copies (func_0037FFB0, matched 2026-12-04)
+- **Extra reference with no code = a load duplicated into both arms of an if/else** (jump2 merges
+  the tails). REG_N_REFS is recomputed at lreg, weighted by loop depth (flow.c adds
+  `loop_depth + 1`), and global.c's priority multiplies by floor_log2(refs), so 15 -> 16 refs
+  jumps the factor from 3 to 4 (pad: 914 -> 1298, enough to take `$s1` from a pointer at 1200).
+  Side effects to check: the merged variable is now global (can change its register: `lb $v0`
+  vs a block-local `lb $v1`); an explicit `else` gives the join label two uses, so cse stops
+  following the jump and constants are no longer shared across it.
+- **jump2 cross-jumps after sched2.** The merged copy of a duplicated tail ends up before the
+  join label, so it can never be scheduled among the join's insns. A retail `mov.s` that sits
+  in the middle of the join's schedule was never a duplicated tail.
+- **Live length ties**: insns that exist at lreg and vanish later (duplicated arm loads, jumps to
+  the next label, copies that reload deletes) count in REG_LIVE_LENGTH. Two duplicate loads inside
+  one pseudo's range (and not the rival's) cost it a 423/423 tie (ties go to the lower pseudo).
+- **Output-reload register = allocate_reload_reg's round robin, not find_reg.** greg's "Using reg N"
+  (find_reg) can say `$f0` for two insns in a row and the second still gets `$f1`: after a real
+  round-robin allocation into `$f0`, the next FP reload gets `$f1`. An inherited reload (value
+  already in the register) does not advance it. To get retail's `$f1`, the preceding FP reload
+  must be a real allocation: e.g. a spilled local loaded straight from memory (`panX = o->x`)
+  rather than copied from a hard-register temporary (`x = o->x; panX = x`).
+- **Copies of a call-crossing pseudo float past calls in sched1.** haifa only pins before the next
+  call the insns that use a pseudo with REG_N_CALLS_CROSSED == 0. regmove's optimize_reg_copy_1
+  turns `a = x; b = x;` (x dies at b) into `a = x; b = a;`. If `a` crosses calls, `b = a` is then
+  free to move after the call (a spill reload/store after `jal`). gcse cprop deletes `b = a`
+  outright when `a` is not modified between the copy and b's use (a vanished spill slot, insn
+  count -2). The copy survives only if its source is modified on some path before the use.
+- **Pick the duplicated load whose merge lands where retail has it** (2026-12-04, 9 -> 5). The
+  merged tail of a duplicate sits at the join head, so duplicate only a read that retail issues
+  first after a join (here `lbu 0x56` after `if (pad[0x55])`, not `lb 0x50` after the sound
+  call: retail mixes that one into the next block's schedule, and the lift read after the 0x52
+  join takes the `lb` out of sched1's block, so a constant gets the memory unit first). Find
+  candidates by listing loads of the variable that follow a branch target in the original.
+- **Constants cse no longer carries across a two-use join: name them.** The `else` that holds
+  the duplicate made the 0x55 join label two-use, and the two 64-bit FLAGS masks were rebuilt
+  in the next block (304 off). `s64 keepA = (s32)0xFF00FFFF; s64 keepB = ...;` before the first
+  use gives one pseudo each, live across the join (`$a1`/`$a2` as retail). `const s64` folds
+  back into immediates and loses it.
+- **Code-free statements that set a pseudo once and use it once in another block** (2026-12-04,
+  5 -> 2). `s32 *downHeld = &limit[2];` (an sp/fp + const address) used once by a store in a
+  later block: update_equiv_regs (local-alloc) substitutes the address into the use and deletes
+  the set, but REG_LIVE_LENGTH was already counted with both insns, so every pseudo live across
+  them gets longer and its global priority drops. Only function invariants qualify (a
+  `self + K` pointer stays an `addiu`).
+- **Reload register choice, exactly** (reload1.c): finish_spills makes each insn's usable set
+  "every spill register not live at the insn", and allocate_reload_reg goes round robin from
+  `last_spill_reg` over spill_regs in regno order (here `[$v0, $f0, $f1]`). find_reg only builds
+  the spill list. Inherited reloads and find_equiv_reg hits do not advance the round robin; an
+  integer reload resets the next FP one to `$f0`. Retail's register for a spill reload tells you
+  whether the reload before it was real.
+- **A real reload that leaves no code**: reload_cse (cselib) deletes a reload whose register
+  already holds the value. Unlike find_equiv_reg, which gives up at *any* intervening store for a
+  MEM goal, cselib keeps a load across stores to other sp slots. So `x = o->x; panX = x; ...;
+  panXBase = orbit.x;` in one block (cse1/cse2 do not equate `[o]` with `[fp+32]`) gives
+  panXBase's read a real reload that advances the round robin, then vanishes. cselib clears at
+  every CODE_LABEL, so the first load must be in the same block. Trap: reload processes insns in
+  sched1 order, so the surviving spill store sits after any load that follows it, and sched2
+  keeps sp-slot stores behind `OFF($sN)` loads (alias-dependent).
+- **cse2's class head can differ from cse1's**: make_regs_eqv makes the copy's destination the
+  head when its REGNO_LAST_UID is later. A copy that gcse cprop folds between the two passes
+  (`x = panX;` hoisted above a loop, so `orbit.x = x` after it becomes `orbit.x = panX`) moves a
+  register's last use, and cse2 then rewrites `b = x` to `b = a` after gcse can no longer fold
+  it. The new copy reads a call-crossing pseudo, so sched1 does not pin it before the next call.
+- **What matched it: a write-back store that makes cse forget a value.** `x = o->x; pitch =
+  orbit.y; orbit.x = x; panX = x; panXBase = o->x; moveX = 0; fov = self[0x1AC]; moveY = 0;`
+  (o = &orbit). The store `orbit.x = x` invalidates cse's memory of `[o]`, so `panXBase = o->x`
+  stays a real load after panX's copy. panX's spill store comes from the hard `x` (no reload),
+  panXBase's reload is the real one into `$f0`, and the round robin gives fov `$f1`, with both
+  stores before the fov load. A read through the pointer and one through the variable
+  (`o->x = x; ...; panXBase = orbit.x`) work the same. When one reload's register is off by one
+  in the `[$v0, $f0, $f1]` round robin, look for a source order where the earlier spill store
+  comes from a hard register and the later one from a real load.
+
+### A store through an inline pointer parameter orders a later frame load; a pointer alias reorders a preheader (func_003D4C38, matched 2026-12-03)
+- **v0/v1 of `addu; lw; andi; bnez`**: local-alloc ties the loaded value with its `andi` result
+  (one qty, refs summed), so the value wins `$v0` unless an insn sits between the `lw` and the
+  `andi` and stretches its span; then the address (born first) wins the tie. In sched1 that is
+  another load that becomes ready only after the `lw`.
+- Making a frame load wait: a store to `sp+0x30` and a load from `sp+0x40` are independent
+  (constant frame offsets). If the store goes through an inline function's pointer parameter
+  (`static inline void widen(V2 *v, ...) { v->x = edge(v->x, ...); }` called as `widen(&p, ...)`),
+  the address stays a pseudo, alias.c cannot separate it, and the load gets a store→load
+  dependence (cost 2 on the EE). Here that moved `q.x`'s load after `side[i]`'s `lw` and fixed 4
+  rows. Doing it for both points lost the cse-known `q.x` value in a later arm (49 rows).
+- **sched1 ranking** (haifa rank_for_schedule): priority, then register weight (+1 per register
+  set, −1 per REG_DEAD/REG_UNUSED note), then the relation to the last scheduled insn, then the
+  number of dependents, then luid. A compare that kills its operand (`single = mode < 2`, weight 0)
+  always beats `i = 0` (weight 1) in a preheader. sched2 has no weight step, so its ties fall to
+  luid, which is sched1's output order.
+- **Getting an insn ahead of that compare without new code**: declare a pointer alias to a
+  loop-body local and write through it (`V2 p, q; V2 *start = &p; start->x = f(...);
+  moveToOuterEdge(start, ...)`). loop.c hoists both `r = sp+0x30` and `start = r` into the
+  preheader; the copy is a dependent, so the address set gets priority 2 and takes sched1's t0 ALU
+  slot. The compare then issues a cycle later, after the second hoisted constant, and its spill
+  store follows that constant in sched2's luid order (retail: `slti; mtc1 0.0; lui/mtc1 0.5; i=0;
+  sw; lui/mtc1 1.0`). Both insns vanish: the alias has few references, so global leaves it
+  unallocated, and its REG_EQUAL frame address turns into REG_EQUIV, which reload rematerialises.
+  Too few uses (only the helper call) and cse folds the copy away; too many and the alias takes a
+  callee-saved register (visible `addiu $fp,$sp,0x30`, which is how this was found: listing the
+  preheader order of every draft showed the one draft whose order matched).
+- `tools/oracle.py force ADDR DRAFT --steer` tells whether only scheduler picks are left (it found
+  6 picks and 0 registers here); `report` names the pass, block and tie-break of each pick.
+
+## 48. Event objects built inline and posted through a handle (func_00251EF0, 2912 B, MATCH 2026-12-04)
+
+The function builds `mKeyPressEvent`/`mKeyReleaseEvent` objects inline (`func_00326750` allocation,
+`mWindowEvent` base constructor, field stores, vtable store) and posts each one through a handle
+(`func_002A95E0` constructor, `func_00250CE0` post, `func_002AA7B0`/`func_002AB508` destructor).
+Retail has nine distinct 4-byte slots (sp+0x20..0x40), one per post site, and a shared 16-byte
+handle at sp+0x10.
+- **Distinct never-reused slots = class temporaries without a destructor.** Inline-function locals
+  and block-scope locals are freed at the end of their statement or block, so nine sites share one
+  slot (frame 0xC0 instead of 0xE0). A temporary bound to a const reference (keep=2, at
+  target_temp_slot_level) is never reused. `func_002A95E0(&h, (KeyEvent *)e)` with a
+  `KeyEvent *const &` parameter gives the right frame.
+- **Address of the slot before the `new` call (`addiu $s5,$sp,0x28` before `jal`)**: sched1 lets a
+  pseudo move above a call only if it already crosses one (haifa-sched.c, REG_N_CALLS_CROSSED). So
+  the address has to exist before the allocation in RTL. A class temporary whose inline constructor
+  does the allocation (`struct NewKeyPress : EventPtr { NewKeyPress(...) { e = alloc; ...; p = e; } }`,
+  passed as `func_002A95E0(&h, NewKeyPress(...))`) evaluates `this` (the slot address) first.
+  Retail shows the early address only in blocks that loop.c moved out of loops; the pattern
+  reproduced that exactly. An inline function that *returns* the pointer gives late addresses
+  and lets the arm tails merge too early.
+- **loop.c moves an arm that ends in `break` out of the loop** (to after an earlier barrier). jump2
+  then cross-jumps its tail into the other arm (`b` into `jal func_002AB508`). It needs each arm to
+  end with its own `func_002AB508(&h, 2); break;`; one shared tail after the if/else keeps the arm
+  in place.
+- **A constructor returns `this`**: declaring the handle constructor `EventHandle *func_002A95E0(...)`
+  instead of `void` makes the call a call_value that sets `$v0`. In sched2 that clears
+  reg_last_uses[v0], so later calls (which clobber `$v0`) no longer add anti dependences to the
+  vtable store `sw $v0,4($s0)`. With fewer dependents it loses the rank_for_schedule tie (priority,
+  then dependent count) to the `y`/`port` stores, as in retail. That fixed the last 15 rows (6 sites).
+  When a store of `$v0`/`$v1` wins a tie that retail gives to another store, check whether the next
+  call returns a value.
+- Spill slots follow pseudo creation order: `int changed;` declared before `now = buttons()` and
+  `pressed` before `released` gave retail's 0x4C/0x50/0x54/0x58. `changed = 1` after each handle
+  destructor; `port | 0x10` written at each site (loop.c hoists it only where retail does).
+- Two dead-zone tests through an inline `float deadZone(float)` split the second one into a copy
+  (`mov.s $f1`), which swapped `$f20`/`$f21`/`$f22`. Written out (`if (v >= 0 ? v < 0.5f : v > -0.5f)
+  v = 0;`) they match, with one shared zero block each.
+
+### Ref weights follow loop NOTES, and loop.c moves exit blocks out of them (func_005024B0, matched 2026-12-04)
+- flow weighs each reference `loop_depth + 1`, and the depth is the nesting of
+  `NOTE_INSN_LOOP_BEG/END` notes where the insn sits in the insn stream, not natural-loop
+  membership. Count it in the .17.sched dump: walk the insns, +1 at LOOP_BEG, -1 at LOOP_END
+  (function body = 1), and each mention of the pseudo adds depth+1. That reproduces lreg's
+  "used N times" exactly (r99: 4+5+5+4 = 18; r180: 3+4+4+4 = 15).
+- loop.c `find_and_verify_loops` (loop.c ~2560) moves a block shaped `condjump L; ...; jump OUT;
+  barrier; L:` (the `if (quit) { ok = 0; break; }` of a retry loop) to the nearest barrier of the
+  break target's loop, searching back from the target first. There it sits outside the inner
+  loop's notes, so its refs weigh one less than the source nesting suggests. Only an EH region
+  note or a label in front of the block stops the move. With -fno-exceptions and after jump.c, a
+  goto-label spelling is folded back into the same shape.
+- In s-register ties, check all three invisible terms before changing source: the REG_EQUIV
+  doubling of the first constant set (section 15), flow's `(use (const_int 0))` after a call
+  that ends a block before a label (counted in live length, and re-added at every CFG rebuild,
+  so a dead insn that cse1 deletes does not stop it), and the order loop.c emits movables
+  (body order; the last movable is scheduled last in the preheader by luid, so its life there
+  is 1).
+- **Resolved (2026-12-04):** the cs-only region needed one more insn. `pop(s32 n) { IntrLock l(&cs);
+  if (n > 0) advance(n); }` called with 1 puts the if's end label right after the advance call, so
+  flow adds its `(use (const_int 0))` there, where only `cs` is live (101 -> 102, tie flipped).
+  The extra insn moved gcse's table from 295 to 297 buckets. The PRE hash formula (ee-gcc-2.96.md,
+  "gcse table size") gives every size with the original's slot order (285/295/305/311). The count
+  went up to 611 with code-neutral knobs: `const s32 &` for literal arguments of inline queue
+  operations (+3 per op) and `sleepFor(const s32 &usec)` (+3 per call). Going up to the next good
+  size was easier than finding one insn to remove.
+
+## 49. Worker ord3 round (2026-12-05), order/tie lane: matched 00469918; three mechanisms read
+
+- **func_00469918 (MATCH): one insn of live length through flow's call-before-label use.** sub had
+  6 refs over 59 insns (2033) against o/other at 3 over 15 (2000); retail needs the tie (lower
+  pseudo first). The second call went into `static inline void retarget(Obj *, Other *, int now)
+  { if (now) call(); }` called with 1: the if's end label still exists when the CFG is first
+  built, so find_basic_blocks_1 emits `(use (const_int 0))` after the call. Only pseudos live
+  across the call get the extra insn (the arguments die at the call), which is what makes this
+  lever selective: use it when the pseudo to demote is live across a call and its rivals are not.
+- **Temp slots under strict aliasing (func_0041CB20, refutes the "default profile" lead).**
+  assign_stack_temp_for_type reuses a slot only when the alias set is non-zero and equal; frames of
+  inlined functions are allocated without a type (alias set 0), so they are never reused, whatever
+  the user types. A frame that matches under -fno-strict-aliasing and doubles under the default
+  profile (0x1B0 vs 0x360 here) means the unit is nsa; unifying vector types changes nothing.
+- **Interblock region limit is exact (func_001024A8).** The draft's sched1 dump says `rgn 0
+  nr_blocks 10`; too_large() trips at more than 10. Retail's block-local order there means 11 or
+  more blocks at sched1. When `-fno-sched-interblock` improves a draft, count the blocks in the
+  .sched dump first: at 10 a single extra block is the whole residual.
+- A block of `load; (neg); narrow store` statements whose registers are reused in retail (a1 three
+  times, v1 three times) was left sequential by sched1 and only compacted by sched2 inside the
+  register chains; such a listing does not need variable reuse in the source.
+
+## 50. Worker ord4 round (2026-12-05), order/tie lane: no match; 004A9228 22 -> 21; five rules read
+
+- **The call-before-label lever needs a call whose value is not used (func_004053A8).** With
+  `T *get(h, now) { T *r = 0; if (now) r = f(h); return r; }` the call is followed by the copy of
+  `$v0`, not by the label, so flow emits no `(use (const_int 0))` (all 16 subsets of the four calls:
+  identical code). The lever of section 49 is for void calls or ignored results only.
+- **local-alloc first tries a range one insn wider on each side (func_004A9228).** block_alloc
+  calls find_free_reg with fake_birth/fake_death before the real range, so a pseudo born on the
+  insn right after another dies does not reuse that register (0x11000000 went to a1, retail v1,
+  because it was born right after 0x51000006 died in v1). One insn between them, or one variable
+  for both values (`vif = A; p[3] = vif; vif = B; g[-2] = vif;`), fixes it. The same rule explains
+  a pointer skipping a register whose next owner is born on the insn after its death.
+- **`q = p + const` with p dying there is tied to p's quantity.** The table shows the two pseudos
+  apart, but the priority that counts is the sum (p 11 refs + 3, span 45 = .467, not .393). Read a
+  pair that shares a register across such an add as one quantity before comparing priorities.
+- **do-while(0) LOOP notes are barriers in sched1 and in sched2, and add no ref weight.** Retail
+  interleaving two statements' insns proves they are not separated by a macro block (004A9228:
+  nine groupings of the first header, all worse). REG_N_REFS is weighted by bb->loop_depth from
+  flow_loops_find (natural loops), so wrapping a statement in do-while(0) does not raise a
+  pseudo's global priority (func_0036CEE8, three forms, identical code).
+- **A block-leaf insn has only its own latency as haifa priority (func_003C1430, read).** Values
+  computed for both arms of a following branch are issued last in sched1; when retail has them
+  early enough to conflict with the block's temporaries, they had an in-block successor.
+- Open ties with the numbers: 004053A8 needs off (3 refs, i4-19) above scale (i2-15) above factor
+  (i11-24), which lengths cannot give with those births; 0036CEE8 needs c (6 refs/226) above b
+  (6/220); 004A9228 needs g = p+4 (4 refs, span 10) above the p quantity (.467): 5 refs at span 10
+  or a tied copy of g that survives cse.
+
+## 51. APEX DRIVE (2026-12-06), func_00366D68: matched 248 instructions
+
+- **Split the validated base from loop-carried cursors when global ranking is wrong.** The
+  initial tuning pointer is local to the entry block, crosses the validation call, and gets
+  the first saved register. Derive the second-bank cursor before copying the first-bank
+  cursor; the scheduled copy precedes the advance and the initial base dies on the advance.
+  The first cursor can rank above the second while the latter still inherits the original
+  register through preference/conflicts. Separating the invariant third-bank address and its
+  traversal copy by the real offset initialization preserves the address producer through
+  CSE, allowing reload to materialize the third-bank address independently.
+- **A source-level pointer split can resolve both sched1 and local allocation in a tail.**
+  Here two floating-point constants and five byte loads use the memory unit; the first load's
+  native priority is 12 and the constants' is 8. Making the post-validation special-block
+  pointer a fresh local derived after the output pointer gives the advance its own RTL
+  definition and delays the loads. Mutable scalar factors retain their initial definitions
+  rather than being substituted at each use (confirmed in the expansion dump). The changed
+  sched1 lifetimes produce the required local assignments, and normal sched2 produces the
+  exact linked tail. Keeping the loop cursor alive into the tail instead changes global
+  allocation and scheduling; it is not enough to permute the arithmetic or store order.
+- **Separate immutable bank addresses from mutable traversal cursors.** Declare the three
+  output-bank bases in ascending bank order, then initialize the traversal cursors in the
+  reverse order. This preserves the low-half consumers and gives the right order of the
+  high-half definitions. All six ordinary source variants tested with this staging matched.
+- **Diagnose before changing source.** Verbose scheduler dumps and debugger observations
+  confirmed that the two constants share the memory unit with loads, but the output high
+  half uses the ALU. The call-cycle choice was not a priority tie: the constant had priority
+  8 and the output high half 4. Swapping their LUIDs at the call did not change the code.
+  Reordering existing forward-dependency list entries changed which insn issued in the
+  remaining slot. A controlled pre-local-allocation move of the two constant definitions
+  produced all thirteen independently predicted local assignments and an exact tail without
+  a sched2 intervention. These debugger experiments are diagnostic only; the accepted
+  source requires none of them or any nondefault compiler profile.
+- **Loop final-value calculation:** an explicit countdown-and-break avoided the unwanted
+  final BIV value that a do-while control generated. The actual break-form diagnostic
+  was "Increment value can't be calculated", not "No final conditional branch found".
+  The precise reason for the increment failure was not independently traced in loop.c;
+  do not infer it solely from the final loop notes.
+
+### Late cross-jumping changes register priorities without changing emitted code (0036CEE8)
+
+The controller-effect calculation's last maximum can be written as two
+successive clamps, or as a nested decision:
+
+```cpp
+float r = a + b;
+if (r < base) {
+    if (base < c)
+        r = c;
+    else
+        r = base;
+} else if (r < c) {
+    r = c;
+}
+```
+
+The successive-clamp control has the right zero-copy graph but ten
+instruction differences: global allocation exchanges the homes of b and c.
+The nested decision preserves that graph and creates a second comparison
+and assignment from c. Both copies survive sched1, allocation and sched2.
+Native allocation tables give the following values (weighted references,
+effective live length and integer priority):
+
+| Pseudo | Control | Nested | Nested home |
+|---|---|---|---|
+| a | 8 / 224 / 1071 | 8 / 224 / 1071 | f6 |
+| b | 6 / 220 / 545 | 6 / 220 / 545 | f8 |
+| c | 6 / 226 / 530 | 8 / 232 / 1034 | f7 |
+
+The constant REG_EQUAL note on c's initial zero copy remains present through
+sched1. In the nested decision's native dumps, the two compare/move pairs
+(UIDs 621/631 and 649/659) survive .25.sched2. At .27.jump2 the earlier pair
+is gone and the surviving pair is marked as belonging to multiple blocks.
+Delay-slot scheduling then emits the retail tail. Seven of ten targeted
+nested/merged-tail variants matched; a shared goto clamp instead returns to
+the ten-difference control. This is a late cross-jumping effect, not a
+different compiler profile or a requirement to remove a constant note.
+
+Earlier diagnostic interventions showed that deleting c's REG_EQUAL at
+local allocation, or seeding an appropriate hard-register preference,
+also produced an exact output. Those were sufficiency tests only.
+Deleting the note before GCSE was ineffective: CSE2 restored it. Raw f0
+preferences were pruned by conflicts. Seeding b's f8 preference before
+expand_preferences propagated it to the final result and produced six
+differences, although seeding it after expansion could match. None of
+these interventions is used in the accepted source. Redundant zero-reset
+experiments reached one differing source-register bit but were discarded.
+
+Reusable lesson: when a value needs extra allocation references but has
+no extra emitted uses, inspect semantically equivalent nested decisions
+whose duplicated tails survive until jump2. Compare sched1/lreg/sched2
+against jump2, and validate the resulting ordinary source with the stock
+compiler and complete link.
+
+## 52. Stores before a call: when they outrank the argument moves (func_003B5E80, MATCH 2026-12-06)
+
+Read from haifa-sched.c / alias.c of the 2000-10-03 tree (GCC_COPY.zip) and checked on 003B5E80.
+
+- **A call reads memory.** sched_analyze_2 walks the call pattern, and `(mem:SI (symbol_ref
+  func))` is a MEM read: every pending store that `true_dependence` cannot separate from it gets a
+  TRUE dependence on the call (cost = the store's latency, 2), not just the anti dependence of
+  flush_pending_lists. Such stores get priority leader+2 and issue before the argument moves
+  (leader+1): one store and one move per cycle. Stores with only the anti link sit at leader+0 and
+  all the moves go first.
+- **Which stores conflict**: base_alias_check (alias.c) says "no alias" whenever both addresses
+  have a known base and the bases differ; a frame pointer (`base = (char *)&local`, the soft frame
+  register `$at` before reload, also through `p = base + K` and `base += K`) never conflicts with a
+  function symbol. Only an address with reg_base_value 0 conflicts: a pointer loaded from memory, a
+  pseudo set twice where a later set is not `self op x`, a sum of two registers neither flagged as
+  a pointer, an asm output.
+- **Post-call group** (sched_analyze, `in_post_call_group_p`): reg-reg moves right after a call
+  that touch a hard register are glued to the call (CANT_MOVE); the group's last insn is the leader
+  that every dependence is redirected to (compute_block_forward_dependences, group_leader), so the
+  arguments of the next call and anything anchored to that call share one priority base.
+- **ADJUST_COST on MIPS** makes anti and output dependences free; only true dependences add
+  latency to priority().
+- **Resolution (2026-12-06).** The last 12 rows were the car reload positions, and none of the
+  sched1 levers above settled them: the spilled car pointer had to be unchanging. Holding it as
+  the reference returned by an inline accessor (`Automobile &automobile() const`) marks the
+  pseudo `/u`; reload copies the flag to the spill slot, and sched2's true_dependence lets the
+  reloads pass the pointer stores. Also confirmed: a callee whose argument copies must follow
+  another order can be declared with its float parameters before the pointers (EE passes floats
+  and integers in separate register sequences, so the registers do not change, only the copy
+  order and luid ties); on a near miss, check the diary in `git stash list` too: 53 records of
+  this function sat in a pre-rebase stash for three days.
+
+
+## 52. One pointer variable for two values puts a single-block address in a callee-saved reg (func_0036B0C8, matched 2026-12-06)
+
+- **Symptom:** a short-lived address (`addu sN, slot*4, cfg; lwc1 0x2D4(sN)`) sits in a callee-saved
+  register in retail, while mine uses `v0`. Nothing about that value crosses a call.
+- **Cause:** retail reuses one pointer variable for that address and for a loop-invariant base set
+  later (`table = cfg + 4`). The variable is live across the loop's calls, so global allocation gives
+  it a callee-saved reg, and the earlier, single-block live range shares it.
+- **Where the set goes:** it must come after the loop's entry test, so the source is
+  `i = 0; if (i < n) { table = cfg + 4; for (; i < n; i++) ... }`. A set at the top of the loop body
+  does not work: gcse PREs `cfg + 4` into a new pseudo and cprop replaces the use in the next block,
+  so the variable dies before the loop. A set before the `for` lands before the entry test.
+- **Operand order:** `(char *)(slot * 4 + (s32)cfg)` gives `addu sN, v0, fp`; `cfg + slot * 4` swaps
+  the operands.
+
+### Inline accessors keep object addresses in registers (func_0023C0D0, 129 -> 60, 2026-12-06)
+
+- Retail reads `holder.p` through `lw v0, 0(fp)`, with `fp = &holder` kept for the whole path. An
+  inline `void *get() const { return p; }` used for every read reproduces this: the inline's `this`
+  pseudo survives cse.
+- A `Sym(Elem *)` temporary passed as a `const Sym &` argument (`f(net.get(), &obj, Sym(&tok[0]))`)
+  loads the earlier arguments before the constructor's call. Left-to-right argument evaluation is
+  what shows it.
