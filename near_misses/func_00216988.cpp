@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 4 of 303 instructions differ. Not part of the build. */
+/* PARKED 2026-12-08: the 4-row form reuses off for out.y (rejected); clean form is 6 rows, pure z/y register swap. */
 typedef int s32;
 typedef float f32;
 
