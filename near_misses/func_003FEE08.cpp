@@ -1,4 +1,5 @@
 /* NOT MATCHING: 2 of 86 instructions differ. Not part of the build. */
+/* PARKED 2026-12-08: this 2-row form relies on variable reuse (g) and a single-use alias, rejected; clean forms are 3 rows. */
 typedef float f32; typedef int s32; typedef unsigned short u16;
 struct Vec2 { f32 x, y; };
 struct Vec4 { f32 x, y, z, w; } __attribute__((aligned(16)));
