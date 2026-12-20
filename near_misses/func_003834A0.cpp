@@ -1,4 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* NOT MATCHING under the project rules: the exact bytes come only from the steering form below
+ * (single-use pointer stores through the setf() inline helper, which pins the &from.x/&from.y/&from.z
+ * pointer homes). Not part of the build. Removed from src/ on the owner's ruling of 2026-12-20.
+ * Natural form (direct member stores, helper removed): 98 of 194 instructions differ. */
 /* Initialises a randomised camera/emitter state: two points placed at a
  * random radius (1..7) and angle around the origin with a random height
  * (3..7), two random jitter vectors, a scale (clamped to 1 when tiny), a

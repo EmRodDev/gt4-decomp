@@ -1,4 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* NOT MATCHING under the project rules: the exact bytes come only from the do { } while (0)
+ * RELOC/RELOC_NZ wrappers below, a steering form near_misses/README.md does not accept.
+ * Not part of the build. Removed from src/ on the owner's ruling of 2026-12-20.
+ * Natural form (plain expression/if macros): 25 of 93 instructions differ. */
 typedef unsigned short u16;
 typedef unsigned int u32;
 
