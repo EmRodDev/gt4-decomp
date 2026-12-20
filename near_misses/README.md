@@ -13,6 +13,10 @@ source under `src/` and removes the draft here. The rules in `tools/asm_policy.p
 
 This is a snapshot from 2026-12-05.
 
+The drafts for 003834A0, 00498B28 and 004A7FA8 reproduce the bytes only with a steering form
+(do { } while (0) wrappers, SET64 packet macros, single-use pointer helpers); the counts in the
+table are for their natural form. They were taken out of `src/` on 2026-12-20.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-nosib-as2004 |
@@ -23,6 +27,9 @@ This is a snapshot from 2026-12-05.
 | [003EC2B8](func_003EC2B8.cpp) | 4 | 29 | ee-gcc2.96-nosched1 |
 | [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
 | [004A4F48](func_004A4F48.cpp) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
+| [003834A0](func_003834A0.cpp) | 98 | 194 | ee-gcc2.96-no-strict-aliasing |
+| [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
+| [004A7FA8](func_004A7FA8.cpp) | 124 | 125 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 4 | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
