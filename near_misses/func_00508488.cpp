@@ -1,7 +1,8 @@
 /* NOT MATCHING: 40 of 100 instructions differ. Not part of the build.
  * Left: retail if-converts the cfg.b0 flag (reloads D_0064A234, xori 0, movn) after the blob copy,
  * and stores the request globals in the order 2FC, 2E0, 22C, 234, 244. The oracle reports two
- * order decisions: an anti dependence at lines 41/42 and a data dependence at lines 56/53. */
+ * order decisions: an anti dependence between the -6 return and the D_0064A234 == 5 test, and a
+ * data dependence between m.h32 = cfg.h6 and the blob copy. */
 /* Twin of func_00508618 for request 0xE0: checks the session state, stores the callback and
  * config into the request globals, then sends a 0x28-byte message. */
 struct Cfg {
