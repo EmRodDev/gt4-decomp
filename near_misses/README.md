@@ -83,3 +83,5 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
 | [00558FD8](func_00558FD8.cpp) | 4 | 213 | ee-gcc2.96-no-strict-aliasing |
+| [00508488](func_00508488.cpp) | 40 | 100 | default |
+| [004684A8](func_004684A8.c) | 24 | 121 | ee-gcc2.96-no-strict-aliasing |
