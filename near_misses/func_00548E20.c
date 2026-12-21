@@ -1,11 +1,11 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 41 of 97 instructions differ. Not part of the build.
- * Left: retail reads the both-endian volume size by forming the field address first
- * (addiu v0, s0, 0x50; lwl/lwr) and stores it with an aligned sw (memcpy gives swl/swr, a
- * packed-struct read folds the offset), and the saved registers are numbered differently
- * (retail: size s4, root s5, D_006C83D8 high half s2, 0xFF s6, D_0086CD40 high half fp).
- * The 0xFF (set terminator) case returns without a value as in the original draft; `return 0`
- * there changes the block layout (54). */
+/* NOT MATCHING: 12 of 97 instructions differ. Not part of the build.
+ * The both-endian volume size is read with the same two-instruction unaligned load helper as
+ * func_004B1C70 (lwl/lwr on the field address formed first) and stored with an aligned sw.
+ * Left (oracle CERTIFICATE across passes, 5 decisions): three register choices (the type byte
+ * and its compare temporaries; the 1 and 0xFF case constants swap s6/s7) and two scheduler
+ * picks (the size store against the D_0086CD40 address). The 0xFF (set terminator) case returns
+ * without a value as in the original draft; `return 0` there changes the block layout. */
 /* Scans the ISO 9660 volume descriptors from sector base+16: returns the volume size and the
  * root directory record of the primary descriptor (type 1), 0 on a bad or missing descriptor. */
 typedef struct DirRecord { unsigned char b[0x22]; } DirRecord;
@@ -27,6 +27,14 @@ extern int func_00594470(const unsigned char *a, const unsigned char *b, int n);
 extern int func_00548D20(VolumeDescriptor *desc);
 extern void func_005485D8(int a, int b);
 
+static inline unsigned int load_u32(const unsigned char *p)
+{
+    unsigned int v;
+    __asm__("lwl %0, %1" : "=r"(v) : "m"(p[3]));
+    __asm__("lwr %0, %1" : "+r"(v) : "m"(p[0]));
+    return v;
+}
+
 int func_00548E20(int *size, DirRecord *root, int base) {
     int sector;
     VolumeDescriptor *p;
@@ -42,7 +50,7 @@ int func_00548E20(int *size, DirRecord *root, int base) {
         case 3:
             continue;
         case 1:
-            memcpy(size, p->volumeSize, 4);
+            *size = load_u32(p->volumeSize);
             *root = p->root;
             D_0086CD40 = sector;
             D_0086CD44 = func_00548D20(p);
