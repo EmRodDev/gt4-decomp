@@ -1,5 +1,5 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 24 of 122 instructions differ. Not part of the build.
+/* NOT MATCHING: 24 of 121 instructions differ. Not part of the build.
  * Rebuilt by hand from the retail asm. The float part, the call section, the flag loop and the
  * dead `li 3` (from the plain `amount /= 3; rear /= 3`) all come out. Left: register allocation
  * in the tail (retail keeps amount in $t1 through both arms and every clamp, the dead 3 in $t0),
