@@ -1,10 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 7 of 121 instructions differ. Not part of the build.
- * Rebuilt by hand from the retail asm. Everything up to the found arm matches; the dead `li 3`
- * comes from the plain `amount /= 3` / `rear /= 3` (the rear divide after the front store).
- * Left (oracle CERTIFICATE, allocation only, distance 3, all on the front store's line): retail
- * computes level + amount into amount's register ($t1, level in $a1, address in $v1); here the
- * sum is tied to the dying level temp ($v0) and the address takes $a1. */
+/* NOT MATCHING: 6 of 121 instructions differ. Not part of the build.
+ * Rebuilt by hand from the retail asm. Left (oracle CERTIFICATE across passes, one scheduler
+ * pick): in the found arm retail issues the divide's zero check and both level addresses before
+ * the 0xFFFF clamp constant; here the constant goes first. The dead `li 3` comes from the plain
+ * `rear /= 3` after the front store. */
 /* Maps the speed t onto 0..1 between two thresholds (mode picks the upper one), passes it to
  * func_00468478, then bumps the sub-object's level for the current slot: by 0x1000 when no flag
  * is set (or the virtual check fails), else by 0x1000/3 front and 0x2000/3 rear, saturating
@@ -63,8 +62,10 @@ void func_004684A8(Self *s, int mode, float t)
         sub->level[idx + 24] = amount;
     } else {
         int rear = 0x2000;
-        amount /= 3;
-        sub->level[idx + 24] = amount + sub->level[idx + 24] > 0xFFFF ? 0xFFFF : amount + sub->level[idx + 24];
+        amount = sub->level[idx + 24] + amount / 3;
+        if (amount > 0xFFFF)
+            amount = 0xFFFF;
+        sub->level[idx + 24] = amount;
         rear /= 3;
         amount = sub->level[idx + 28] + rear;
         if (amount > 0xFFFF)
