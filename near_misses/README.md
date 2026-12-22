@@ -55,6 +55,9 @@ D107 (2026-12-22): history hunt: 00564B18 is now the C constructor-body form fro
 D115 (2026-12-22): 004A0F68 is now a clean form (only the DMA register volatile) with the list removal
 written in the function body, 58 of 117 under ee-gcc2.96-nogcse (the clean form was 78).
 
+D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & instead of a single-use
+`Vec3 *pp = &p` alias (still 3 of 44; a plain copy is 43).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
