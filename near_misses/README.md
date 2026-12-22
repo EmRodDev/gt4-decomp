@@ -52,6 +52,9 @@ shared reserve() helper are accepted; 0049B540 joins at 49 of 195 in that clean 
 D107 (2026-12-22): history hunt: 00564B18 is now the C constructor-body form from work/D1/b18_h1.cpp,
 11 of 35 under the default profile (the C++ constructor form was 14).
 
+D115 (2026-12-22): 004A0F68 is now a clean form (only the DMA register volatile) with the list removal
+written in the function body, 58 of 117 under ee-gcc2.96-nogcse (the clean form was 78).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -74,7 +77,7 @@ D107 (2026-12-22): history hunt: 00564B18 is now the C constructor-body form fro
 | [004AB6D8](func_004AB6D8.cpp) | 125 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 40 (6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
-| [004A0F68](func_004A0F68.cpp) | 78 (7 as written) | 117 | ee-gcc2.96-no-strict-aliasing |
+| [004A0F68](func_004A0F68.cpp) | 58 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 94 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
