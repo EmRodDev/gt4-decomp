@@ -1,7 +1,9 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
-/* NOT MATCHING: 13 of 262 instructions differ. Not part of the build. Rebuilt 2026-12-21 (the
+/* NOT MATCHING: 5 of 262 instructions differ. Not part of the build. Rebuilt 2026-12-21 (the
  * 2026-12-05 draft was lost). asm_vu0-listed: one VU0/MMI instruction per statement.
- * Left: rows 86-99 only, the schedule of the block between the plane transform and the
+ * D58 (oracle climb, ruling accepted): e->flags read into a local before MMI_PCPYUD (13 -> 5);
+ * left: the lbu issues right after pcpyud here, after the sdl stores in retail.
+ * Before D58, left: rows 86-99 only, the schedule of the block between the plane transform and the
  * plane.d < 0 test (retail issues the e->flags load first and stores uv/vert/plane in source
  * order; here the plane.d load goes first). Levers found: goto loops (for/while let loop.c
  * hoist plane.d and strength-reduce the indices: 56), the fallback call placed between loop 2's
@@ -112,11 +114,12 @@ extern "C" void func_003E8790(Self *self, Item *item)
     VU_MADDAZ(22, 1);
     VU_MADDW(1, 23, 1);
     VU_QMFC2(lo, 1);
+    u8 flags = e->flags;
     MMI_PCPYUD(hi, lo);
     USD(*(u64 *)&pl.a, lo);
     USD(*(u64 *)&pl.c, hi);
 
-    s32 kind = e->flags >> 6;
+    s32 kind = flags >> 6;
     self->uv = D_006A3B30[kind];
     self->vert = q;
     self->plane = &pl;
