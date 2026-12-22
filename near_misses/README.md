@@ -49,6 +49,9 @@ D104 (2026-12-22): 0052B6A0 now writes size1/size2 through an inline header_size
 D105 (2026-12-22): rulings: the 0052B6A0 pointer-out header_size helper and the if (qwc) guard inside the
 shared reserve() helper are accepted; 0049B540 joins at 49 of 195 in that clean helper form.
 
+D107 (2026-12-22): history hunt: 00564B18 is now the C constructor-body form from work/D1/b18_h1.cpp,
+11 of 35 under the default profile (the C++ constructor form was 14).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -78,7 +81,7 @@ shared reserve() helper are accepted; 0049B540 joins at 49 of 195 in that clean 
 | [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 10 (3 as written) | 28 | ee-gcc2.96-no-strict-aliasing |
-| [00564B18](func_00564B18.cpp) | 14 | 35 | default |
+| [00564B18](func_00564B18.cpp) | 11 | 35 | default |
 | [00533790](func_00533790.c) | 7 | 341 | default |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [001CD5F8](func_001CD5F8.cpp) | 14 | 146 | ee-gcc2.96-no-strict-aliasing |
