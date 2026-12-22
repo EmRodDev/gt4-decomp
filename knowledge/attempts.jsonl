@@ -28263,3 +28263,6 @@
 {"addr": "0049b540", "time": "2026-12-23 06:00", "who": "dev", "hypothesis": "D116: not reworked beyond the D115 follow-up (r211/b540: 93-99). Stays 49.", "result": "no-match", "diff": 49, "of": 195}
 {"addr": "003e8790", "time": "2026-12-23 06:00", "who": "dev", "hypothesis": "D116: not reworked beyond D109 (flags placements 5-11, types 5-6). Stays 5.", "result": "no-match", "diff": 5, "of": 262}
 {"addr": "005303f0", "time": "2026-12-23 06:00", "who": "dev", "hypothesis": "D116: not reworked beyond D109 (api/pair/settings forms 11-85). Stays 11.", "result": "no-match", "diff": 11, "of": 99}
+{"addr": "003e8790", "time": "2026-12-23 06:30", "who": "dev", "hypothesis": "D116 follow-up: flags read inline (kind = e->flags >> 6 after the USDs) 13; uv indexed by flags >> 6 directly 108. Stays 5. work/r212/8790/.", "result": "no-match", "diff": 5, "of": 262}
+{"addr": "005303f0", "time": "2026-12-23 06:30", "who": "dev", "hypothesis": "D116 follow-up: pair cleared with memset 11; resolve result in e, then func_00535780(e) 11. Stays 11. work/r212/03f0/.", "result": "no-match", "diff": 11, "of": 99}
+{"addr": "0049b540", "time": "2026-12-23 06:30", "who": "dev", "hypothesis": "D116 follow-up: no new shape beyond the D115 retag variants (93-99). Stays 49.", "result": "no-match", "diff": 49, "of": 195}
