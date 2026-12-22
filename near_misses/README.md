@@ -61,6 +61,8 @@ D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & in
 D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker form r105/v9340.
 00560778 added at 5 of 195 (tracker form r130/0778 was 7; ring now stored before the cache flush).
 
+D124 (2026-12-22): 005654E0 added at 5 of 110, from the tracker form res4/5654e0/slots_after_kind.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -130,3 +132,4 @@ D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
 | [003F9340](func_003F9340.cpp) | 3 | 75 | default |
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
+| [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |
