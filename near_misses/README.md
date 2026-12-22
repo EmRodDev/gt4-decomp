@@ -63,6 +63,8 @@ D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker
 
 D124 (2026-12-22): 005654E0 added at 5 of 110, from the tracker form res4/5654e0/slots_after_kind.
 
+D129 (2026-12-22): 00403260 added at 16 of 606 (the as-written draft without its pb/pa/g aliases).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -133,3 +135,4 @@ D124 (2026-12-22): 005654E0 added at 5 of 110, from the tracker form res4/5654e0
 | [003F9340](func_003F9340.cpp) | 3 | 75 | default |
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |
+| [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
