@@ -1,13 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 6 of 121 instructions differ. Not part of the build.
- * Rebuilt by hand from the retail asm. Left (oracle CERTIFICATE across passes, one scheduler
- * pick): in the found arm retail issues the divide's zero check and both level addresses before
- * the 0xFFFF clamp constant; here the constant goes first. The dead `li 3` comes from the plain
- * `rear /= 3` after the front store. */
 /* Maps the speed t onto 0..1 between two thresholds (mode picks the upper one), passes it to
- * func_00468478, then bumps the sub-object's level for the current slot: by 0x1000 when no flag
- * is set (or the virtual check fails), else by 0x1000/3 front and 0x2000/3 rear, saturating
- * at 0xFFFF. */
+ * func_00468478, then bumps the sub-object's level for the current slot: by one step (0x1000)
+ * when no flag is set (or the virtual check fails), else by a third of a step front and two
+ * thirds rear (divided at run time, as retail does), saturating at 0xFFFF. */
 typedef unsigned short u16;
 typedef struct VE { short delta; short pad; int (*fn)(void *); } VE;
 typedef struct Eng { char pad[0xF8A0]; int players; char padF8A4[0x10140 - 0xF8A4]; VE *vt; } Eng;
@@ -27,6 +22,7 @@ void func_004684A8(Self *s, int mode, float t)
     int idx;
     Sub *sub;
     int amount;
+    int step;
 
     if (mode == 0) {
         lo = 16.666665f;
@@ -54,20 +50,18 @@ void func_004684A8(Self *s, int mode, float t)
     }
     sub = &s->sub;
     idx = func_00468458(s) / 2;
-    amount = 0x1000;
+    step = 0x1000;
     if (!found) {
-        amount += sub->level[idx + 24];
+        amount = sub->level[idx + 24] + step;
         if (amount > 0xFFFF)
             amount = 0xFFFF;
         sub->level[idx + 24] = amount;
     } else {
-        int rear = 0x2000;
-        amount = sub->level[idx + 24] + amount / 3;
+        amount = sub->level[idx + 24] + step / 3;
         if (amount > 0xFFFF)
             amount = 0xFFFF;
         sub->level[idx + 24] = amount;
-        rear /= 3;
-        amount = sub->level[idx + 28] + rear;
+        amount = sub->level[idx + 28] + step * 2 / 3;
         if (amount > 0xFFFF)
             amount = 0xFFFF;
         sub->level[idx + 28] = amount;
