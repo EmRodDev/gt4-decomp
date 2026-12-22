@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 7 of 117 instructions differ. Not part of the build. */
+/* D92 policy audit: without volatile on RAM flags (Chan.flag, Entry.flag, flagp); the DMA register stays volatile (rejected constructs) the draft is 108 of 117 (the rules count that figure). */
 #include "spr.h"
 typedef unsigned char u8;
 struct Node { Node *next; int id; };

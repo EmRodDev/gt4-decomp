@@ -1,4 +1,5 @@
 /* NOT MATCHING: 2 of 34 instructions differ. Not part of the build. */
+/* D92 policy audit: without the local copy a of the angle parameter (rejected constructs) the draft is 32 of 34 (the rules count that figure). */
 extern "C" void func_0057D8A0(float a, float *s, float *c);
 static inline void sincos(const float &a, float *s, float *c) { func_0057D8A0(a, s, c); }
 struct Vec2 { float v[2]; float &operator[](int i) { return v[i]; } const float &operator[](int i) const { return v[i]; } };
