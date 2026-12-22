@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-nogcse */
-/* NOT MATCHING: 58 of 117 instructions differ (ee-gcc2.96-nogcse). Not part of the build.
+/* NOT MATCHING: 56 of 117 instructions differ (ee-gcc2.96-nogcse). Not part of the build.
+ * D131: count = 0x78 declared after the early return (named constant after the guard): 58 -> 56.
  * D115: clean form. Only the DMA control register (MMIO) is volatile; the channel and entry flags are
  * plain RAM. The list removal is written in the function body (compares against &local directly, as
  * retail does with beq $a1, $sp) instead of through an inline remove(head, node): 78 -> 58.
@@ -55,8 +56,8 @@ extern "C" int func_004A0F68(int ch) {
     Sub *p = &s->sub;
     Node local;
     int result = 0;
-    int count = 0x78;
     if (!*flagp(p, ch)) return 0;
+    int count = 0x78;
     int id = func_005ADB90();
     local.id = id;
     func_005B72A8();

@@ -65,6 +65,9 @@ D124 (2026-12-22): 005654E0 added at 5 of 110, from the tracker form res4/5654e0
 
 D129 (2026-12-22): 00403260 added at 16 of 606 (the as-written draft without its pb/pa/g aliases).
 
+D131 (2026-12-22): 004A0F68 58 -> 56 (count = 0x78 declared after the early return; found by
+tools/regsearch.py run with its do { } while (0) recipes disabled).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -87,7 +90,7 @@ D129 (2026-12-22): 00403260 added at 16 of 606 (the as-written draft without its
 | [004AB6D8](func_004AB6D8.cpp) | 125 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 40 (6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
-| [004A0F68](func_004A0F68.cpp) | 58 | 117 | ee-gcc2.96-nogcse |
+| [004A0F68](func_004A0F68.cpp) | 56 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 94 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
