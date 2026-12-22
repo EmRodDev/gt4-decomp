@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 169 of 402 instructions differ by position; aligned, 4 differ, all at the decoded 0xFFD9 test (mine is 400 long). Not part of the build. */
+/* NOT MATCHING: 171 of 402 instructions differ by position (the draft is 400 long, two short;
+ * match.py check prints 169 of 400); aligned, 4 differ, all at the decoded 0xFFD9 test (mine is 400 long). Not part of the build. */
 /*
  * JPEG scan decode (inferred): splits the image into MCUs of maxH x maxV blocks, sets up the
  * block decoder (func_0046F6F8: Huffman/quantisation tables per component), then for each MCU
