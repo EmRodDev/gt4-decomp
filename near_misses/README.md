@@ -37,6 +37,9 @@ now judged under the allowed ones.
 D100 ruling (2026-12-22): the 00611CF0 draft reuses its start index as the constant 1 stored to four
 fields (a reused unrelated local, not accepted); its first count (40) is for literal 1 stores.
 
+D100 ruling (2026-12-22): the 00549258 draft's READ_LE32 macro expands to four inline asm statements
+(two per read), over the limit of two; its first count (10) is for the asm-free packed-field form.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -65,7 +68,7 @@ fields (a reused unrelated local, not accepted); its first count (40) is for lit
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
-| [00549258](func_00549258.cpp) | 3 | 28 | ee-gcc2.96-no-strict-aliasing |
+| [00549258](func_00549258.cpp) | 10 (3 as written) | 28 | ee-gcc2.96-no-strict-aliasing |
 | [00564B18](func_00564B18.cpp) | 14 | 35 | default |
 | [00533790](func_00533790.c) | 7 | 341 | default |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
