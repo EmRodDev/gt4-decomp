@@ -43,6 +43,9 @@ D100 ruling (2026-12-22): the 00549258 draft's READ_LE32 macro expands to four i
 D103 (2026-12-22): 00423DD8 is now the clean inline Rot constructor form (10 of 34, no local copy of
 the angle); the by-value constructor parameter gives retail's addressable copy of the angle.
 
+D104 (2026-12-22): 0052B6A0 now writes size1/size2 through an inline header_size(&flags, &size) helper
+(no *& forms): 2 of 267 policy-clean.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -102,7 +105,7 @@ the angle); the by-value constructor parameter gives retail's addressable copy o
 | [00423DD8](func_00423DD8.cpp) | 10 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
-| [0052B6A0](func_0052B6A0.c) | 166 (2 as written) | 267 | default |
+| [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.c) | 2 | 308 | ee-gcc2.96-as2004 |
 | [00558FD8](func_00558FD8.cpp) | 4 | 213 | ee-gcc2.96-no-strict-aliasing |
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
