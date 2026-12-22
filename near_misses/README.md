@@ -29,6 +29,11 @@ count is for the form without them; the figure in brackets is the draft as writt
 004A0F68, 004AB6D8 and 00580CD8 is on state shared with interrupt handlers (DMA/VIF path flags,
 CD client globals), which a ruling may yet accept as semantic.
 
+D99 profile re-sweep (2026-12-22): the clean forms of 004A0F68 and 00580CD8 do best under
+ee-gcc2.96-nogcse (78) and ee-gcc2.9-O1 (137); their first counts are those figures (the drafts as written
+keep their own profile). 003EC2B8 and 00564B18 were counted under the excluded nosched1 profile and are
+now judged under the allowed ones.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -38,27 +43,27 @@ CD client globals), which a ruling may yet accept as semantic.
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 | [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [003905B0](func_003905B0.cpp) | 3 | 44 | ee-gcc2.96-nsa-nosib-as2004 |
-| [003EC2B8](func_003EC2B8.cpp) | 4 | 29 | ee-gcc2.96-nosched1 |
+| [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
 | [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
 | [004A4F48](func_004A4F48.cpp) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [004A7FA8](func_004A7FA8.cpp) | 127 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
-| [00580CD8](func_00580CD8.c) | 157 (4 as written) | 186 | ee-gcc2.9-991111 |
+| [00580CD8](func_00580CD8.c) | 137 (4 as written) | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.cpp) | 125 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 6 | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
-| [004A0F68](func_004A0F68.cpp) | 108 (7 as written) | 117 | ee-gcc2.96-no-strict-aliasing |
+| [004A0F68](func_004A0F68.cpp) | 78 (7 as written) | 117 | ee-gcc2.96-no-strict-aliasing |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 94 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 3 | 28 | ee-gcc2.96-no-strict-aliasing |
-| [00564B18](func_00564B18.c) | 6 | 35 | ee-gcc2.96-nosched1 |
+| [00564B18](func_00564B18.cpp) | 14 | 35 | default |
 | [00533790](func_00533790.c) | 7 | 341 | default |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [001CD5F8](func_001CD5F8.cpp) | 14 | 146 | ee-gcc2.96-no-strict-aliasing |
