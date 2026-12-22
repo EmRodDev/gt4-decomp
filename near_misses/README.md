@@ -77,6 +77,11 @@ D177/D178 (2026-12-22): 004A0F68 56 -> 55 (count = 0x78 after the callback id in
 func_005B72A8 after the h2/prev local inits; the removal written if (!prev) ... else; ruling: guided
 local-init order plus a natural if inversion accepted).
 
+D179/D180 (2026-12-22): 003F8D70 added at 74 of 169 (mode = self[0xF81A] read before the flags & 1
+early return; ruling: an early side-effect-free field read is natural). 004A6290: the clean plain form
+reaches 90 of 130 (set64(t) written after set32(p + 8) and the fl read; ruled natural; kept in the
+tracker, work/r275/cand_004A6290_90.cpp; this file stays the do-while form).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -148,3 +153,4 @@ local-init order plus a natural if inversion accepted).
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
+| [003F8D70](func_003F8D70.cpp) | 74 | 169 | ee-gcc2.96-no-strict-aliasing |
