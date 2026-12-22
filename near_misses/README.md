@@ -89,7 +89,7 @@ CD client globals), which a ruling may yet accept as semantic.
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 166 (2 as written) | 267 | default |
-| [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
+| [00530630](func_00530630.c) | 2 | 308 | ee-gcc2.96-as2004 |
 | [00558FD8](func_00558FD8.cpp) | 4 | 213 | ee-gcc2.96-no-strict-aliasing |
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
 | [00548E20](func_00548E20.c) | 12 | 97 | ee-gcc2.96-no-strict-aliasing |
