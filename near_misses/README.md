@@ -17,11 +17,16 @@ The drafts for 00498B28 and 004A7FA8 reproduce the bytes only with a steering fo
 (do { } while (0) wrappers, SET64 packet macros, single-use pointer helpers); the counts in the
 table are for their natural form. They were taken out of `src/` on 2026-12-20.
 
+The drafts for 0011A2D8, 0039A480, 004522D8, 0049B850 and 004A6290 also contain do { } while (0)
+wrappers that change the generated code (checked 2026-12-22: written as a plain block, as plain
+statements or as an inline function, the code differs). Their first count is for the plain form;
+the figure in brackets is the draft as written, which the rules do not accept.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [00450310](func_00450310.cpp) | 21 | 97 | ee-gcc2.96-no-strict-aliasing |
-| [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-nosib-as2004 |
+| [004522D8](func_004522D8.cpp) | 17 (13 with do-while) | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 | [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |
@@ -30,7 +35,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
 | [004A4F48](func_004A4F48.cpp) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
-| [004A7FA8](func_004A7FA8.cpp) | 124 | 125 | ee-gcc2.96-no-strict-aliasing |
+| [004A7FA8](func_004A7FA8.cpp) | 127 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 4 | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
@@ -41,7 +46,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 7 | 117 | ee-gcc2.96-no-strict-aliasing |
 | [003B8EA0](func_003B8EA0.cpp) | 7 | 218 | ee-gcc2.96-nsa-nosib-as2004 |
-| [0011A2D8](func_0011A2D8.cpp) | 8 | 122 | ee-gcc2.96-no-strict-aliasing |
+| [0011A2D8](func_0011A2D8.cpp) | 94 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
@@ -61,7 +66,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [00463EA8](func_00463EA8.cpp) | 15 | 531 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
 | [003814A0](func_003814A0.cpp) | 13 | 458 | ee-gcc2.96-nsa-nogcse |
-| [004A6290](func_004A6290.cpp) | 12 | 130 | ee-gcc2.96-no-strict-aliasing |
+| [004A6290](func_004A6290.cpp) | 97 (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00531F40](func_00531F40.c) | 13 | 80 | ee-gcc2.96-as2004g |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
@@ -70,7 +75,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [003CAAC8](func_003CAAC8.cpp) | 26 | 256 | default |
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 10 | 177 | ee-gcc2.96-no-strict-aliasing |
-| [0039A480](func_0039A480.cpp) | 14 | 29 | default |
+| [0039A480](func_0039A480.cpp) | 20 (14 with do-while) | 29 | default |
 | [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 3 | 268 | ee-gcc2.96-no-strict-aliasing |
@@ -80,7 +85,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [0046D100](func_0046D100.cpp) | 171 (4 aligned; draft 2 short) | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
-| [0049B850](func_0049B850.cpp) | 8 | 215 | ee-gcc2.96-no-strict-aliasing |
+| [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.cpp) | 3 | 308 | ee-gcc2.96-exceptions-as2004 |
