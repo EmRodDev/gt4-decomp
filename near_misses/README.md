@@ -46,6 +46,9 @@ the angle); the by-value constructor parameter gives retail's addressable copy o
 D104 (2026-12-22): 0052B6A0 now writes size1/size2 through an inline header_size(&flags, &size) helper
 (no *& forms): 2 of 267 policy-clean.
 
+D105 (2026-12-22): rulings: the 0052B6A0 pointer-out header_size helper and the if (qwc) guard inside the
+shared reserve() helper are accepted; 0049B540 joins at 49 of 195 in that clean helper form.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -104,6 +107,7 @@ D104 (2026-12-22): 0052B6A0 now writes size1/size2 through an inline header_size
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 10 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
+| [0049B540](func_0049B540.cpp) | 49 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.c) | 2 | 308 | ee-gcc2.96-as2004 |
