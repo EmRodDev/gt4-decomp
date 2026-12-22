@@ -59,6 +59,7 @@ D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & in
 `Vec3 *pp = &p` alias (still 3 of 44; a plain copy is 43).
 
 D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker form r105/v9340.
+00560778 added at 5 of 195 (tracker form r130/0778 was 7; ring now stored before the cache flush).
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
@@ -128,3 +129,4 @@ D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
 | [003F9340](func_003F9340.cpp) | 3 | 75 | default |
+| [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
