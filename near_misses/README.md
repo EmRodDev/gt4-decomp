@@ -73,6 +73,10 @@ D132 (2026-12-22): 0049B540 49 -> 47 (bx read after by and z; ruling: order of i
 initialisations accepted).
 003FFD10 167 (447 long) -> 93 of 445: half computed after the ang initialiser in the third block (regsearch).
 
+D177/D178 (2026-12-22): 004A0F68 56 -> 55 (count = 0x78 after the callback id init; the second
+func_005B72A8 after the h2/prev local inits; the removal written if (!prev) ... else; ruling: guided
+local-init order plus a natural if inversion accepted).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -95,7 +99,7 @@ initialisations accepted).
 | [004AB6D8](func_004AB6D8.cpp) | 125 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 40 (6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
-| [004A0F68](func_004A0F68.cpp) | 56 | 117 | ee-gcc2.96-nogcse |
+| [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 94 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
