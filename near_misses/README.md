@@ -69,6 +69,9 @@ D131 (2026-12-22): 004A0F68 58 -> 56 (count = 0x78 declared after the early retu
 tools/regsearch.py run with its do { } while (0) recipes disabled).
 004B1C70 10 -> 8 (func_00577F80 declared throw(); translation-unit context search, tools/tu_context.py).
 
+D132 (2026-12-22): 0049B540 49 -> 47 (bx read after by and z; ruling: order of independent field-read
+initialisations accepted).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -127,7 +130,7 @@ tools/regsearch.py run with its do { } while (0) recipes disabled).
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 10 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
-| [0049B540](func_0049B540.cpp) | 49 | 195 | ee-gcc2.96-no-strict-aliasing |
+| [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
 | [00530630](func_00530630.c) | 2 | 308 | ee-gcc2.96-as2004 |
