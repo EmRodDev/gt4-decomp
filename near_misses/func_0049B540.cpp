@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 49 of 195 instructions differ. Not part of the build. */
+/* NOT MATCHING: 47 of 195 instructions differ. Not part of the build.
+ * D132 (ruling accepted): bx = s->x26C read after by and z (order of independent field reads): 49 -> 47. */
 /* D104/D105: policy-clean form (ruling D104): SET64/SET32 as inline set64/set32 functions, no gt alias, the DMA header in the inline reserve(s, qwc) helper shared with the 0049B850 near miss, the byte at +7 as a halfHeight field. */
 /* Builds a triangle-strip REGLIST packet in the scratchpad (spr_base()): a VIF/DMA header, an A+D giftag whose NLOOP
  * is 1 or 2 (with an RGBAQ of Q = 1.0 only when no colour array is given), PRIM, then a REGLIST tag with XYZ3 entries;
@@ -54,9 +55,9 @@ extern "C" void func_0049B540(int n, float *xy, float *uv, u32 *col) {
     int size = (nreg * n + 1) / 2 + 4 + (col == 0);
     float ox = (float)s->offX * 16.0f;
     float oy = (float)s->offY * 16.0f;
-    unsigned short bx = s->x26C;
     unsigned short by = s->y26E;
     u32 z = s->u248;
+    unsigned short bx = s->x26C;
     u32 *p = reserve(s, size);
     Quad *pk = (Quad *)p + 1;
     set64(pk++, col ? 0x1000000000000001ULL : 0x1000000000000002ULL, 0xE);
