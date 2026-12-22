@@ -83,7 +83,7 @@ CD client globals), which a ruling may yet accept as semantic.
 | [003E8790](func_003E8790.cpp) | 5 | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
-| [0046D100](func_0046D100.cpp) | 171 (4 aligned; draft 2 short) | 402 | ee-gcc2.96-no-strict-aliasing |
+| [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 32 (2 as written) | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
