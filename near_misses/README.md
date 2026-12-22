@@ -94,4 +94,3 @@ the figure in brackets is the draft as written, which the rules do not accept.
 | [00548E20](func_00548E20.c) | 12 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
-| [00569FC0](func_00569FC0.cpp) | 8 | 173 | ee-gcc2.96-no-strict-aliasing |
