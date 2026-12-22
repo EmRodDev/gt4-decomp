@@ -1,9 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 12 of 177 instructions differ. Not part of the build. */
-/* Opens an entry by name or by path and fills in its size. Remaining: the unaligned read at entry+2.
- * Written as two single-instruction lwl/lwr statements on one pointer it gives the original's
- * addiu + lwl 3(v0) / lwr 0(v0), but sched1 moves the s->bc / s->ec loads above the pair. A "memory"
- * clobber on the asm gives a full match, but only by acting as a scheduling barrier, so it is not used. */
+/* NOT MATCHING: 10 of 177 instructions differ (7 once aligned). Not part of the build. */
+/* Opens an entry by name or by path and fills in its size. D68: the unaligned size at entry+2 is
+ * read through a packed struct (no asm) and added as load + (bc + ec) (12 with the old two-asm
+ * lwl/lwr helper; load + bc + ec 50). Left: retail keeps e + 2 in a register (addiu in the search
+ * loop's delay slot, lwl 3 / lwr 0 off it) where combine folds the +2 into the offsets here, issues
+ * the pair before the s->bc / s->ec loads, and adds bc before ec. */
 struct VEntry {
     short delta;
     short index;
@@ -30,13 +31,8 @@ struct Info {
     unsigned int size;
 };
 
-static inline unsigned int load_u32(const unsigned char *p)
-{
-    unsigned int v;
-    asm("lwl %0, %1" : "=r"(v) : "m"(p[3]));
-    asm("lwr %0, %1" : "+r"(v) : "m"(p[0]));
-    return v;
-}
+struct U32 { unsigned int v; } __attribute__((packed));
+static inline unsigned int load_u32(const unsigned char *p) { return ((const U32 *)p)->v; }
 
 struct Self {
     char pad0[0xA8];
@@ -89,7 +85,7 @@ extern "C" void func_004B1C70(Self *s)
         char *e;
         while ((e = func_00549130(name, s->ec, info)) == 0)
             func_00577F80();
-        s->b8 = load_u32((const unsigned char *)e + 2) + s->bc + s->ec;
+        s->b8 = load_u32((const unsigned char *)e + 2) + (s->bc + s->ec);
         Obj *obj = &s->obj;
         Pool *pool = &s->pool;
         func_00548640(hdr, s->b8, 0x40, 1);
