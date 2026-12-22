@@ -71,6 +71,7 @@ tools/regsearch.py run with its do { } while (0) recipes disabled).
 
 D132 (2026-12-22): 0049B540 49 -> 47 (bx read after by and z; ruling: order of independent field-read
 initialisations accepted).
+003FFD10 167 (447 long) -> 93 of 445: half computed after the ang initialiser in the third block (regsearch).
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
@@ -124,7 +125,7 @@ initialisations accepted).
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 212 (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003E8790](func_003E8790.cpp) | 5 | 262 | ee-gcc2.96-nsa-nosib-as2004 |
-| [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
+| [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
