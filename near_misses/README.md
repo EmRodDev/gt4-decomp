@@ -40,6 +40,9 @@ fields (a reused unrelated local, not accepted); its first count (40) is for lit
 D100 ruling (2026-12-22): the 00549258 draft's READ_LE32 macro expands to four inline asm statements
 (two per read), over the limit of two; its first count (10) is for the asm-free packed-field form.
 
+D103 (2026-12-22): 00423DD8 is now the clean inline Rot constructor form (10 of 34, no local copy of
+the angle); the by-value constructor parameter gives retail's addressable copy of the angle.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -96,7 +99,7 @@ D100 ruling (2026-12-22): the 00549258 draft's READ_LE32 macro expands to four i
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
-| [00423DD8](func_00423DD8.cpp) | 32 (2 as written) | 34 | default |
+| [00423DD8](func_00423DD8.cpp) | 10 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 166 (2 as written) | 267 | default |
