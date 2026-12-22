@@ -2,8 +2,9 @@
 /* NOT MATCHING under the project rules: the exact bytes come only from the do { } while (0)
  * SET64/SETTAG/SET32 packet macros with block-local temporaries below (the SET64 steering form
  * upstream declined, PR #141). Not part of the build. Removed from src/ on the owner's ruling of
- * 2026-12-20. Natural form (the same stores as static inline functions): 124 of 125 differ
- * (allocation and frame change entirely). */
+ * 2026-12-20. Natural form (the same stores as static inline functions): 127 of 128 differ
+ * (allocation and frame change entirely; match.py check prints 124 of 125 because it cuts the
+ * original to the length of a draft that ends in jr $ra). */
 #include "spr.h"
 /* Uploads a 256-entry CLUT built from three byte tables (red, green, blue; the GS CLUT index
  * swizzle swaps bits 3 and 4) and draws through func_004A81A8, like func_004A7D90. */
