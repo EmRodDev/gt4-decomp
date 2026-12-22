@@ -19,7 +19,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
-| [00579F38](func_00579F38.cpp) | 46 | 71 | ee-gcc2.96-no-strict-aliasing |
+| [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [00450310](func_00450310.cpp) | 21 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
@@ -43,7 +43,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [003B8EA0](func_003B8EA0.cpp) | 7 | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 8 | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
-| [00421828](func_00421828.cpp) | 9 | 45 | ee-gcc2.96-no-strict-aliasing |
+| [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 3 | 28 | ee-gcc2.96-no-strict-aliasing |
 | [00425770](func_00425770.cpp) | 9 | 31 | ee-gcc2.96-nosched1 |
@@ -77,7 +77,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [003E8790](func_003E8790.cpp) | 5 | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 167 (56 aligned) | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
-| [0046D100](func_0046D100.cpp) | 169 (4 aligned) | 402 | ee-gcc2.96-no-strict-aliasing |
+| [0046D100](func_0046D100.cpp) | 171 (4 aligned; draft 2 short) | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 8 | 215 | ee-gcc2.96-no-strict-aliasing |

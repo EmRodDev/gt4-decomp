@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 46 of 71 instructions differ (38 once aligned). Not part of the build.
+/* NOT MATCHING: 47 of 72 instructions differ (the draft is 71 long, one short; 38 once aligned).
+ * Not part of the build. (match.py check prints 46 of 71: it cuts the original to the length of a
+ * draft that ends in jr $ra.)
  * D75: early return for n == 0 instead of wrapping the body in if (n) (47 -> 46 row by row).
  * D63: m = D_00655888[c] * state computed before the store, then src++, then the substituted
  * divisor (55 with the store first). Left: retail allocates dst/src/n to s0/s1/s2, ours n to s0
