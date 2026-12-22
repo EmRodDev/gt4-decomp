@@ -3,7 +3,7 @@
  * 2026-12-05 draft was lost). asm_vu0-listed: one VU0/MMI instruction per statement.
  * D58 (oracle climb, ruling accepted): e->flags read into a local before MMI_PCPYUD (13 -> 5);
  * left: the lbu issues right after pcpyud here, after the sdl stores in retail.
- * Left: rows 86-99 only, the schedule of the block between the plane transform and the
+ * Before D58, left: rows 86-99 only, the schedule of the block between the plane transform and the
  * plane.d < 0 test (retail issues the e->flags load first and stores uv/vert/plane in source
  * order; here the plane.d load goes first). Levers found: goto loops (for/while let loop.c
  * hoist plane.d and strength-reduce the indices: 56), the fallback call placed between loop 2's
