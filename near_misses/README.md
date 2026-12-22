@@ -88,3 +88,4 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [00548E20](func_00548E20.c) | 12 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
 | [005303F0](func_005303F0.c) | 20 | 99 | ee-gcc2.96-no-strict-aliasing |
+| [0054F420](func_0054F420.c) | 32 | 111 | ee-gcc2.96-nsa-nogcse |
