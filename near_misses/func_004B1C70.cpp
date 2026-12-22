@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 10 of 177 instructions differ (7 once aligned). Not part of the build. */
+/* NOT MATCHING: 8 of 177 instructions differ. Not part of the build.
+ * D131: func_00577F80 (the retry wait in the search loop) declared throw(), as the unit knew it
+ * cannot throw (tools/tu_context.py search): 10 -> 8. */
 /* Opens an entry by name or by path and fills in its size. D68: the unaligned size at entry+2 is
  * read through a packed struct (no asm) and added as load + (bc + ec) (12 with the old two-asm
  * lwl/lwr helper; load + bc + ec 50). Left: retail keeps e + 2 in a register (addiu in the search
@@ -51,7 +53,7 @@ struct Self {
 
 extern "C" void func_004B16D8(Self *);
 extern "C" char *func_00549130(const char *, int, void *);
-extern "C" void func_00577F80(void);
+extern "C" void func_00577F80(void) throw();
 extern "C" void func_00548640(void *, unsigned int, unsigned int, int);
 extern "C" char *func_004AC430(unsigned int, int);
 extern "C" void func_004B3840(Obj *, char *, unsigned int);
