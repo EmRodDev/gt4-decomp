@@ -1,9 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 8 of 173 instructions differ. Not part of the build.
- * Every instruction has its counterpart; what is left is order and registers: the first three
- * stores (retail x4, cur, x74; here x74, x4, cur) and the two tail constants (retail keeps 0x1F40 in
- * a2 for x2C and 0x28 in a1 for x64, reusing a1 for the loop counter; here they are swapped).
- * Writing p->x64 = 0x28 right after p->x2C gives 7 of 173, but only the order changes. */
 typedef int s32;
 typedef short s16;
 typedef float f32;
@@ -46,9 +41,8 @@ static inline char *align16(char *p) { return p + ((0x10 - (s32)p) & 0xF); }
 extern "C" Ctx *func_00569FC0(Config **owner) {
     Config *cfg = *owner;
     Ctx *p = func_00567EC0(0x4070);
-    p->x4 = 1;
     p->cur = (char *)p + 0x1F0;
-    p->x74 = 1;
+    p->x4 = p->x74 = 1;
     p->owner = owner;
     p->count = cfg->count;
     p->size18 = p->count * 3 / 2;
@@ -81,8 +75,7 @@ extern "C" Ctx *func_00569FC0(Config **owner) {
     p->cur = cur + 0xC;
     func_0056E490(p->ring);
     p->c60 = TAKE(p, p->perStep * 4);
-    p->x2C = 0x1F40;
-    p->handler = func_00568030;
+    p->x64 = 0x28;
     p->x8 = 0;
     p->x6E = 0;
     p->x6C = 0;
@@ -90,7 +83,8 @@ extern "C" Ctx *func_00569FC0(Config **owner) {
     p->x70 = 0;
     p->x30 = 0;
     p->x1D0 = 0;
-    p->x64 = 0x28;
+    p->x2C = 0x1F40;
+    p->handler = func_00568030;
     for (s32 i = 15; i >= 0; i--)
         ((Slot *)((char *)p + 0x8C))[i].used = 0;
     p->x1E8 = 0;
