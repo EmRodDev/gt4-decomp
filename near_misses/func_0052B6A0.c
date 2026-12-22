@@ -1,4 +1,5 @@
 /* NOT MATCHING: 2 of 267 instructions differ. Not part of the build. */
+/* D92 policy audit: without the *&size1 / *&size2 address-of-dereference forms (rejected constructs) the draft is 166 of 267 (the rules count that figure). */
 struct Addr { int a, b; };
 union U16 { unsigned short s; unsigned char b[2]; };
 struct W4 { char b[4]; };
