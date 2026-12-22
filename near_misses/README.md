@@ -58,6 +58,8 @@ written in the function body, 58 of 117 under ee-gcc2.96-nogcse (the clean form 
 D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & instead of a single-use
 `Vec3 *pp = &p` alias (still 3 of 44; a plain copy is 43).
 
+D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker form r105/v9340.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -125,3 +127,4 @@ D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & in
 | [00548E20](func_00548E20.c) | 12 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
+| [003F9340](func_003F9340.cpp) | 3 | 75 | default |
