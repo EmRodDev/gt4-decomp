@@ -1,5 +1,5 @@
-/* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 39 of 256 instructions differ. Not part of the build.
+/* NOT MATCHING: 26 of 256 instructions differ. Not part of the build. Default profile (D41
+ * profile re-sweep: 39 under no-strict-aliasing, aligned 38 -> 22 here).
  * Natural form: every curve's w[] written in index order. A store order found by a hill-climb over
  * ~2,000 variants reached 13 (x block: w[2] before w[1]; y block: w[12]/w[10] before w[7]); that
  * order is searched steering, so it is kept only as an artifact outside the repository. Retail's
