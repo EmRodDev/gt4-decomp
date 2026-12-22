@@ -19,6 +19,7 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
+| [00579F38](func_00579F38.cpp) | 47 | 71 | ee-gcc2.96-no-strict-aliasing |
 | [00450310](func_00450310.cpp) | 21 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 13 | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
