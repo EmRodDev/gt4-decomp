@@ -67,6 +67,7 @@ D129 (2026-12-22): 00403260 added at 16 of 606 (the as-written draft without its
 
 D131 (2026-12-22): 004A0F68 58 -> 56 (count = 0x78 declared after the early return; found by
 tools/regsearch.py run with its do { } while (0) recipes disabled).
+004B1C70 10 -> 8 (func_00577F80 declared throw(); translation-unit context search, tools/tu_context.py).
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
@@ -114,7 +115,7 @@ tools/regsearch.py run with its do { } while (0) recipes disabled).
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
 | [003CAAC8](func_003CAAC8.cpp) | 26 | 256 | default |
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
-| [004B1C70](func_004B1C70.cpp) | 10 | 177 | ee-gcc2.96-no-strict-aliasing |
+| [004B1C70](func_004B1C70.cpp) | 8 | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0039A480](func_0039A480.cpp) | 20 (14 with do-while) | 29 | default |
 | [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
