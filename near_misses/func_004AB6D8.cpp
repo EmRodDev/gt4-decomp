@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 6 of 150 instructions differ. Not part of the build. */
+/* D86: the handler exit is written as plain sync/ei statements (it was a do { } while (0)
+ * macro): the code is identical. */
 /* Left: in the wake-up tail combine merges lists = d + 0x10; h = lists + offset; n = *h into
  * h = d + offset; n = h[0x10 / 4] (lw 0x10(v0) after a copy of the flags pointer); retail keeps
  * addiu v1,a2,0x10; addu v1,v1,v0; lw 0(v1), with the flags pointer in a0. */
@@ -27,7 +29,6 @@ extern "C" void func_004AB9C0(Work *);
 extern "C" void func_005AEB68(int);
 #define GIF_DMA ((Dma *)0x1000A000)
 #define VIF1_FBRST (*(volatile u32 *)0x10003C10)
-#define EXIT_HANDLER() do { __asm__ volatile("sync"); __asm__ volatile("ei"); } while (0)
 static inline Flags *get_flags(void *base, int offset) { return (Flags *)((char *)base + offset); }
 static inline Node **get_head(void *base, int offset) { return (Node **)((char *)base + offset); }
 extern "C" int func_004AB6D8(int ch) {
@@ -78,17 +79,20 @@ extern "C" int func_004AB6D8(int ch) {
             }
             break;
         }
-        EXIT_HANDLER();
+        __asm__ volatile("sync");
+        __asm__ volatile("ei");
         return 1;
     }
     if (d->vif1_state == 2) {
         func_004AB930(d);
-        EXIT_HANDLER();
+        __asm__ volatile("sync");
+        __asm__ volatile("ei");
         return 1;
     }
     if (d->request && d->vif1_state == 0) {
         func_004AB9C0(d);
-        EXIT_HANDLER();
+        __asm__ volatile("sync");
+        __asm__ volatile("ei");
         return 1;
     }
 finish:
@@ -97,6 +101,7 @@ finish:
         get_flags(d, offset)->busy = 0;
         for (Node *n = *get_head((char *)d + 0x10, offset); n; n = n->next) func_005AEB68(n->id);
     }
-    EXIT_HANDLER();
+    __asm__ volatile("sync");
+    __asm__ volatile("ei");
     return 1;
 }
