@@ -87,4 +87,4 @@ table are for their natural form. They were taken out of `src/` on 2026-12-20.
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
 | [00548E20](func_00548E20.c) | 12 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
-| [005303F0](func_005303F0.c) | 12 | 99 | ee-gcc2.96-no-strict-aliasing |
+| [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
