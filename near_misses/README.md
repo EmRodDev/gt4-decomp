@@ -146,6 +146,10 @@ its use the count is 28 again (work/r334/cand_004AA168_28_alpha_after_ppacb.c). 
 D241 (ruling): 00423DD8 is 9 of 34 with out[1] = in[1] * r.c + r.s * in[0] (commutative operand
 order of the float multiply/add, accepted as natural source; was 10). 2 register-only differences
 remain after forcing.
+D252: 003EC2B8 (7 of 29) is certified at distance 1 on a global-allocation priority tie: value
+(2 refs over 13 insns) is allocated before ret (3 refs over 22); retail allocates ret first. Callee
+types, throw(), a by-value Str return and if/else shapes leave it at 7. The permuter matches it only
+with a contrived `if (ret || value)` whose identical branches add dead refs (rejected).
 D222: 00611CF0's clean form (no reused local) is 46 of 164 under the default profile (strict aliasing),
 against 47 under ee-gcc2.96-no-strict-aliasing (work/r318/best_00611CF0_46.cpp); this file keeps the
 as-written form. A profile sweep of every file here found no other profile gain.
