@@ -105,6 +105,10 @@ re-read): rejected as non-MMIO volatile; the clean form is 29 of 54.
 D198: 004A7FA8's natural form (the packet stores as static inline functions) drops from 127 to 74
 of 128 once its single-use aliases (char *r, Quad *t) are removed (an oracle climb found the first).
 
+D199 (2026-12-23, rulings): 004A7FA8's 72 (d[0] stored after d[1]/d[2]) is a non-sequential store
+order found by search and is not accepted; 74 stays. 00611CF0's literal-1 form (40) still reused vol
+for two values and had single-use y/b7 locals; the strict clean form is 47 of 164.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -125,7 +129,7 @@ of 128 once its single-use aliases (char *r, Quad *t) are removed (an oracle cli
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.cpp) | 125 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
-| [00611CF0](func_00611CF0.cpp) | 40 (6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
+| [00611CF0](func_00611CF0.cpp) | 47 (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
