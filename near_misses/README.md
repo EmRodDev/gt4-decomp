@@ -93,6 +93,12 @@ the 0xFF case now returns 0 instead of falling off an int function (undefined be
 (12 before; the earlier note that return 0 changed the layout no longer holds). 005303F0: cleaner
 equal form (no api local, buf after the settings stores), still 11 of 99.
 
+D197 (2026-12-23, clean-form profile sweep): 0011A2D8's clean form (the do-while as a plain
+statement) is 89 of 122 under the default profile (strict aliasing lets five loads move ahead of
+the stores, and every row that moves then agrees with retail); 94 under no-strict-aliasing.
+00580CD8 corrected to 157: the 137 recorded by D99 came from ee-gcc2.9-O1, whose 0x90 frame does
+not match retail's 0xB0 (2.9-991111 gives 0xB0), so it was a row-alignment artifact.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -108,7 +114,7 @@ equal form (no api local, buf after the settings stores), still 11 of 99.
 | [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [004A7FA8](func_004A7FA8.cpp) | 127 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
-| [00580CD8](func_00580CD8.c) | 137 (4 as written) | 186 | ee-gcc2.9-991111 |
+| [00580CD8](func_00580CD8.c) | 157 (4 as written) | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
@@ -117,7 +123,7 @@ equal form (no api local, buf after the settings stores), still 11 of 99.
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
-| [0011A2D8](func_0011A2D8.cpp) | 94 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
+| [0011A2D8](func_0011A2D8.cpp) | 89 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
 | [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |

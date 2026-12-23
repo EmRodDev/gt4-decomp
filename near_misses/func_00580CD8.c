@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.9-991111 */
 /* NOT MATCHING: 4 of 186 instructions differ. Not part of the build. */
-/* D92 policy audit: without volatile on the CD client globals D_00655EE0-D_00655F08 (rejected constructs) the draft is 157 of 186 (the rules count that figure). */
+/* D92 policy audit: without volatile on the CD client globals D_00655EE0-D_00655F08 (rejected constructs) the draft is 157 of 186 (the rules count that figure; D197: the 137 once recorded
+ * under ee-gcc2.9-O1 is a row-alignment artifact, its frame is 0x90 against retail 0xB0). */
 /* sceCdInit: binds the CD/DVD init RPC server (0x80000592), sends the init mode and
  * reads back the IOP module versions; mode 5 shuts the client side down. */
 typedef struct { char pad[0x24]; int f24; } Dev;
