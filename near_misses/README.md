@@ -81,6 +81,8 @@ D179/D180 (2026-12-22): 003F8D70 added at 74 of 169 (mode = self[0xF81A] read be
 early return; ruling: an early side-effect-free field read is natural). 004A6290: the clean plain form
 reaches 90 of 130 (set64(t) written after set32(p + 8) and the fl read; ruled natural; kept in the
 tracker, work/r275/cand_004A6290_90.cpp; this file stays the do-while form).
+D220 (ruling): 004A6290 clean best 89 of 130 (the s->cur update written after p[3]/p[1], the store
+order of the file's reserve() helper; work/r315/cand_004A6290_89.cpp).
 
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
@@ -174,7 +176,7 @@ length, work/r314/best_004AA168_28.c). Same owner policy question.
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
 | [003814A0](func_003814A0.cpp) | 377 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
-| [004A6290](func_004A6290.cpp) | 97 (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
+| [004A6290](func_004A6290.cpp) | 89 clean, tracker (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
