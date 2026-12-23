@@ -138,8 +138,10 @@ matches.
 D218 (ruling): 004AA168 (tracker row, no file here) scored 22 of 27 only with __asm__ volatile on its
 pextlb/ppacb intrinsics, the same scheduling-barrier class as D212; its clean count is 28 of 27 (true
 length, work/r314/best_004AA168_28.c). Same owner policy question.
-D238 (ruling): 004AA168 clean best 20 of 27, non-volatile (work/r334/best_004AA168_20.c): the alpha
-mask (color & 0xFF000000) is computed after the ppacb, next to its use; the previous clean best was 28.
+D238 (correction): the D237 blind 20 for 004AA168 moved alpha = color & 0xFF000000 after the
+spr->scaled store that reads alpha (a read of an uninitialised variable, UB), not just after the ppacb.
+It is not valid (work/r334/REJECTED_UB_004AA168_20.c). With the mask computed after the ppacb and before
+its use the count is 28 again (work/r334/cand_004AA168_28_alpha_after_ppacb.c). Clean best stays 28 of 27.
 
 D222: 00611CF0's clean form (no reused local) is 46 of 164 under the default profile (strict aliasing),
 against 47 under ee-gcc2.96-no-strict-aliasing (work/r318/best_00611CF0_46.cpp); this file keeps the
