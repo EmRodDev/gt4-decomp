@@ -109,6 +109,9 @@ D199 (2026-12-23, rulings): 004A7FA8's 72 (d[0] stored after d[1]/d[2]) is a non
 order found by search and is not accepted; 74 stays. 00611CF0's literal-1 form (40) still reused vol
 for two values and had single-use y/b7 locals; the strict clean form is 47 of 164.
 
+D201 (2026-12-23, ruling): 004AB6D8's clean form with the path3 if/else written negated first
+(equivalent branch order) is 124 of 150.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -128,7 +131,7 @@ for two values and had single-use y/b7 locals; the strict clean form is 47 of 16
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
-| [004AB6D8](func_004AB6D8.cpp) | 125 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
+| [004AB6D8](func_004AB6D8.cpp) | 124 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 47 (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
