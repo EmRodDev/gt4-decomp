@@ -5,7 +5,7 @@
 struct Curve { short *keys; float x0; float x8; float xC; unsigned short count; unsigned char mirror; };
 struct Clip { char pad0[8]; char *curves; };
 
-extern "C" Curve *func_0042A3D8(char *entry);
+extern "C" Curve *GT4_Motion__PlayList__getElement(char *entry);
 struct Target;
 extern "C" int func_0042B440(Clip *clip, int ia, float sa, int ib, float sb, float blend, Target *t);
 
@@ -18,7 +18,7 @@ static inline int clamp_index(int i, int last)
 
 extern "C" int func_0042C348(Clip *clip, int curve, Target *t, float x, float f)
 {
-    Curve *c = func_0042A3D8(clip->curves + curve * 32);
+    Curve *c = GT4_Motion__PlayList__getElement(clip->curves + curve * 32);
     unsigned short count;
     int last;
     int k1;
