@@ -102,6 +102,9 @@ not match retail's 0xB0 (2.9-991111 gives 0xB0), so it was a row-alignment artif
 D198 (2026-12-23, ruling): 004522D8's 17 needed volatile on a RAM local (union VuOut v, pinning a
 re-read): rejected as non-MMIO volatile; the clean form is 29 of 54.
 
+D198: 004A7FA8's natural form (the packet stores as static inline functions) drops from 127 to 74
+of 128 once its single-use aliases (char *r, Quad *t) are removed (an oracle climb found the first).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -115,7 +118,7 @@ re-read): rejected as non-MMIO volatile; the clean form is 29 of 54.
 | [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
 | [004A4F48](func_004A4F48.cpp) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
-| [004A7FA8](func_004A7FA8.cpp) | 127 | 128 | ee-gcc2.96-no-strict-aliasing |
+| [004A7FA8](func_004A7FA8.cpp) | 74 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 157 (4 as written) | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
