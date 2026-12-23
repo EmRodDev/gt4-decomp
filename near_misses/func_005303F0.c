@@ -1,8 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 11 of 99 instructions differ (10 once aligned). Not part of the build.
+/* NOT MATCHING: 11 of 99 instructions differ. Not part of the build.
+ * D191 (ruling): cleaner equal form: D_0064B4B0 read directly in the resolve call (no api
+ * local) and buf set after the four settings stores (it sat between x8 and x4). 11 either way.
  * D62 (from an oracle climb, made natural): the pair is cleared just before the func_00532D98()
- * call (12 when cleared after the resolve call, 17-93 elsewhere); buf set after that call, the
- * settings stored straight from the request in field order (x8, x4, x14, x18), resolve's x18/x4
+ * call (12 when cleared after the resolve call, 17-93 elsewhere); the settings stored straight
+ * from the request in field order (x8, x4, x14, x18), then buf; resolve's x18/x4
  * read back from D_0064B488. Left: ours fills the func_00532D98 delay slot with the pair clear
  * (retail: nop, sd $zero after the first settings store); retail loads the Api pointer into $a1
  * with &key in the jalr delay slot, ours loads it into $t0, copies it to $a1 in the slot and
@@ -39,7 +41,6 @@ int func_005303F0(Req *r) {
     Id key;
     int e;
     int kind;
-    Api *api;
     unsigned char *buf, *p;
     unsigned short total;
     if (r->x14 == 0)
@@ -54,12 +55,11 @@ int func_005303F0(Req *r) {
     if (e != 0)
         return e;
     D_0064B488.x8 = r->x8;
-    buf = D_00868190;
     D_0064B488.x4 = r->x4;
     D_0064B488.x14 = r->x14;
     D_0064B488.x18 = r->x18;
-    api = D_0064B4B0;
-    e = func_00535780(api->resolve(&key, api, D_0064B488.x18, D_0064B488.x4));
+    buf = D_00868190;
+    e = func_00535780(D_0064B4B0->resolve(&key, D_0064B4B0, D_0064B488.x18, D_0064B488.x4));
     if (e != 0)
         return e;
     if (D_0064B4B0->isNull(key))
