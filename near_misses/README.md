@@ -143,6 +143,9 @@ spr->scaled store that reads alpha (a read of an uninitialised variable, UB), no
 It is not valid (work/r334/REJECTED_UB_004AA168_20.c). With the mask computed after the ppacb and before
 its use the count is 28 again (work/r334/cand_004AA168_28_alpha_after_ppacb.c). Clean best stays 28 of 27.
 
+D241 (ruling): 00423DD8 is 9 of 34 with out[1] = in[1] * r.c + r.s * in[0] (commutative operand
+order of the float multiply/add, accepted as natural source; was 10). 2 register-only differences
+remain after forcing.
 D222: 00611CF0's clean form (no reused local) is 46 of 164 under the default profile (strict aliasing),
 against 47 under ee-gcc2.96-no-strict-aliasing (work/r318/best_00611CF0_46.cpp); this file keeps the
 as-written form. A profile sweep of every file here found no other profile gain.
@@ -209,7 +212,7 @@ rotating $s3-$s7.
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
-| [00423DD8](func_00423DD8.cpp) | 10 | 34 | default |
+| [00423DD8](func_00423DD8.cpp) | 9 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
