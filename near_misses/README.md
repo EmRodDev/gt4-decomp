@@ -140,6 +140,12 @@ D222: 00611CF0's clean form (no reused local) is 46 of 164 under the default pro
 against 47 under ee-gcc2.96-no-strict-aliasing (work/r318/best_00611CF0_46.cpp); this file keeps the
 as-written form. A profile sweep of every file here found no other profile gain.
 
+D223: 00611CF0 clean 46 -> 39 (work/r319/best_00611CF0_39.cpp): the x/y and b7 copies as inline setters
+with int parameters, setpos(voice, t->x, t->y) and finish(voice, t->b7) storing 0x20 then 0x88 in the
+same order. Retail loads x/y with lw (the int fields, truncated by sh), not lhu, and loads b7 before
+the 0x20 byte store. Left: t->b2 read before the 0x1f byte store, and the constant 1 in $s3 (ours $s7)
+rotating $s3-$s7.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -160,7 +166,7 @@ as-written form. A profile sweep of every file here found no other profile gain.
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.cpp) | 124 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
-| [00611CF0](func_00611CF0.cpp) | 46 clean, default profile (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
+| [00611CF0](func_00611CF0.cpp) | 39 clean, default profile (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
