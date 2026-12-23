@@ -1,4 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/* D212 ruling: OPEN, owner policy question. With this text's two lwl/lwr asm marked
+ * __asm__ volatile, the function MATCHES (97 of 97; work/r308/8e20_vol_EVIDENCE.c). The volatile only acts as a sched1/sched2 barrier that
+ * keeps source order, which the rules reject as barrier pinning, so it is not used; this file
+ * keeps the non-volatile form. */
 /* NOT MATCHING: 2 of 97 instructions differ. Not part of the build.
  * D191 (ruling): the 0xFF (set terminator) case returns 0 (the earlier draft returned no value
  * from this int function, undefined behaviour, 12). Left (oracle certificate): two scheduler picks,

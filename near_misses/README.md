@@ -123,6 +123,13 @@ and is not used.
 D209 (2026-12-23, ruling): 00578598 is asm-only and out of scope under the current policy: retail
 uses $at (sra $at, $a1, 31; or $a0, $a0, $at), which gcc never allocates, so the code is asm text.
 
+D212 (2026-12-23, ruling): 004B1C70 and 00548E20 match byte for byte when their lwl/lwr asm
+intrinsics are marked __asm__ volatile (work/r308/1c70_vol_EVIDENCE.cpp, 177 of 177;
+work/r308/8e20_vol_EVIDENCE.c, 97 of 97). The volatile acts only as a sched1/sched2 barrier, which
+the rules reject as barrier pinning, so both stay open at their non-volatile counts (8 and 2).
+Owner policy question: accepting asm volatile as a memory-intrinsic qualifier would add these two
+matches.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
