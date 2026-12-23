@@ -87,6 +87,12 @@ read mode = self[0xF81A] before the flags & 1 early return; retail reads it afte
 early read was a row-alignment workaround and is not used. The natural text is certified as the
 original up to register allocation (time in $v1 instead of $a1, plus one copy).
 
+D190/D191 (2026-12-23, rulings): 003E8790 re-judged without reusing kind (flags >> 6) as the loop-2
+mask 0x33 (a reused unrelated local): its own edges local, 11 of 262 (the reuse gave 5). 00548E20:
+the 0xFF case now returns 0 instead of falling off an int function (undefined behaviour): 2 of 97
+(12 before; the earlier note that return 0 changed the layout no longer holds). 005303F0: cleaner
+equal form (no api local, buf after the settings stores), still 11 of 99.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -138,7 +144,7 @@ original up to register allocation (time in $v1 instead of $a1, plus one copy).
 | [003B0D18](func_003B0D18.cpp) | 8 | 111 | ee-gcc2.96-no-strict-aliasing |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 212 (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
-| [003E8790](func_003E8790.cpp) | 5 | 262 | ee-gcc2.96-nsa-nosib-as2004 |
+| [003E8790](func_003E8790.cpp) | 11 (5 with the reused kind) | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
@@ -151,7 +157,7 @@ original up to register allocation (time in $v1 instead of $a1, plus one copy).
 | [00530630](func_00530630.c) | 2 | 308 | ee-gcc2.96-as2004 |
 | [00558FD8](func_00558FD8.cpp) | 4 | 213 | ee-gcc2.96-no-strict-aliasing |
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
-| [00548E20](func_00548E20.c) | 12 | 97 | ee-gcc2.96-no-strict-aliasing |
+| [00548E20](func_00548E20.c) | 2 (12 as the no-return-value UB form) | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004B4CC0](func_004B4CC0.cpp) | 25 | 100 | default |
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
 | [003F9340](func_003F9340.cpp) | 3 | 75 | default |
