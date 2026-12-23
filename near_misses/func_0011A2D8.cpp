@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 8 of 122 instructions differ. Not part of the build. */
+/* D197: the clean form (the do { } while (0) as a plain statement, work/r183/w0/0011A2D8_st.cpp)
+ * is 89 of 122 under the default profile (no marker), 94 under ee-gcc2.96-no-strict-aliasing. */
 /* D87: the do { } while (0) wrapper(s) here change the code: as a plain block, plain statements or an
  * inline function the draft is 94 of 122 (the rules count that figure). */
 /* The do { } while (0) around it = it->next is a sched1 barrier device, not known original source.
