@@ -130,6 +130,10 @@ the rules reject as barrier pinning, so both stay open at their non-volatile cou
 Owner policy question: accepting asm volatile as a memory-intrinsic qualifier would add these two
 matches.
 
+D218 (ruling): 004AA168 (tracker row, no file here) scored 22 of 27 only with __asm__ volatile on its
+pextlb/ppacb intrinsics, the same scheduling-barrier class as D212; its clean count is 28 of 27 (true
+length, work/r314/best_004AA168_28.c). Same owner policy question.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
