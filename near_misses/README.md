@@ -120,6 +120,9 @@ o->entries at every use, as retail does after func_004C3850, and is 99 of 109
 (work/r303/0d78_oe.cpp). The earlier 94 text cached o->entries across that call; it was unfaithful
 and is not used.
 
+D209 (2026-12-23, ruling): 00578598 is asm-only and out of scope under the current policy: retail
+uses $at (sra $at, $a1, 31; or $a0, $a0, $at), which gcc never allocates, so the code is asm text.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -147,7 +150,7 @@ and is not used.
 | [0011A2D8](func_0011A2D8.cpp) | 89 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00421828](func_00421828.cpp) | 10 (draft 1 short) | 46 | ee-gcc2.96-no-strict-aliasing |
-| [00578598](func_00578598.cpp) | 10 | 22 | ee-gcc2.9-991111 |
+| [00578598](func_00578598.cpp) | 10 (asm-only, out of scope) | 22 | ee-gcc2.9-991111 |
 | [00549258](func_00549258.cpp) | 10 (3 as written) | 28 | ee-gcc2.96-no-strict-aliasing |
 | [00564B18](func_00564B18.cpp) | 11 | 35 | default |
 | [00533790](func_00533790.c) | 7 | 341 | default |
