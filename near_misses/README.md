@@ -179,7 +179,7 @@ rotating $s3-$s7.
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
-| [004AB6D8](func_004AB6D8.cpp) | 124 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
+| [004AB6D8](func_004AB6D8.cpp) | 114 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [00611CF0](func_00611CF0.cpp) | 39 clean, default profile (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
