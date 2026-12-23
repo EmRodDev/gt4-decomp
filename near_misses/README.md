@@ -115,6 +115,11 @@ D201 (2026-12-23, ruling): 004AB6D8's clean form with the path3 if/else written 
 D203 (2026-12-23, ruling): 003814A0's clean form with the info test written if (info < 0) first
 (equivalent branch order) is 377 of 458.
 
+D208 (2026-12-23, ruling): 004C0D78 (tracker only, no file here): the faithful clean form reads
+o->entries at every use, as retail does after func_004C3850, and is 99 of 109
+(work/r303/0d78_oe.cpp). The earlier 94 text cached o->entries across that call; it was unfaithful
+and is not used.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
