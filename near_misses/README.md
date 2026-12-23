@@ -99,11 +99,14 @@ the stores, and every row that moves then agrees with retail); 94 under no-stric
 00580CD8 corrected to 157: the 137 recorded by D99 came from ee-gcc2.9-O1, whose 0x90 frame does
 not match retail's 0xB0 (2.9-991111 gives 0xB0), so it was a row-alignment artifact.
 
+D198 (2026-12-23, ruling): 004522D8's 17 needed volatile on a RAM local (union VuOut v, pinning a
+re-read): rejected as non-MMIO volatile; the clean form is 29 of 54.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [00450310](func_00450310.cpp) | 21 | 97 | ee-gcc2.96-no-strict-aliasing |
-| [004522D8](func_004522D8.cpp) | 17 (13 with do-while) | 54 | ee-gcc2.96-nsa-nosib-as2004 |
+| [004522D8](func_004522D8.cpp) | 29 (17 volatile form; 13 with do-while) | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 | [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |
