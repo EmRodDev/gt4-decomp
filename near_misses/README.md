@@ -112,6 +112,9 @@ for two values and had single-use y/b7 locals; the strict clean form is 47 of 16
 D201 (2026-12-23, ruling): 004AB6D8's clean form with the path3 if/else written negated first
 (equivalent branch order) is 124 of 150.
 
+D203 (2026-12-23, ruling): 003814A0's clean form with the info test written if (info < 0) first
+(equivalent branch order) is 377 of 458.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -151,7 +154,7 @@ D201 (2026-12-23, ruling): 004AB6D8's clean form with the path3 if/else written 
 | [00336068](func_00336068.cpp) | 2 | 98 | ee-gcc2.96-no-strict-aliasing |
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
-| [003814A0](func_003814A0.cpp) | 383 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
+| [003814A0](func_003814A0.cpp) | 377 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
 | [004A6290](func_004A6290.cpp) | 97 (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |

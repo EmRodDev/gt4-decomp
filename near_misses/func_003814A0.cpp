@@ -1,6 +1,8 @@
 /* compiler: ee-gcc2.96-nsa-nogcse */
 /* NOT MATCHING: 13 of 458 instructions differ. Not part of the build. */
 /* D92 policy audit: without the single-use pointer aliases pr, ph, pv, po, pt and py (the shared pb walker is kept) (rejected constructs) the draft is 383 of 458 (the rules count that figure). */
+/* D203 ruling: in the clean form the info test is written if (info < 0) { a.y = F(0x1B8); } else
+ * { if (a.y < gy) a.y = gy; } (an equivalent branch order): 377 of 458 (work/r299/clean_003814A0_377.cpp). */
 /* Residue: register allocation and scheduling differences only; see knowledge/attempts.jsonl for 003814a0. */
 #include "types.h"
 
