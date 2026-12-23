@@ -82,6 +82,11 @@ early return; ruling: an early side-effect-free field read is natural). 004A6290
 reaches 90 of 130 (set64(t) written after set32(p + 8) and the fl read; ruled natural; kept in the
 tracker, work/r275/cand_004A6290_90.cpp; this file stays the do-while form).
 
+D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
+read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
+early read was a row-alignment workaround and is not used. The natural text is certified as the
+original up to register allocation (time in $v1 instead of $a1, plus one copy).
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -153,4 +158,4 @@ tracker, work/r275/cand_004A6290_90.cpp; this file stays the do-while form).
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
-| [003F8D70](func_003F8D70.cpp) | 74 | 169 | ee-gcc2.96-no-strict-aliasing |
+| [003F8D70](func_003F8D70.cpp) | 117 | 169 | ee-gcc2.96-no-strict-aliasing |
