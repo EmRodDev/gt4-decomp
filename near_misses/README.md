@@ -136,6 +136,10 @@ D218 (ruling): 004AA168 (tracker row, no file here) scored 22 of 27 only with __
 pextlb/ppacb intrinsics, the same scheduling-barrier class as D212; its clean count is 28 of 27 (true
 length, work/r314/best_004AA168_28.c). Same owner policy question.
 
+D222: 00611CF0's clean form (no reused local) is 46 of 164 under the default profile (strict aliasing),
+against 47 under ee-gcc2.96-no-strict-aliasing (work/r318/best_00611CF0_46.cpp); this file keeps the
+as-written form. A profile sweep of every file here found no other profile gain.
+
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
@@ -156,7 +160,7 @@ length, work/r314/best_004AA168_28.c). Same owner policy question.
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.cpp) | 124 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
-| [00611CF0](func_00611CF0.cpp) | 47 (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
+| [00611CF0](func_00611CF0.cpp) | 46 clean, default profile (40 reused-local form; 6 as written) | 164 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 55 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
