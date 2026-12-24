@@ -104,6 +104,10 @@ D312 (ruling): 003CA698 clean count 28 of 268 (work/r408/clean_003CA698_28.cpp):
 pointers px/py/pz (&pt[i].x/.y/.z, 4/2/4 uses) used consistently for every pt[i] access, Vec3 pt[4],
 no po alias. The D92 rejection applied to the old single-use aliases alongside po; the file stays as written (3).
 
+D320 (ruling): 00394C20 as written (3 of 35) stores the listener fields f18, f20, f8, fC, f10, f14, f1C
+non-sequentially (D300 rule, no matched sibling idiom); retracted. The sequential form is 9 of 35:
+work/r416/4c20/seq.cpp (copy work/r417/clean_00394C20_9.cpp). The file stays as written.
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -184,7 +188,7 @@ rotating $s3-$s7.
 | [004522D8](func_004522D8.cpp) | 29 (17 volatile form; 13 with do-while) | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0054D0F0](func_0054D0F0.cpp) | 2 | 85 | ee-gcc2.96-no-strict-aliasing |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
-| [00394C20](func_00394C20.cpp) | 3 | 35 | ee-gcc2.96-no-strict-aliasing |
+| [00394C20](func_00394C20.cpp) | 9 (3 non-sequential as written) | 35 | ee-gcc2.96-no-strict-aliasing |
 | [003905B0](func_003905B0.cpp) | 3 | 44 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
 | [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
