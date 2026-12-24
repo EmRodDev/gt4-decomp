@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 11 of 99 instructions differ. Not part of the build.
+ * D358 (ruling): D_0064B488 typed as the matched func_00530B00 declares it, Hook { flags, id,
+ * void (*call)(Output *), data }, with the request's callback as a pointer and named fields (the
+ * x8/x4/x14/x18 names below are the old ones: flags, id, call, data). Equal 11.
  * D191 (ruling): cleaner equal form: D_0064B4B0 read directly in the resolve call (no api
  * local) and buf set after the four settings stores (it sat between x8 and x4). 11 either way.
  * D62 (from an oracle climb, made natural): the pair is cleared just before the func_00532D98()
@@ -17,9 +20,10 @@ struct Id { unsigned int lo, hi; };
 typedef struct Pair Pair;
 struct Pair { int a, b; };
 typedef struct Req Req;
-struct Req { int kind; int x4; int x8; int len; void *data; int x14; int x18; };
-typedef struct Settings Settings;
-struct Settings { int x8; int x4; int x14; int x18; };
+struct Output;
+struct Req { int kind; int id; int flags; int len; void *data; void (*call)(struct Output *); int x18; };
+typedef struct Hook Hook;
+struct Hook { int flags, id; void (*call)(struct Output *); int data; };
 typedef struct Api Api;
 struct Api {
     char pad[0x44];
@@ -27,7 +31,7 @@ struct Api {
     char pad48[0x70 - 0x48];
     int (*isNull)(Id id);
 };
-extern Settings D_0064B488;
+extern Hook D_0064B488;
 extern Api *D_0064B4B0;
 extern unsigned char D_00868190[];
 extern int func_00532D98();
@@ -43,7 +47,7 @@ int func_005303F0(Req *r) {
     int kind;
     unsigned char *buf, *p;
     unsigned short total;
-    if (r->x14 == 0)
+    if (r->call == 0)
         return 0x17;
     kind = r->kind;
     if (kind != 1)
@@ -54,12 +58,12 @@ int func_005303F0(Req *r) {
     e = func_00532D98();
     if (e != 0)
         return e;
-    D_0064B488.x8 = r->x8;
-    D_0064B488.x4 = r->x4;
-    D_0064B488.x14 = r->x14;
-    D_0064B488.x18 = r->x18;
+    D_0064B488.flags = r->flags;
+    D_0064B488.id = r->id;
+    D_0064B488.call = r->call;
+    D_0064B488.data = r->x18;
     buf = D_00868190;
-    e = func_00535780(D_0064B4B0->resolve(&key, D_0064B4B0, D_0064B488.x18, D_0064B488.x4));
+    e = func_00535780(D_0064B4B0->resolve(&key, D_0064B4B0, D_0064B488.data, D_0064B488.id));
     if (e != 0)
         return e;
     if (D_0064B4B0->isNull(key))
@@ -67,7 +71,7 @@ int func_005303F0(Req *r) {
     func_00538F70(buf + 2, 0x8001);
     func_00538F70(buf + 4, 8);
     p = buf + 0xE;
-    pair.a = r->x4;
+    pair.a = r->id;
     pair.b = kind;
     *(Pair *)(buf + 6) = pair;
     if (r->len > 0) {
