@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 14 of 320 instructions differ. Not part of the build. */
+/* D359 (prototype sweep): func_004A2808 takes signed char mode, as its matched definition declares; equal count. */
 /* D351 (ruling): func_004860E8 is declared in its real parameter order (keys, count, t). The earlier
  * 12 of 320 declared it float-first (t, keys, count): same registers, but the argument copies follow
  * the prototype order, so that was an unfaithful signature. Retail emits $f12 before $a0 on each
@@ -49,7 +50,7 @@ struct Mesh {
 
 extern "C" void func_004A1638(int mode);
 extern "C" void func_004AB040(int mode);
-extern "C" void func_004A2808(int mode, f32 value);
+extern "C" void func_004A2808(signed char mode, f32 value);
 extern "C" void func_004AA1D8(f32 r, f32 g, f32 b, f32 a);
 extern "C" void *pglAllocatePacket(int qwords);
 /* As in the matched definition (src/engine/unit_0046A050/func_004860E8.cpp) and matched caller

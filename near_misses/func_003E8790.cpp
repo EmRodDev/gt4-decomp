@@ -1,5 +1,6 @@
 /* compiler: ee-gcc2.96-nsa-nosib-as2004 */
 /* NOT MATCHING: 11 of 262 instructions differ. Not part of the build. Rebuilt 2026-12-21 (the
+ * D359 (prototype sweep): func_004A5F00 declared in its matched definition's order (f32 *sinOut, f32 *cosOut, f32 angle); equal count.
  * D191 (ruling): loop 2 uses its own mask local edges (0x33, shifted each step) instead of
  * reusing kind (flags >> 6) for it; the reuse was the rejected reused-unrelated-local pattern and
  * scored 5. Clean count 11.
@@ -69,7 +70,7 @@ struct Self {
 extern V2 D_006A3B30[][4];
 
 extern "C" s32 func_003E8BA8(Self *self, Item *item);
-extern "C" void func_004A5F00(f32 angle, f32 *sinOut, f32 *cosOut);
+extern "C" void func_004A5F00(f32 *sinOut, f32 *cosOut, f32 angle);
 extern "C" void func_003E8C70(Self *self, V3 *out, V3 *p);
 extern "C" f32 func_003E8CD8(Self *self, Out *out, s32 i);
 extern "C" void func_003E8DE0(Self *self, const Out *c, V3 *p, f32 r);
@@ -92,7 +93,7 @@ extern "C" void func_003E8790(Self *self, Item *item)
     Entry *e = &self->table[item->index];
     s32 color = func_003E8BA8(self, item);
     f32 r2 = e->size + e->size;
-    func_004A5F00(e->angle, &s, &c);
+    func_004A5F00(&s, &c, e->angle);
     s *= e->size;
     c *= e->size;
     f32 x = item->x, y = item->y, z = item->z;
