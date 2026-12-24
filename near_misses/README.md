@@ -87,6 +87,10 @@ D382 (2026-12-24, ruling): 004A0F68 55 -> 52. The wait loop is written as a guar
 set and used only inside the guard and the guard is the same flag test. The climb's 51 form, which
 spells the channel head as `*(&((Spr2 *)s)->chan[ch].head)`, stays rejected (contrived address spelling).
 
+D384 (2026-12-24): 0055D890 252 -> 109 of 317. The pitch-update flag `int update = 0;` is
+declared just before the `if (changed)` level block instead of after it (declaration placement only;
+found by the seeded climb, whose other changes, a moved levelDirty/levelL store, were rejected).
+
 D179/D180 (2026-12-22): 003F8D70 added at 74 of 169 (mode = self[0xF81A] read before the flags & 1
 early return; ruling: an early side-effect-free field read is natural). 004A6290: the clean plain form
 reaches 90 of 130 (set64(t) written after set32(p + 8) and the fl read; ruled natural; kept in the
@@ -274,6 +278,6 @@ rotating $s3-$s7.
 | [004C4218](func_004C4218.c) | 21 | 270 | ee-gcc2.96-no-strict-aliasing |
 
 | [00424F18](func_00424F18.cpp) | 77 | 151 | ee-gcc2.96-no-strict-aliasing |
-| [0055D890](func_0055D890.cpp) | 252 | 319 | ee-gcc2.96-no-strict-aliasing |
+| [0055D890](func_0055D890.cpp) | 109 | 317 | ee-gcc2.96-no-strict-aliasing |
 | [0036E4B8](func_0036E4B8.cpp) | 131 | 284 | ee-gcc2.96-no-strict-aliasing |
 | [004C5EC0](func_004C5EC0.c) | 273 | 556 | ee-gcc2.96-no-strict-aliasing |
