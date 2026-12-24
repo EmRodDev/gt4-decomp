@@ -1,9 +1,4 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 1 of 80 instructions differ. Not part of the build.
- * D375: each display updated with value/alpha/update goes through its own pointer (lap, disp,
- * time); the remaining instruction is the totalTime value store, which the original makes
- * through the object address (self + 0x1438) instead of an offset from self. A total pointer
- * of the same kind breaks the function (82 of 83). */
 /* Called from RaceDisplay::update(float) with the player's entry: refreshes the race-time
  * value displays. The car's lap time (+0x15F8) and the conductor's total race time (+0x1438)
  * are set, faded with the display's fader (+0xBC) and updated; the lap time is then switched
@@ -104,9 +99,11 @@ extern "C" void func_0039ECD0(RaceDisplay *self, Entry *entry) {
     Fader *fader = &self->fader;
     lap->setAlpha(fader);
     RaceValueDisplayBase__update(lap);
-    self->totalTime.value = DynamicsConductor__CurrentTotalTime(self->conductor);
-    self->totalTime.setAlpha(fader);
-    RaceValueDisplayBase__update(&self->totalTime);
+    s32 now = DynamicsConductor__CurrentTotalTime(self->conductor);
+    RaceValueDisplay *total = &self->totalTime;
+    total->value = now;
+    total->setAlpha(fader);
+    RaceValueDisplayBase__update(total);
 
     if (lap->visible() && (self->lapTimes.visible() || self->entryTime.visible())) {
         lap->setVisible(self->m34 ^ 1);
