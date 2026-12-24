@@ -91,6 +91,11 @@ D384 (2026-12-24): 0055D890 252 -> 109 of 317. The pitch-update flag `int update
 declared just before the `if (changed)` level block instead of after it (declaration placement only;
 found by the seeded climb, whose other changes, a moved levelDirty/levelL store, were rejected).
 
+D385 (2026-12-24, ruling): 004A0F68 52 -> 50. `Node *self_node = &local;` (declared after the
+early return) is a multi-use pointer to the local node, used for the list insert and the removal
+identity compare, while local.id / local.next stay direct; accepted like other multi-use pointers to a
+local or array element. The climb's 49 form (scope block + `*(&...)` spelling) stays rejected.
+
 D179/D180 (2026-12-22): 003F8D70 added at 74 of 169 (mode = self[0xF81A] read before the flags & 1
 early return; ruling: an early side-effect-free field read is natural). 004A6290: the clean plain form
 reaches 90 of 130 (set64(t) written after set32(p + 8) and the fl read; ruled natural; kept in the
@@ -232,7 +237,7 @@ rotating $s3-$s7.
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.cpp) | 114 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
-| [004A0F68](func_004A0F68.cpp) | 52 | 117 | ee-gcc2.96-nogcse |
+| [004A0F68](func_004A0F68.cpp) | 50 | 117 | ee-gcc2.96-nogcse |
 | [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 89 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |

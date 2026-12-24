@@ -1,8 +1,9 @@
 /* compiler: ee-gcc2.96-nogcse */
-/* NOT MATCHING: 52 of 117 instructions differ. Not part of the build.
+/* NOT MATCHING: 50 of 117 instructions differ. Not part of the build.
  * D382 (ruling): the wait loop is a guarded real do-while, if (flag) { count = 0x78; do { ... }
- * while (flag); }, an accepted natural loop shape (count is set and used only inside the guard);
- * as a plain while loop with count set at its declaration the draft is 55. */
+ * while (flag); }, an accepted natural loop shape (count is set and used only inside the guard).
+ * D385 (ruling): Node *self_node = &local is a multi-use pointer to the local node (list insert
+ * and removal identity compare); local's fields stay direct. Without it the draft is 52. */
 #include "spr.h"
 typedef unsigned char u8;
 struct Node { Node *next; int id; };
@@ -24,6 +25,7 @@ extern "C" int func_004A0F68(int ch) {
     Node local;
     int result = 0;
     if (!*flagp(p, ch)) return 0;
+    Node *self_node = &local;
     int id = func_005ADB90();
     local.id = id;
     int count;
@@ -31,7 +33,7 @@ extern "C" int func_004A0F68(int ch) {
     func_005B72A8();
     head = &((Spr2 *)s)->chan[ch].head;
     local.next = *head;
-    *head = &local;
+    *head = self_node;
     func_005B72F8();
     if (*flagp(p, ch)) {
         count = 0x78;
@@ -52,7 +54,7 @@ extern "C" int func_004A0F68(int ch) {
     func_005B72A8();
     Node *cur = *h2;
     while (cur) {
-        if (cur == &local) {
+        if (cur == self_node) {
             if (!prev) *h2 = local.next;
             else prev->next = local.next;
             break;
