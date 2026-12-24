@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 5 of 275 instructions differ. Not part of the build. */
+/* D369: func_004BC818 returns void and func_004BC978/func_004BD378 take the id as unsigned short,
+ * as their matched definitions declare (re-applied from D359); equal 5. */
 /* D367 sync: upstream PR #182 form (3 of 275) with the kind != 0x200 count row read as
  * &fs->tbl->rows[(id & 0xFF) + 1], the same access as the index reads, instead of an
  * address-cast row macro next to rows[] access to the same row (mixed access); 5 of 275 at
@@ -41,10 +43,10 @@ struct Rec {
     u8 *name;
 };
 
-int func_004BC818(u16 *, u8 *, int);
+void func_004BC818(u16 *, u8 *, int);
 void func_004BC868(u8 *, const u16 *, int);
-int func_004BC978(Table *, int, Rec *, int);
-int func_004BD378(Table *, int, int, int, int);
+int func_004BC978(Table *, u16, Rec *, int);
+int func_004BD378(Table *, u16, int, int, int);
 int func_004BD8F0(const u8 *, const u8 *, unsigned, unsigned);
 int func_004BDAE8(Table *, int, Rec *, int, const u8 **, int *);
 int func_004C92D8(const u8 *, const u8 *, u32);
