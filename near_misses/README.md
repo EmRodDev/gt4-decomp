@@ -121,6 +121,8 @@ sincos): `float a = angle;` bound to sincos's const float & (the matched precede
 objection to a single-use parameter copy) and the single-use value `float sy = s * in[1];`; was 9.
 Left: retail loads c before s from the sincos outputs.
 
+D364 (ruling): 005654E0 names the 2-bit kind field value as `u64 kindBits = 3;` at the top of case 1, used as `e->flags & (kindBits << 56)`. It is an accepted named constant local (not a reused or unrelated constant, no do-while or alias), and it takes the row from 5 to 3 of 110.
+
 D359 (ruling, applied D360): 00216988 declares func_004A6668 void, as its matched definition and three matched callers do. The f32 return it had scored 3 but was an unfaithful signature that changed codegen, so the clean count is 12/303.
 
 D351 (ruling): 003CA168 is 14 of 320 with func_004860E8 declared as its matched definition and the
@@ -270,6 +272,6 @@ rotating $s3-$s7.
 | [005303F0](func_005303F0.c) | 11 | 99 | ee-gcc2.96-no-strict-aliasing |
 | [003F9340](func_003F9340.cpp) | 3 | 75 | default |
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
-| [005654E0](func_005654E0.cpp) | 5 | 110 | ee-gcc2.96-no-strict-aliasing |
+| [005654E0](func_005654E0.cpp) | 3 | 110 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |

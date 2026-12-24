@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 5 of 110 instructions differ. Not part of the build.
+/* NOT MATCHING: 3 of 110 instructions differ. Not part of the build.
+ * D364 (ruling): the 2-bit kind field value named as a u64 kindBits = 3 constant at the top of case 1,
+ * used as e->flags & (kindBits << 56) (third-seed permuter lead, naturalised): 5 -> 3.
  * D124: from the tracker form res4/5654e0/slots_after_kind. Oracle: 2 scheduler picks (loop-invariant
  * hoist order: retail hoists the two 64-bit masks before slots = o + 0x4C, this draft slots first).
  * slots declared before kind 5; slots at function scope 9; slots indexed directly 99; the kind as
@@ -25,8 +27,9 @@ extern "C" void func_005654E0(Obj *o) {
             o->slot[e->id] = e->id;
         break;
     case 1: {
+        u64 kindBits = 3;
         for (e = first; e; e = e->next) {
-            u64 kind = e->flags & (3ULL << 56);
+            u64 kind = e->flags & (kindBits << 56);
             int *slots = o->slot;
             if (kind == (2ULL << 56))
                 o->slot[func_005654D8(slots, 0)] = e->id;
