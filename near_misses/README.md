@@ -96,6 +96,11 @@ early return) is a multi-use pointer to the local node, used for the list insert
 identity compare, while local.id / local.next stay direct; accepted like other multi-use pointers to a
 local or array element. The climb's 49 form (scope block + `*(&...)` spelling) stays rejected.
 
+D389 (2026-12-24): 001CB3A0 135/163 -> 127/165 by match.py (149 -> 139 of 177 at true length). The
+two skip tests in the LUN loop are written `if (self->probe.get() != 0) continue;` before
+`if (lun->status != 0) continue;`; both are side-effect-free reads (get() is a const inline accessor), so
+the order is equivalent. The climb hits that also changed callee prototypes or moved calls were rejected.
+
 D179/D180 (2026-12-22): 003F8D70 added at 74 of 169 (mode = self[0xF81A] read before the flags & 1
 early return; ruling: an early side-effect-free field read is natural). 004A6290: the clean plain form
 reaches 90 of 130 (set64(t) written after set32(p + 8) and the fl read; ruled natural; kept in the
@@ -272,7 +277,7 @@ rotating $s3-$s7.
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |
 
-| [001CB3A0](func_001CB3A0.cpp) | 135 | 163 | ee-gcc2.96-no-strict-aliasing |
+| [001CB3A0](func_001CB3A0.cpp) | 127 | 165 | ee-gcc2.96-no-strict-aliasing |
 | [0049CC48](func_0049CC48.cpp) | 7 | 100 | ee-gcc2.96-no-strict-aliasing |
 | [00471170](func_00471170.cpp) | 6 | 247 | ee-gcc2.96-no-strict-aliasing |
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
