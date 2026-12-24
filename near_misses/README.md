@@ -60,6 +60,9 @@ D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & in
 D286 (ruling): the call is now spelled as a real C++ virtual call (Obj declares 7 virtuals before
 `Vec3 get(f32)`) instead of the hand-built VEntry delta/fn call; still 3 of 44.
 
+D287 (ruling): 001C9468 writes the six zeroed words at 0x3C..0x50 as two 3-int arrays cleared
+pairwise by index, which explains the store interleave of the earlier field form; still 2 of 82.
+
 D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker form r105/v9340.
 00560778 added at 5 of 195 (tracker form r130/0778 was 7; ring now stored before the cache flush).
 
