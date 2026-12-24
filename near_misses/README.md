@@ -275,3 +275,4 @@ rotating $s3-$s7.
 | [005654E0](func_005654E0.cpp) | 3 | 110 | ee-gcc2.96-no-strict-aliasing |
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |
+| [001CB3A0](func_001CB3A0.cpp) | 135 | 163 | ee-gcc2.96-no-strict-aliasing |
