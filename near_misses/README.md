@@ -121,6 +121,12 @@ sincos): `float a = angle;` bound to sincos's const float & (the matched precede
 objection to a single-use parameter copy) and the single-use value `float sy = s * in[1];`; was 9.
 Left: retail loads c before s from the sincos outputs.
 
+D351 (ruling): 003CA168 is 14 of 320 with func_004860E8 declared as its matched definition and the
+matched caller func_0042DAE0 declare it, (f32 *keys, int count, f32 t). The earlier 12 declared it
+float-first (t, keys, count): the registers are the same, but gcc emits the argument copies in
+prototype order, so that was an unfaithful signature (same class as the rejected 0039A908 return-self
+and 00421828 Out * forms).
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -242,7 +248,7 @@ rotating $s3-$s7.
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 8 | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0039A480](func_0039A480.cpp) | 20 (14 with do-while) | 29 | default |
-| [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
+| [003CA168](func_003CA168.cpp) | 14 | 320 | ee-gcc2.96-no-strict-aliasing |
 | [003CA698](func_003CA698.cpp) | 28 clean (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003E8790](func_003E8790.cpp) | 11 (5 with the reused kind) | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
