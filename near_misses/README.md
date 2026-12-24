@@ -113,6 +113,9 @@ client flags D_00655EE0/EE8/EEC/EF8, which the matched libcdvd sources in src/li
 volatile themselves (state shared with the RPC callbacks); D_00655EE4 and D_00655F08 stay plain as in the
 matched files. The as-written 4 (volatile on EE4/F08 too) stays rejected; that is the open owner question.
 
+D332 (ruling): 004A4DE0 and 004A4F48 now store the IMAGE tag in sequential order in Entry::image()
+(data, then reg); counts unchanged (13 and 25).
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
