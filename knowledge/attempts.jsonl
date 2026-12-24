@@ -29528,3 +29528,9 @@
 {"addr": "0041e678", "time": "2026-12-24", "who": "dev", "hypothesis": "D359 prototype sweep: func_00420510 order vs matched def", "result": "ours equals the matched caller func_0041D140 declaration: kept", "diff": 5, "of": 392}
 {"addr": "0041cb20", "time": "2026-12-24", "who": "dev", "hypothesis": "D359 prototype sweep: func_00420AA8 14 vs 12 params", "result": "retail call passes the extra stack args; not re-tested (no matched caller)", "diff": 59, "of": 601}
 {"addr": "00578598", "time": "2026-12-24", "who": "dev", "hypothesis": "D359 prototype sweep: own f32() vs caller s32(s32)", "result": "D209 asm-only ruling: out of scope", "diff": 10, "of": 22}
+{"addr": "003fad78", "time": "2026-12-24", "who": "dev", "hypothesis": "D360: same clean text under ee-gcc2.96-no-strict-aliasing (was default)", "result": "improved", "diff": 22, "of": 155}
+{"addr": "004a6788", "time": "2026-12-24", "who": "dev", "hypothesis": "D360: same clean text under the default profile (was nsa)", "result": "improved", "diff": 131, "of": 219}
+{"addr": "0055d890", "time": "2026-12-24", "who": "dev", "hypothesis": "D360: default profile", "result": "rejected", "diff": 192, "of": 317}
+{"addr": "0039a908", "time": "2026-12-24", "who": "dev", "hypothesis": "D360: default profile", "result": "rejected", "diff": 53, "of": 151}
+{"addr": "004a3498", "time": "2026-12-24", "who": "dev", "hypothesis": "D360: default profile", "result": "rejected", "diff": 89, "of": 98}
+{"addr": "00216988", "time": "2026-12-24", "who": "dev", "hypothesis": "D359 ruling: func_004A6668 declared void", "result": "ruling-applied", "diff": 12, "of": 303}

@@ -121,6 +121,8 @@ sincos): `float a = angle;` bound to sincos's const float & (the matched precede
 objection to a single-use parameter copy) and the single-use value `float sy = s * in[1];`; was 9.
 Left: retail loads c before s from the sincos outputs.
 
+D359 (ruling, applied D360): 00216988 declares func_004A6668 void, as its matched definition and three matched callers do. The f32 return it had scored 3 but was an unfaithful signature that changed codegen, so the clean count is 12/303.
+
 D351 (ruling): 003CA168 is 14 of 320 with func_004860E8 declared as its matched definition and the
 matched caller func_0042DAE0 declare it, (f32 *keys, int count, f32 t). The earlier 12 declared it
 float-first (t, keys, count): the registers are the same, but gcc emits the argument copies in
@@ -216,7 +218,7 @@ rotating $s3-$s7.
 | [004A7FA8](func_004A7FA8.cpp) | 74 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 156 (4 as written) | 186 | ee-gcc2.9-991111 |
-| [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
+| [00216988](func_00216988.cpp) | 12 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [004AB6D8](func_004AB6D8.cpp) | 114 (6 as written) | 150 | ee-gcc2.96-no-strict-aliasing |
