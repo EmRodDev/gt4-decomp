@@ -108,6 +108,11 @@ D320 (ruling): 00394C20 as written (3 of 35) stores the listener fields f18, f20
 non-sequentially (D300 rule, no matched sibling idiom); retracted. The sequential form is 9 of 35:
 work/r416/4c20/seq.cpp (copy work/r417/clean_00394C20_9.cpp). The file stays as written.
 
+D330 (ruling): 00580CD8 clean count 156 of 186 (work/r426/clean_00580CD8_156.c): volatile only on the CD
+client flags D_00655EE0/EE8/EEC/EF8, which the matched libcdvd sources in src/libstream/unit_0057A128 declare
+volatile themselves (state shared with the RPC callbacks); D_00655EE4 and D_00655F08 stay plain as in the
+matched files. The as-written 4 (volatile on EE4/F08 too) stays rejected; that is the open owner question.
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -196,7 +201,7 @@ rotating $s3-$s7.
 | [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
 | [004A7FA8](func_004A7FA8.cpp) | 74 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00332550](func_00332550.cpp) | 4 | 101 | ee-gcc2.96-no-strict-aliasing |
-| [00580CD8](func_00580CD8.c) | 157 (4 as written) | 186 | ee-gcc2.9-991111 |
+| [00580CD8](func_00580CD8.c) | 156 (4 as written) | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 3 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
