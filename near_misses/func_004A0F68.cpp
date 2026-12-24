@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-nogcse */
 /* NOT MATCHING: 55 of 117 instructions differ (ee-gcc2.96-nogcse). Not part of the build.
+ * D311 note: the channel fields are reached through several direct address expressions (s + 0x70,
+ * p + 0x20, get_flag, flagp); a consistent Chan *c form is 116-117 (work/r407/0f68/). Kept (D311 ruling).
  * D177 (ruled D178): 56 -> 55: count = 0x78 after the callback id init; the second func_005B72A8
  * after the h2/prev local inits (still before the *h2 read); the removal written if (!prev) ... else.
  * D131: count = 0x78 declared after the early return (named constant after the guard): 58 -> 56.
@@ -30,29 +32,6 @@ static inline Entry *get_flag(void *base, int n) {
  return (Entry *)((char *)base + offset);
 }
 static inline u8 *flagp(Sub *p, int ch) { return (u8 *)(ch * 12 + (int)p + 0x1D); }
-static inline void remove(Node **head, Node *node) {
-    Node *prev = 0;
-    Node *cur = *head;
-    while (cur) {
-        if (cur == node) {
-            if (prev) prev->next = node->next;
-            else *head = node->next;
-            break;
-        }
-        prev = cur; cur = prev->next;
-    }
-}
-static inline void remove2(Node **head, Node *node) {
-    Node *prev = 0;
-    for (Node *cur = *head; cur; cur = cur->next) {
-        if (cur == node) {
-            if (prev) prev->next = cur->next;
-            else *head = cur->next;
-            break;
-        }
-        prev = cur;
-    }
-}
 extern "C" int func_004A0F68(int ch) {
     Spr *s = (Spr *)spr_base();
     Sub *p = &s->sub;
