@@ -57,6 +57,8 @@ written in the function body, 58 of 117 under ee-gcc2.96-nogcse (the clean form 
 
 D119 (2026-12-22): 003905B0 binds the virtual call's result to a const Vec3 & instead of a single-use
 `Vec3 *pp = &p` alias (still 3 of 44; a plain copy is 43).
+D286 (ruling): the call is now spelled as a real C++ virtual call (Obj declares 7 virtuals before
+`Vec3 get(f32)`) instead of the hand-built VEntry delta/fn call; still 3 of 44.
 
 D123 (2026-12-22): 003F9340 added at 3 of 75 (default profile), from the tracker form r105/v9340.
 00560778 added at 5 of 195 (tracker form r130/0778 was 7; ring now stored before the cache flush).
