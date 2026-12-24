@@ -91,6 +91,10 @@ order of the file's reserve() helper; work/r315/cand_004A6290_89.cpp).
 D229 (ruling): 004A6290 clean best 90 of 130 (work/r325/best_004A6290_90.cpp): the last quad is written
 through set32 like the loop's quads. The 89 form wrote that quad by hand (reg, w0, w4, against set32's
 w0, w4, reg): a mixed-style variant, not used.
+D300 (ruling): the D229 90 form is retracted: its head quads were stored non-sequentially (p+8 before
+p+4/p+12) and its set64/set32 helpers wrote their fields in opposite orders. The strict sequential form
+(set64 p+4, set32 p+8, set64 p+12; unused reserve() helper dropped) is 99 of 130:
+work/r397/clean_004A6290_99.cpp. This file stays the do-while form.
 
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
@@ -205,7 +209,7 @@ rotating $s3-$s7.
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
 | [003814A0](func_003814A0.cpp) | 377 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
-| [004A6290](func_004A6290.cpp) | 90 clean, tracker (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
+| [004A6290](func_004A6290.cpp) | 99 clean, tracker (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
 | [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
