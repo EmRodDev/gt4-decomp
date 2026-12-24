@@ -1,6 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 3 of 268 instructions differ. Not part of the build. */
 /* D92 policy audit: without the single-use pointer aliases po, px, py and pz (rejected constructs) the draft is 212 of 268 (the rules count that figure). */
+/* D294: the clean form (no single-use aliases; pt[i] written directly instead of a Vec3 *d pointer) is 185 of 268: work/r390/clean_003CA698_185.cpp. */
 typedef float f32;
 
 struct Vec2 {
