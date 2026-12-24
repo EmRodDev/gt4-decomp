@@ -100,6 +100,10 @@ D308 (ruling): 00530630 as written (2 of 308) stores src.b before src.a, a non-s
 
 D309 (rulings): 005B2808 as written (2 of 40) mixes h->arg with direct D_00889A40.func and stores arg before func (non-sequential); retracted. The consistent, sequential form (h->func then h->arg) is 9 of 40: work/r406/clean_005B2808_9.c. 00336068 as written (2 of 98) tests count > one - 1, a contrived compare kept to defeat cse, and uses a single-use constant two; rejected. The natural form (count >= one, no two) is 84 of 98 at true length: work/r406/clean_00336068_84.cpp. Both files stay the as-written forms.
 
+D312 (ruling): 003CA698 clean count 28 of 268 (work/r408/clean_003CA698_28.cpp): multi-use component
+pointers px/py/pz (&pt[i].x/.y/.z, 4/2/4 uses) used consistently for every pt[i] access, Vec3 pt[4],
+no po alias. The D92 rejection applied to the old single-use aliases alongside po; the file stays as written (3).
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -222,7 +226,7 @@ rotating $s3-$s7.
 | [004B1C70](func_004B1C70.cpp) | 8 | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0039A480](func_0039A480.cpp) | 20 (14 with do-while) | 29 | default |
 | [003CA168](func_003CA168.cpp) | 12 | 320 | ee-gcc2.96-no-strict-aliasing |
-| [003CA698](func_003CA698.cpp) | 185 (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
+| [003CA698](func_003CA698.cpp) | 28 clean (3 as written) | 268 | ee-gcc2.96-no-strict-aliasing |
 | [003E8790](func_003E8790.cpp) | 11 (5 with the reused kind) | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 603 (365 aligned) | 585 | ee-gcc2.96-no-strict-aliasing |
