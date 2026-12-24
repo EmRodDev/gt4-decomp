@@ -247,7 +247,6 @@ rotating $s3-$s7.
 | [003E8790](func_003E8790.cpp) | 11 (5 with the reused kind) | 262 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 602 (strict sequential, D317) | 585 | ee-gcc2.96-no-strict-aliasing |
-| [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
@@ -266,3 +265,6 @@ rotating $s3-$s7.
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 13 | 161 | ee-gcc2.96-no-strict-aliasing |
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
+
+| [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
+| [004C4218](func_004C4218.c) | 21 | 270 | ee-gcc2.96-no-strict-aliasing |
