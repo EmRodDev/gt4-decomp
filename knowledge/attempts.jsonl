@@ -29630,3 +29630,5 @@
 {"addr": "004c4218", "time": "2026-12-24", "who": "dev", "hypothesis": "D368 hand forms / climb / profile sweep / regsearch_side", "result": "no change (28); regsearch_side: 25 by moving the q0C store after count (v8) or count after q08 (v34) = non-sequential store order (D333), REJECTED; v reuse 7/270 REJECTED by ruling", "diff": null, "of": null}
 {"addr": "00530630", "time": "2026-12-24", "who": "dev", "hypothesis": "named value local group = D_0064B47C->a before src.a = 1 (D369 ruling)", "result": "matched", "diff": 0, "of": 308}
 {"addr": "004ac400", "time": "2026-12-24", "who": "dev", "hypothesis": "leaked permuter draft removed from src (UB, do/while asm)", "result": "not matched (near miss 3/7)", "diff": 3, "of": 7}
+{"addr": "00421828", "time": "2026-12-24", "who": "dev", "hypothesis": "D369 upstream sync: take src/race/unit_00415E90/func_00421828.cpp (upstream #238)", "result": "matched (upstream)", "diff": 0, "of": null}
+{"addr": "004b4cc0", "time": "2026-12-24", "who": "dev", "hypothesis": "D369 upstream sync: take src/network/unit_00494578/func_004B4CC0.cpp (upstream #238)", "result": "matched (upstream)", "diff": 0, "of": null}
