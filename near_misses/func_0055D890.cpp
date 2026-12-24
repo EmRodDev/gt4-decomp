@@ -1,5 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 252 of 319 instructions differ (local isolated check). Not part of the build.
+/* NOT MATCHING: 109 of 317 instructions differ. Not part of the build.
+ * D384: the pitch-update flag `int update = 0;` is declared just before the level block
+ * (if (changed) ...) instead of after it; that placement alone takes the draft from 252 to 109.
  * Seven mode entries follow 0055DE50 and 0055CE78; field semantics remain provisional. */
 /* Per-tick voice update (func_0055DF70 calls it for each voice under the sound lock).
  * For an enabled voice: tracks the key-on state of its SPU2 channel (counting ticks while the
@@ -159,6 +161,7 @@ extern "C" void func_0055D890(Voice *p)
             changed = 1;
         p->panRamping = a->active();
     }
+    int update = 0;
 
     if (changed) {
         if (p->mute) {
@@ -183,7 +186,6 @@ extern "C" void func_0055D890(Voice *p)
         }
     }
 
-    int update = 0;
     s32 pitch = p->note;
     s32 fine = p->fine;
     if (p->hold == 0) {
