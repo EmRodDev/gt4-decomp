@@ -96,6 +96,8 @@ p+4/p+12) and its set64/set32 helpers wrote their fields in opposite orders. The
 (set64 p+4, set32 p+8, set64 p+12; unused reserve() helper dropped) is 99 of 130:
 work/r397/clean_004A6290_99.cpp. This file stays the do-while form.
 
+D308 (ruling): 00530630 as written (2 of 308) stores src.b before src.a, a non-sequential store order (the D300 rule); the 2 is retracted. The strict sequential form (src.a = 1; src.b = D_0064B47C->a) is 32 of 308: work/r405/clean_00530630_32.c (from work/r404/0630/seq.c). This file stays the as-written form.
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -229,7 +231,7 @@ rotating $s3-$s7.
 | [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
-| [00530630](func_00530630.c) | 2 | 308 | ee-gcc2.96-as2004 |
+| [00530630](func_00530630.c) | 32 (2 non-sequential as written) | 308 | ee-gcc2.96-as2004 |
 | [00558FD8](func_00558FD8.cpp) | 4 | 213 | ee-gcc2.96-no-strict-aliasing |
 | [00508488](func_00508488.cpp) | 40 | 100 | default |
 | [00548E20](func_00548E20.c) | 2 (12 as the no-return-value UB form) | 97 | ee-gcc2.96-no-strict-aliasing |
