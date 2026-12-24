@@ -98,6 +98,8 @@ work/r397/clean_004A6290_99.cpp. This file stays the do-while form.
 
 D308 (ruling): 00530630 as written (2 of 308) stores src.b before src.a, a non-sequential store order (the D300 rule); the 2 is retracted. The strict sequential form (src.a = 1; src.b = D_0064B47C->a) is 32 of 308: work/r405/clean_00530630_32.c (from work/r404/0630/seq.c). This file stays the as-written form.
 
+D309 (rulings): 005B2808 as written (2 of 40) mixes h->arg with direct D_00889A40.func and stores arg before func (non-sequential); retracted. The consistent, sequential form (h->func then h->arg) is 9 of 40: work/r406/clean_005B2808_9.c. 00336068 as written (2 of 98) tests count > one - 1, a contrived compare kept to defeat cse, and uses a single-use constant two; rejected. The natural form (count >= one, no two) is 84 of 98 at true length: work/r406/clean_00336068_84.cpp. Both files stay the as-written forms.
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -207,14 +209,14 @@ rotating $s3-$s7.
 | [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00119F28](func_00119F28.cpp) | 7 | 144 | ee-gcc2.96-no-strict-aliasing |
 | [00471550](func_00471550.c) | 3 | 122 | ee-gcc2.96-nsa-nogcse |
-| [00336068](func_00336068.cpp) | 2 | 98 | ee-gcc2.96-no-strict-aliasing |
+| [00336068](func_00336068.cpp) | 84 (2 contrived compare + single-use two as written) | 98 | ee-gcc2.96-no-strict-aliasing |
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
 | [003814A0](func_003814A0.cpp) | 377 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
 | [004A6290](func_004A6290.cpp) | 99 clean, tracker (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
-| [005B2808](func_005B2808.c) | 2 | 40 | ee-gcc2.9-991111 |
+| [005B2808](func_005B2808.c) | 9 (2 mixed/non-sequential as written) | 40 | ee-gcc2.9-991111 |
 | [003CAAC8](func_003CAAC8.cpp) | 26 | 256 | default |
 | [00338088](func_00338088.cpp) | 2 | 176 | ee-gcc2.96-no-strict-aliasing |
 | [004B1C70](func_004B1C70.cpp) | 8 | 177 | ee-gcc2.96-no-strict-aliasing |
