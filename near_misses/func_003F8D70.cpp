@@ -1,5 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 117 of 169 instructions differ. Not part of the build.
+/* NOT MATCHING: 113 of 169 instructions differ. Not part of the build.
+ * D330: the pylon start time is read into `start` before the virtual call (as the function's two
+ * later blocks do, and as retail does: its lw 0x614 precedes the jalr) and subtracted at each use:
+ * 117 -> 113. Reading it after the call scores 49 but moves a memory read across the call
+ * (behaviour change), so it is not used.
  * Natural order (D189 ruling): mode = self[0xF81A] is read after the flags & 1 early return, as in
  * retail (its lbu -0x7E6 follows that return). The oracle certifies this text as the original up to
  * register allocation (D188: 5 pseudos, all on the time line): retail computes time straight into $a1
@@ -41,17 +45,17 @@ extern "C" void func_003F8D70(u8 *self, u8 *object) {
             float t;
             if (func_003F91F0(object, &t)) {
                 u32 time = (u32)(I(self, 0xF898) + (int)(t * 50.0f)) / 3u;
-                int diff = time - I(state, 0x614);
+                int start = I(state, 0x614);
                 VE1 *e = (VE1 *)(vtable(self) + 0x30);
                 if (e->fn(self + e->delta, time)) {
                     u8 *owner = *(u8 **)self;
                     if (I(owner, 0xE0)) {
                         VE2 *e2 = (VE2 *)(vtable(self) + 0x48);
                         int index = e2->fn(self + e2->delta, object, 1);
-                        func_00359C10(object, index, diff, I(*(u8 **)self, 0xE4));
+                        func_00359C10(object, index, time - start, I(*(u8 **)self, 0xE4));
                     }
                 }
-                func_003F8AB0(self, object, diff);
+                func_003F8AB0(self, object, time - start);
                 return;
             }
         break;
