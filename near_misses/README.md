@@ -116,6 +116,11 @@ matched files. The as-written 4 (volatile on EE4/F08 too) stays rejected; that i
 D332 (ruling): 004A4DE0 and 004A4F48 now store the IMAGE tag in sequential order in Entry::image()
 (data, then reg); counts unchanged (13 and 25).
 
+D343 (ruling): 00423DD8 is 2 of 34 in the idiom of its matched sibling func_00425670 (the same
+sincos): `float a = angle;` bound to sincos's const float & (the matched precedent supersedes the D92
+objection to a single-use parameter copy) and the single-use value `float sy = s * in[1];`; was 9.
+Left: retail loads c before s from the sincos outputs.
+
 D188/D189 (2026-12-23): 003F8D70 back to its natural order, 117 of 169 (ruling). The 74 of 169 form
 read mode = self[0xF81A] before the flags & 1 early return; retail reads it after that return, so the
 early read was a row-alignment workaround and is not used. The natural text is certified as the
@@ -244,7 +249,7 @@ rotating $s3-$s7.
 | [004A81A8](func_004A81A8.cpp) | 602 (strict sequential, D317) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [0046D100](func_0046D100.cpp) | 30 | 402 | ee-gcc2.96-no-strict-aliasing |
 | [0041CB20](func_0041CB20.cpp) | 5 | 392 | ee-gcc2.96-stl |
-| [00423DD8](func_00423DD8.cpp) | 9 | 34 | default |
+| [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
 | [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 10 | 275 | ee-gcc2.96-no-strict-aliasing |
