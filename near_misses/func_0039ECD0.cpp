@@ -1,6 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 66 of 78 instructions differ (local isolated check). Not part of the build.
- * Uniform member assignment/alpha/update calls; no isolated total-time local. */
+/* NOT MATCHING: 1 of 80 instructions differ. Not part of the build.
+ * D375: each display updated with value/alpha/update goes through its own pointer (lap, disp,
+ * time); the remaining instruction is the totalTime value store, which the original makes
+ * through the object address (self + 0x1438) instead of an offset from self. A total pointer
+ * of the same kind breaks the function (82 of 83). */
 /* Called from RaceDisplay::update(float) with the player's entry: refreshes the race-time
  * value displays. The car's lap time (+0x15F8) and the conductor's total race time (+0x1438)
  * are set, faded with the display's fader (+0xBC) and updated; the lap time is then switched
@@ -95,24 +98,27 @@ s32 DynamicsConductor__CurrentTotalTime(s32);
 }
 
 extern "C" void func_0039ECD0(RaceDisplay *self, Entry *entry) {
-    Fader *fader = &self->fader;
+    RaceValueDisplay *lap = &self->lapTime;
+    lap->value = func_003445F0(entry->car);
 
-    self->lapTime.value = func_003445F0(entry->car);
-    self->lapTime.setAlpha(fader);
-    RaceValueDisplayBase__update(&self->lapTime);
+    Fader *fader = &self->fader;
+    lap->setAlpha(fader);
+    RaceValueDisplayBase__update(lap);
     self->totalTime.value = DynamicsConductor__CurrentTotalTime(self->conductor);
     self->totalTime.setAlpha(fader);
     RaceValueDisplayBase__update(&self->totalTime);
 
-    if (self->lapTime.visible() && (self->lapTimes.visible() || self->entryTime.visible())) {
-        self->lapTime.setVisible(self->m34 ^ 1);
+    if (lap->visible() && (self->lapTimes.visible() || self->entryTime.visible())) {
+        lap->setVisible(self->m34 ^ 1);
     }
 
-    self->display14A8.value = self->v51(entry);
-    self->display14A8.setAlpha(fader);
-    RaceValueDisplayBase__update(&self->display14A8);
-    self->entryTime.value = entry->time;
-    self->entryTime.setAlpha(fader);
-    RaceValueDisplayBase__update(&self->entryTime);
+    RaceValueDisplay *disp = &self->display14A8;
+    disp->value = self->v51(entry);
+    disp->setAlpha(fader);
+    RaceValueDisplayBase__update(disp);
+    RaceValueDisplay *time = &self->entryTime;
+    time->value = entry->time;
+    time->setAlpha(fader);
+    RaceValueDisplayBase__update(time);
     self->lapTimes.setAlpha(fader);
 }
