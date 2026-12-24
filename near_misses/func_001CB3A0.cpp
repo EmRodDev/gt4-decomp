@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 135 of 163 instructions differ. Not part of the build.
+/* NOT MATCHING: 127 of 165 instructions differ (match.py; 139 of 177 at true length). Not part of
+ * the build. D389: the two independent skip tests in the LUN loop are written probe first, then
+ * lun->status (both side-effect free; equivalent order); lun->status first is 149/177. */
+/*
  * The original copies each ready LUN's SCSI vendor (8 bytes) and product (16 bytes) into two
  * NUL-terminated stack buffers (char[9], char[17]) that nothing reads afterwards. This draft
  * leaves the copies out, so the frame is 0x90 instead of 0xB0 and every stack offset moves;
@@ -101,8 +104,8 @@ extern "C" char *func_001CB3A0(UsbStorage *self)
         s32 n = *q++;
         for (s32 i = 0; i < n; i++) {
             UsbLun *lun = func_00554408(self->dev, id, i);
-            if (lun->status != 0) continue;
             if (self->probe.get() != 0) continue;
+            if (lun->status != 0) continue;
             self->probe.reset(new D_00660E80(self->dev, id, i));
             if (self->probe.get()->open() != 0) continue;
             self->probe.reset(0);
