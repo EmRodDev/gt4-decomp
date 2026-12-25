@@ -645,6 +645,15 @@ D527 (fresh rewrites round 5, work/r622/scratch-rewrites5.tsv): no score gain.
 - 0045DBB8 138: plain literals instead of the zero/one locals give 228.
 - 00516B40, 004C5EC0, 0038E7F8 and 00409B68: D524 oracle review carried.
 
+D528 ruling: the 0045DBB8 zero/one locals are accepted as evidence-supported named constants, not a
+constant-temp form (retail keeps 0.0f/1.0f in f23/f28; literals give 228). The 138 text stays clean.
+
+D528 (fresh rewrites round 6, work/r623/scratch-rewrites6.tsv): no gain.
+- 003E8790 11: e->flags read placements give 13-15.
+- 00403260 16: register-only (s7/fp).
+- 003B8530 140: structural fade/test region (retail spill and extra mul.s against a second noTest load).
+- 003814A0, 004C5EC0, 0038E7F8, 00409B68 and 00516B40: D524 oracle review carried.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
