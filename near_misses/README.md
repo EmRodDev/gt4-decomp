@@ -17,7 +17,7 @@ The drafts for 00498B28 and 004A7FA8 reproduce the bytes only with a steering fo
 (do { } while (0) wrappers, SET64 packet macros, single-use pointer helpers); the counts in the
 table are for their natural form. They were taken out of `src/` on 2026-12-20.
 
-The drafts for 0011A2D8, 0039A480, 004522D8, 0049B850 and 004A6290 also contain do { } while (0)
+The drafts for 0011A2D8, 0039A480, 004522D8 and 0049B850 also contain do { } while (0)
 wrappers that change the generated code (checked 2026-12-22: written as a plain block, as plain
 statements or as an inline function, the code differs). Their first count is for the plain form;
 the figure in brackets is the draft as written, which the rules do not accept.
@@ -119,6 +119,8 @@ D300 (ruling): the D229 90 form is retracted: its head quads were stored non-seq
 p+4/p+12) and its set64/set32 helpers wrote their fields in opposite orders. The strict sequential form
 (set64 p+4, set32 p+8, set64 p+12; unused reserve() helper dropped) is 99 of 130:
 work/r397/clean_004A6290_99.cpp. This file stays the do-while form.
+D447 (ruling): the 99 form is retracted (the flags4A read sat ahead of the p + 4 / p + 8 packet
+stores; retail reads it after them). This file now holds the faithful 102 of 130 text.
 
 D308 (ruling): 00530630 as written (2 of 308) stores src.b before src.a, a non-sequential store order (the D300 rule); the 2 is retracted. The strict sequential form (src.a = 1; src.b = D_0064B47C->a) is 32 of 308: work/r405/clean_00530630_32.c (from work/r404/0630/seq.c). This file stays the as-written form.
 
@@ -261,7 +263,7 @@ rotating $s3-$s7.
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
 | [003814A0](func_003814A0.cpp) | 377 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
-| [004A6290](func_004A6290.cpp) | 99 clean, tracker (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
+| [004A6290](func_004A6290.cpp) | 102 clean (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
 | [005B2808](func_005B2808.c) | 9 (2 mixed/non-sequential as written) | 40 | ee-gcc2.9-991111 |
