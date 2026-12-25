@@ -91,6 +91,11 @@ D384 (2026-12-24): 0055D890 252 -> 109 of 317. The pitch-update flag `int update
 declared just before the `if (changed)` level block instead of after it (declaration placement only;
 found by the seeded climb, whose other changes, a moved levelDirty/levelL store, were rejected).
 
+D400 (2026-12-25): 0055D890 109 -> 107 of 317. The right output level `s32 r = v * gainR / 127 *
+p->scaleR >> 14;` is computed before the left one (`s32 l = ...`); both are side-effect-free local
+computations from values already loaded, with no store or call between them, so only their order
+changes (found by the all-site rewrite tables; the moved levelDirty/levelL/levelR stores stay rejected).
+
 D385 (2026-12-24, ruling): 004A0F68 52 -> 50. `Node *self_node = &local;` (declared after the
 early return) is a multi-use pointer to the local node, used for the list insert and the removal
 identity compare, while local.id / local.next stay direct; accepted like other multi-use pointers to a
@@ -288,6 +293,6 @@ rotating $s3-$s7.
 | [004C4218](func_004C4218.c) | 21 | 270 | ee-gcc2.96-no-strict-aliasing |
 
 | [00424F18](func_00424F18.cpp) | 77 | 151 | ee-gcc2.96-no-strict-aliasing |
-| [0055D890](func_0055D890.cpp) | 109 | 317 | ee-gcc2.96-no-strict-aliasing |
+| [0055D890](func_0055D890.cpp) | 107 | 317 | ee-gcc2.96-no-strict-aliasing |
 | [0036E4B8](func_0036E4B8.cpp) | 131 | 284 | ee-gcc2.96-no-strict-aliasing |
 | [004C5EC0](func_004C5EC0.c) | 273 | 556 | ee-gcc2.96-no-strict-aliasing |
