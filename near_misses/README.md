@@ -532,6 +532,12 @@ and all four are rejected:
 - 0011A2D8 12: a do-while plus aliases.
 001024A8, 00549258, 004992F8 and 004A0F68 get no gain.
 
+D512 (climb marathon 42, work/r607/marathon42.tsv): no adoptable arm.
+- 003E8790 8 moves VU_MADDAZ after VU_MADDW, which changes the computation, and reorders the q[3] stores.
+- The other seven stay at their start.
+- 004AAAF0: the current text (8) uses a do { } while (0) LIST_REMOVE macro from an earlier upstream sync (087f7a1e9).
+  That is a rejected form; the fork's strict count stays 13 with the static inline helpers.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
@@ -610,7 +616,7 @@ rotating $s3-$s7.
 | [001CB3A0](func_001CB3A0.cpp) | 139 (fork strict, D389; this upstream text is 177-identical with two never-read strings, not accepted, D448 owner question) | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0049CC48](func_0049CC48.cpp) | 7 | 100 | ee-gcc2.96-no-strict-aliasing |
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
-| [004AAAF0](func_004AAAF0.cpp) | 8 | 161 | ee-gcc2.96-no-strict-aliasing |
+| [004AAAF0](func_004AAAF0.cpp) | 13 (fork strict, static inline helpers: work/r607/clean_004AAAF0_13.cpp; this text is 8 with a do-while LIST_REMOVE macro, rejected) | 161 | ee-gcc2.96-no-strict-aliasing |
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |

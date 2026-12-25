@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 8 of 161 instructions differ. Not part of the build. */
+/* Fork policy note (D512): this text reaches 8 through the do { } while (0) LIST_REMOVE statement macro
+ * (upstream 087f7a1e9), a steering form the fork rules reject. The fork strict count stays 13 with the
+ * static inline removeUsed / removeFree helpers (work/r607/clean_004AAAF0_13.cpp). */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
