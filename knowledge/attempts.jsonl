@@ -29959,3 +29959,11 @@
 {"addr": "0049be10", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 89", "diff": null, "of": null}
 {"addr": "004c4218", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 21", "diff": null, "of": null}
 {"addr": "004a3498", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 94", "diff": null, "of": null}
+{"addr": "003b8ea0", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "4 clamp_tern (if (C) x = a; -> x = C ? a : x;) singles all 166; all four clamps at once 166; no loops/if-else; stays 166", "diff": null, "of": null}
+{"addr": "004c5ec0", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "37 variants (5 guard_do, 7 for2while, 1 while2for, 16 swap_neg/inv, 8 incr), best 275; stays 275", "diff": null, "of": null}
+{"addr": "0036e4b8", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "10 variants (2 for2while, 4 clamp_tern, 1 ternary, 3 swap), best 141; stays 141", "diff": null, "of": null}
+{"addr": "004a4de0", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "6 incr variants, best 13 (no rewritable loop/if-else); stays 13", "diff": null, "of": null}
+{"addr": "004a4f48", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "6 incr variants, best 25 (the near_misses form has no for (;;); the for (;;) form was the do-while(0) sweep draft); stays 25", "diff": null, "of": null}
+{"addr": "00579e00", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "3 variants (guarded do-while of the dst != end loop, incr), best 50; stays 50", "diff": null, "of": null}
+{"addr": "00579f38", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "3 variants (guarded do-while, incr), best 47; stays 47", "diff": null, "of": null}
+{"addr": "0053d7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D409 control-flow-form sweep", "result": "4 variants (3 swap_neg, 1 swap_inv), best 53; stays 53", "diff": null, "of": null}
