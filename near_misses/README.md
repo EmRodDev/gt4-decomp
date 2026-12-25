@@ -654,6 +654,14 @@ D528 (fresh rewrites round 6, work/r623/scratch-rewrites6.tsv): no gain.
 - 003B8530 140: structural fade/test region (retail spill and extra mul.s against a second noTest load).
 - 003814A0, 004C5EC0, 0038E7F8, 00409B68 and 00516B40: D524 oracle review carried.
 
+D529 (stacking sweeps pass 3, work/r624/stacking-sweeps3.tsv): no adoptable gain on any of the 8.
+- 003C1430: 24 by moving ax alone (asymmetric); consistent forms stay 36.
+- 004A8CB8: 151 reorders packet entries (semantic change); 152 is a loop-invariant moved into the loop.
+- 004AA168: 20-26 reorder the two stores.
+- 001CD5F8: 13 with short v (adds a truncation retail does not have).
+- 0053D7F8: 52 loads across the same() call.
+- 0045D0E0, 003D03E0 and 004AB9C0: 0 improving.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
