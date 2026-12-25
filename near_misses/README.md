@@ -456,6 +456,15 @@ D500 (oracle-aim round 2, work/r595/oracle-aim2.tsv): only 004A6AF8 has a certif
 59 variants rotate the packet header stores. 00516B40 232 wraps the body in if (out != 0) instead of the first early
 return. It is equivalent with unchanged memory order, but inconsistent with the sibling guards. It is not adopted and is
 raised as a policy question (work/r595/00516B40_firstguard_wrap_232.c).
+Ruling: rejected as an inconsistent one-off guard inversion. 00516B40 stays at 235.
+
+D501 (oracle-aim round 3, work/r596/oracle-aim3.tsv): only 00519080 is certified across passes (40 + 25 decisions),
+and its 94/95 variants permute the table stores. Every other improving variant breaks a rule:
+- 00580CD8 129 holds -1 in a constant temp.
+- 004C5EC0 274 drops the src_text copy, so the later free gets an advanced pointer.
+- 004A81A8 598 makes func_004A9170 return void, but its matched definition returns int.
+- 003B8EA0 165 moves a call above loads.
+- 004A5688 157-161 moves stores and calls, or breaks the pop/use pairing.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
