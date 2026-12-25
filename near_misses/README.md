@@ -398,6 +398,11 @@ D488 (MMIO access-form sweep, work/r583/mmio-sweep.tsv): only 004AB930 accesses 
 already equals retail. Register #define macros at all 4 DMA sites score 42 (worse). A volatile Dma * pointer ties at 29.
 The other 7 drafts only write tag constants into RAM packets.
 
+D489 (climb marathon 33, work/r584/marathon33.tsv): 0045DBB8, 004A6AF8, 004A3308, 003FFD10, 004A5418, 0011A2D8,
+0049BE10, 0055D890. No adoptable gain. 004A6AF8 53 scatters the header stores as p[2], p[3], p[0], p[1] (placement
+artifact). 0049BE10 71 and 0055D890 104 repeat the rejected early cursor and levelDirty stores. The rest add aliases,
+casts or prototype changes.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
