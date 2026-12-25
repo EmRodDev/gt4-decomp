@@ -557,6 +557,11 @@ D515 (qualifier rework, work/r610/qualifier-rework.tsv): no coherent count quali
   duplicated), and gcc does not duplicate a volatile read.
 This is codegen evidence for the D514 demotion.
 
+D516 (climb marathon 44, work/r611/marathon44.tsv): no adoptable arm.
+- 003C1430 25: every run gets there through the rejected ax-alone inline (D510).
+- 004A0F68 49: the *(&...) spelling.
+- The other six stay at their start.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
