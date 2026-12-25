@@ -407,6 +407,12 @@ D490 (branch factoring sweep, work/r585/branch-factor-sweep.tsv): only 0045DBB8 
 tail (pos += d; func_0045C7E8). Factoring it after the join with a named bool scores 198 (worse; retail duplicates
 the tail). 0055D890's shared levelDirty store sits mid-arm in retail. The other drafts' arms share nothing.
 
+D491 (address/field-access sweep, work/r586/addrsweep.tsv): 00516B40 is the only draft with extern-global field access.
+Writing D_00854038.sub.x directly at every site, as retail rematerializes the address, with rec computed after the
+func_0051B8A8 call, gives a memory-op sequence identical to retail but 237 instructions (base 235). It is kept as
+work/r586/v/00516B40_direct_recafter.c and not adopted. 0045DBB8's typed Seg view of its I()/F() offsets ties at 138.
+The other drafts have no global accesses.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
