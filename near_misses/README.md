@@ -394,6 +394,10 @@ D487 (donor/twin scan round 2, work/r582/twin-scan2.tsv): source-shape scan of t
 No gain. The other close pairs are generic in shape or were already ruled (00423DD8 D343, 004AB930 D441, 004DEDC8
 D32/D69, 004AB9C0 retail order).
 
+D488 (MMIO access-form sweep, work/r583/mmio-sweep.tsv): only 004AB930 accesses device registers. Its access sequence
+already equals retail. Register #define macros at all 4 DMA sites score 42 (worse). A volatile Dma * pointer ties at 29.
+The other 7 drafts only write tag constants into RAM packets.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
