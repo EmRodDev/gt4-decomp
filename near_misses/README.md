@@ -518,6 +518,12 @@ D509 (oracle aim round 5, work/r604/oracle-aim5.tsv) on 003C1430, 004522D8, 0010
 - 003C1430: the original has one more mul.s in the rebound else branch, which this source does not compute; in-branch
   rebound forms change memory ops (61-72).
 
+D510 (climb marathon 41, work/r605/marathon41.tsv): no adoptable arm.
+- 003C1430: every run reaches 25, and the whole gain is ax alone inlined or moved while ay and az stay named. That
+  is an asymmetric one-off form; treating the whole triple the same way gives 38.
+- 001024A8: 19 needs single-use aliases and reorders the out[] stores against retail.
+- The other six stay at their start.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
