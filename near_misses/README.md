@@ -359,6 +359,11 @@ r->len before the null check, and 181 loads rec->size before gs->sub.top (retail
 return type, and its and-swap tests c2 first (retail tests c1 first). 004C7B38 164 is a do-while that runs once more.
 The rest reorder header stores, move calls or locals, or change types.
 
+D481 (for-loop form sweep, work/r576/forloop-sweep.tsv): ++i / i += 1, init in or out of the for header, comma-increment
+order, increment at the body end, for-init declarations and a while -> for list walk, on 004C7B38, 0038E7F8, 004C5EC0,
+004A81A8 and 004A0F68. Every variant ties its base, except 004A81A8 for (s64 i = 0; ...), which is worse (600): GCC
+normalizes these forms. 004A6788, 004A3308 and 004A5688 have no for loops.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written

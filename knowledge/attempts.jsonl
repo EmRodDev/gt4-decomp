@@ -30539,3 +30539,11 @@
 {"addr": "003c1430", "time": "2026-12-25", "who": "dev", "hypothesis": "D480 stacking-sweeps pass 2 (13 sweeps + bound)", "result": "no adoptable gain; stays 132"}
 {"addr": "004a8cb8", "time": "2026-12-25", "who": "dev", "hypothesis": "D480 stacking-sweeps pass 2 (13 sweeps + bound)", "result": "no adoptable gain (D454 results stand); stays 153"}
 {"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D480 stacking-sweeps pass 2 (13 sweeps + bound)", "result": "164 REJECTED: while (n-- != 0) {...} turned into do {...} while (n-- != 0) (runs the body once more; wrong); placement best 172; bound 3 sites equal; stays 172"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "no gain (equal); stays 172"}
+{"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "no gain (all equal); stays 234"}
+{"addr": "004c5ec0", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "no gain (all equal; ordered value 273/556 is the old check score, true 275); stays 275"}
+{"addr": "004a81a8", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "no gain (equal; for-init declaration worse); stays 599"}
+{"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "not applicable; stays 130"}
+{"addr": "004a0f68", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "no gain (equal); stays 50"}
+{"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "not applicable; stays 88"}
+{"addr": "004a5688", "time": "2026-12-25", "who": "dev", "hypothesis": "D481 for-loop header / increment form sweep", "result": "not applicable; stays 162"}
