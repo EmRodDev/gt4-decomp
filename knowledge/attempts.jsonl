@@ -30007,3 +30007,11 @@
 {"addr": "00498b28", "time": "2026-12-25", "who": "dev", "hypothesis": "D414 assignment/operator-form sweep", "result": "28 variants (2 incr, 20 deref, 6 zero), best 25; stays 25", "diff": null, "of": null}
 {"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D414 assignment/operator-form sweep", "result": "96 variants (5 uncompound, 2 incr, 3 index, 73 deref, 13 zero), best 107; stays 107", "diff": null, "of": null}
 {"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D414 assignment/operator-form sweep", "result": "43 variants (4 uncompound, 6 incr, 4 index, 29 deref), best 88; stays 88", "diff": null, "of": null}
+{"addr": "004a7fa8", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "96 variants (80 local, 16 group), best 74; stays 74", "diff": null, "of": null}
+{"addr": "0049b850", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "231 variants (128 local, 32 group, 71 field), best 26; stays 26", "diff": null, "of": null}
+{"addr": "004a4de0", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "48 variants (32 local, 16 group), best 13; stays 13", "diff": null, "of": null}
+{"addr": "004a4f48", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "48 variants (32 local, 16 group), best 25; stays 25", "diff": null, "of": null}
+{"addr": "00498b28", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "75 variants (60 local, 15 group), best 25; stays 25", "diff": null, "of": null}
+{"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "291 variants (192 local, 32 group, 67 field), best 88; stays 88", "diff": null, "of": null}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "607 variants (336 local, 48 group, 223 field), best 107; stays 107", "diff": null, "of": null}
+{"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D415 type-width/signedness sweep", "result": "204 variants (112 local, 16 group, 76 field), best 313; stays 313", "diff": null, "of": null}
