@@ -502,6 +502,15 @@ also updated these near misses:
 - 003C1430: added at 38, not yet reviewed under fork policy; the fork's strict count stays 132 (D420).
 - 001024A8: added at 24; the fork's strict count stays 20.
 
+D508 (review of the upstream near misses, work/r603/nearmiss-review.tsv):
+- 003C1430: upstream's 38 is adopted (was 132). It is natural and faithful, with memory ops 55/55.
+- 004522D8: upstream's text with its two do-while macros written as static inline helpers is adopted at 16
+  (was 29); its memory ops are identical to retail.
+- 001024A8 stays 20, and 001CB3A0 stays 139 (D448 owner question).
+Climb marathon 40 (work/r603/marathon40.tsv) found no adoptable arm. The improving arms need an asm/store move
+(003E8790 9), a contrived *(&...) (004A0F68 49), a header-store rotation with aliases (004A6538 44), n++ before
+its use (0011A2D8 40) or a first-guard wrap (0049BE10 71).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
@@ -539,8 +548,8 @@ rotating $s3-$s7.
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
-| [004522D8](func_004522D8.cpp) | 29 (fork strict; this upstream text is 13 with do-while VU macros; 17 volatile form, D198) | 54 | ee-gcc2.96-nsa-as2004 |
-| [003C1430](func_003C1430.cpp) | 132 (fork strict, D420: work/r515/clean_003C1430_132.cpp; this upstream text is 38, not yet reviewed under fork policy) | 189 | ee-gcc2.96-no-strict-aliasing |
+| [004522D8](func_004522D8.cpp) | 16 (D508: upstream text with static inline helpers; 13 with do-while macros, rejected) | 54 | ee-gcc2.96-nsa-as2004 |
+| [003C1430](func_003C1430.cpp) | 38 (D508: upstream text adopted, policy-clean; was 132) | 189 | ee-gcc2.96-no-strict-aliasing |
 | [001024A8](func_001024A8.cpp) | 20 (fork strict, D268: work/r364/cand_001024A8_20.cpp; this upstream text is 24) | 80 | ee-gcc2.96-no-strict-aliasing |
 
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
@@ -577,7 +586,7 @@ rotating $s3-$s7.
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |
 
-| [001CB3A0](func_001CB3A0.cpp) | 0 (two strings never read; not accepted, D448 owner policy question) | 177 | ee-gcc2.96-no-strict-aliasing |
+| [001CB3A0](func_001CB3A0.cpp) | 139 (fork strict, D389; this upstream text is 177-identical with two never-read strings, not accepted, D448 owner question) | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0049CC48](func_0049CC48.cpp) | 7 | 100 | ee-gcc2.96-no-strict-aliasing |
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 8 | 161 | ee-gcc2.96-no-strict-aliasing |
