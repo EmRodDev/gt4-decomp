@@ -348,6 +348,11 @@ D478 (climb marathon 29, work/r573/marathon29.tsv): 003B8530, 0045DBB8, 004C5EC0
 reset of cur before the main loop, 00580CD8 56 uses a do-while, 003FFD10 71 reorders calls, and 0045DBB8 119 changes the
 return type. 00519080 90 only permutes table stores.
 
+D479 (climb marathon 30, work/r574/marathon30.tsv): 004AB930, 00579F38, 0053D7F8, 004A30B0, 00409B68, 003814A0,
+004A3308, 0055D890. No adoptable gain. 00579F38 31 compares against the moving dst (wrong), 004AB930 15 moves the
+VIF1_STAT store, 0055D890 104 is the D465-rejected early levelDirty store, and 003814A0 318 moves calls. The rest add
+aliases, casts or prototype changes.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
