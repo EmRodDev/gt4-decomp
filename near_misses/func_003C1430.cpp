@@ -1,5 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 38 of 189 instructions differ. Not part of the build.
+/* NOT MATCHING: 36 of 189 instructions differ. Not part of the build.
+ * D522 (fresh rewrite review, work/r617/scratch-rewrites.tsv): the friction product is written
+ * t->friction * (e + e) * vn (the same value; it was (e + e) * t->friction * vn): 38 -> 36, memory ops 55/55,
+ * memory-order blocks 4 -> 2. The rest of the text is unchanged.
  * D508 (fork review): adopted as the fork clean text (was 132, D420 r515). It is natural and faithful:
  * no do-while/volatile/alias/constant temp, with memory ops 55/55. Its 4 differing blocks are scheduler choices: the
  * life store ahead of the px store, as the source has it, and friction loaded before bounce.
@@ -99,7 +102,7 @@ int SparkParticle::Update(float dt, bool init)
         float ty = nvy - ay;
         float tz = nvz - az;
         float e = t->bounce;
-        float s = 1.0f - rsqrt_s((e + e) * t->friction * vn, tx * tx + ty * ty + tz * tz);
+        float s = 1.0f - rsqrt_s(t->friction * (e + e) * vn, tx * tx + ty * ty + tz * tz);
         float rx = -e * nvx;
         float ry = -e * nvy;
         float rz = -e * nvz;
