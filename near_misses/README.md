@@ -250,6 +250,12 @@ the loop); it stays 153/176. Climb marathon 24 (work/r555/marathon24.tsv), 3 fre
 current clean texts: no adoptable improvement; every lower candidate changed a signature or prototype,
 reordered stores or calls, used an unguarded do-while, split the D420 pair or used an inconsistent form.
 
+D461 (strength-reduction / arithmetic-identity sweep, work/r556/sr-sweep.tsv): 85 single-site variants over 8 clean
+texts (power-of-two * / % against shifts and masks, float power-of-two division, x + x, * 1, * -1.0f). No adoptable
+gain. The only improving sites (004A6788 >> 9 -> / 512: 127; 004A81A8 i & 3 -> i % 4: 598) apply signed division
+or modulo to signed operands, are not exact for negatives, and add sign fixups that retail does not have (plain
+sra / andi in retail), so the shift and mask forms stay.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
