@@ -562,6 +562,14 @@ D516 (climb marathon 44, work/r611/marathon44.tsv): no adoptable arm.
 - 004A0F68 49: the *(&...) spelling.
 - The other six stay at their start.
 
+D517 (climb marathon 45, work/r612/marathon45.tsv): no adoptable arm. Every gain is a rejected lever:
+- 003E8790 8/9: an asm move plus an alias, or a constant temp.
+- 004A0F68 49: the *(&...) spelling.
+- 004A6538 44: Pair* aliases plus a changed return type.
+- 0011A2D8 47: the loop-top advance, which drops a memory op.
+- 0049BE10 71: the first-guard wrap plus an early cursor store.
+- 00403260, 004992F8 and 001024A8 stay at their start.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
