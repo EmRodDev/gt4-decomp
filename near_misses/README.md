@@ -369,6 +369,10 @@ D482 (climb marathon 31, work/r577/marathon31.tsv): 003E8790, 00403260, 004992F8
 stores s->cursor before the last emit calls update p (wrong). 0011A2D8 33, 004A6538 44 and 004A0F68 48 add aliases,
 casts or prototype changes.
 
+D483 (De Morgan / compound-condition sweep, work/r578/logic-sweep.tsv): the 6 compound conditions in 0045DBB8, 003C1430,
+0038E7F8, 004C7B38 and 0055D890, rewritten by De Morgan with the same comparisons and operand order, plus the all-sites
+zero-test spelling. Every variant ties its base. 003814A0, 004A6788 and 004A5688 have no compound conditions.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
