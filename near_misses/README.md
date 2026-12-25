@@ -343,6 +343,11 @@ D477 (comparison-bound sweep, work/r572/bound-sweep.tsv): no gain. The 6 integer
 (003E8790 x2, 003FFD10 x2, 004A0F68, 004992F8) were equal, since GCC canonicalises the bound, or worse (004992F8 28).
 The other four drafts have no such comparison.
 
+D478 (climb marathon 29, work/r573/marathon29.tsv): 003B8530, 0045DBB8, 004C5EC0, 004A81A8, 00580CD8, 003B8EA0,
+003FFD10, 00519080. No adoptable gain. The largest drops broke the policy or the semantics: 004C5EC0 167 removes the
+reset of cur before the main loop, 00580CD8 56 uses a do-while, 003FFD10 71 reorders calls, and 0045DBB8 119 changes the
+return type. 00519080 90 only permutes table stores.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
