@@ -230,7 +230,7 @@ rotating $s3-$s7.
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
-| [00579F38](func_00579F38.cpp) | 47 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
+| [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [00450310](func_00450310.cpp) | 21 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 29 (17 volatile form; 13 with do-while) | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
