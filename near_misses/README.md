@@ -712,9 +712,15 @@ D536 (stacking sweeps pass 6 and marathon 51, work/r631/stacking-sweeps6.tsv and
 - 00516B40 79 and 003C1430 36: the known kc / ax-inline forms again.
 
 D537 (full fresh rewrites round 10, work/r632/scratch-rewrites10.tsv): no gain.
-- 0036E4B8: func_0036E4B8.cpp is 3/294 at true length, one register decision (limit in $f0 vs $f1).
+- 0036E4B8: func_0036E4B8.cpp was 3/294 at true length, one register decision (limit in $f0 vs $f1);
+  it matched in D538.
 - 0058B8E8: a fresh plain-loop draft (no goto, no mask locals) is length-exact but scores 112 against the 102 text.
 - 003FFD10, 0041E678 and 00580CD8: the memory differences are addressing, scheduling and the volatile-only F1C load.
+
+D538:
+- 0036E4B8 MATCH (src/race/unit_00364818/func_0036E4B8.cpp). The torque-sensing and viscous cases share one
+  float limit declared with t, which puts both limits in $f1 as in retail.
+- 0058B8E8 ruling: the 102 text stays. Its named masks and guarded goto loop are accepted forms.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
@@ -800,5 +806,4 @@ rotating $s3-$s7.
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
 | [004B86B8](func_004B86B8.cpp) | 0 (inconsistent count qualifier; demoted from src in D514, research only) | 77 | ee-gcc2.96-no-strict-aliasing |
 
-| [0036E4B8](func_0036E4B8.cpp) | 3 | 294 | ee-gcc2.96-no-strict-aliasing |
 | [004C5EC0](func_004C5EC0.c) | 273 | 556 | ee-gcc2.96-no-strict-aliasing |

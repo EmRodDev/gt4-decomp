@@ -1,6 +1,6 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 3 of 294 instructions differ. Not part of the build.
- * Scoped preload/slip limits. The open-differential loop picks the wheel index for its speed, as the original does. */
+/* One transfer limit per axle, shared by the torque-sensing and viscous cases. The open-differential loop
+ * picks the wheel index for its speed, as the original does. */
 /* Differential update. For each driven axle it takes the speed difference between wheel A and its pair B (pair 0x7F
  * means "use A") and first moves torque between the two wheels: types 3/4 are torque-sensing, with a transfer of at
  * least the preload, and stay locked until the torque difference exceeds twice that transfer; type 5 is viscous, with
@@ -134,6 +134,7 @@ extern "C" void func_0036E4B8(Car *self) {
         float diff = wa->speed - wb->speed;
         Wheel *w[2] = { wa, wb };
         float t;
+        float limit;
         switch (type) {
         case DIFF_OPEN:
         case DIFF_LOCKED:
@@ -146,7 +147,7 @@ extern "C" void func_0036E4B8(Car *self) {
             float tq = dyn->axleTorque[i];
             if (0.0f <= tq) t = tq * gear->accelRate[axle];
             else t = gear->decelRate[axle] * -tq;
-            float limit = gear->preload[axle];
+            limit = gear->preload[axle];
             if (t < limit) t = limit;
             if (dyn->slipping[i]) {
                 float lim = t + t;
@@ -162,7 +163,7 @@ extern "C" void func_0036E4B8(Car *self) {
             break;
         }
         case DIFF_VISCOUS: {
-            float limit = diff * diff;
+            limit = diff * diff;
             if (gear->preload[axle] < limit) limit = gear->preload[axle];
             t = gear->accelRate[axle] * limit;
             spread(wa, wb, diff, t);
