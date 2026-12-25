@@ -339,6 +339,10 @@ D476 (struct-copy sweep, work/r571/structcopy-sweep.tsv): no gain. Only 0038E7F8
 copies. V4 struct copies score 283 because retail copies each element with lwc1/swc1. A member-by-member Entry swap
 scores 332 because retail copies the struct with ldl/sdl. Both of the current forms follow retail.
 
+D477 (comparison-bound sweep, work/r572/bound-sweep.tsv): no gain. The 6 integer-constant comparison sites
+(003E8790 x2, 003FFD10 x2, 004A0F68, 004992F8) were equal, since GCC canonicalises the bound, or worse (004992F8 28).
+The other four drafts have no such comparison.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
