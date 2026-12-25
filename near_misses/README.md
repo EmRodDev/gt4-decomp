@@ -626,6 +626,7 @@ rotating $s3-$s7.
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
+| [004B86B8](func_004B86B8.cpp) | 0 (inconsistent count qualifier; demoted from src in D514, research only) | 77 | ee-gcc2.96-no-strict-aliasing |
 
 | [0036E4B8](func_0036E4B8.cpp) | 3 | 294 | ee-gcc2.96-no-strict-aliasing |
 | [004C5EC0](func_004C5EC0.c) | 273 | 556 | ee-gcc2.96-no-strict-aliasing |
