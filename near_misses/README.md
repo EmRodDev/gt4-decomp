@@ -612,6 +612,15 @@ D522 (fresh rewrites guided by the retail asm, work/r617/scratch-rewrites.tsv): 
 - 004A6538: the int view is equal; the float view is type-unfaithful.
 - 004522D8, 003E8790, 00403260 and 001024A8: no fresh form beats the current text.
 
+D523 (fresh rewrites round 2, work/r618/scratch-rewrites2.tsv): no gain.
+- 004AA168: the xor-merge 19 is an alignment artifact, and pextlb still floats above the color store.
+- 001CD5F8: neither the certified operand order nor the existing SlotId bitfield (41) helps.
+- 004AAAF0: an appendFree >= 0 test gives 28.
+- 004A30B0: profile sweep and cursor/array writers give 93-96.
+- 0053D7F8: finish() code-first gives 86.
+- 004AB9C0: stays 15.
+- 003B8530 and 004A5688: oracle review only.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
