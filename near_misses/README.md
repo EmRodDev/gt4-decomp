@@ -428,6 +428,10 @@ D494 (climb marathon 35, work/r589/marathon35.tsv): 004C5EC0, 004A81A8, 0038E7F8
 in order. 004A6AF8 53 repeats the header-store placement artifact. 004C5EC0 191 adds a prototype change and do-while
 rewrites. The rest change signatures or prototypes, add aliases, or move calls and stores.
 
+D495 (pure-statement order sweep, work/r590/purestmt-sweep.tsv): 50 orders of independent pure local assignment
+runs, including consistent repeated-idiom combos, over the same 8 drafts as D493. Only 003E8790, 00403260, 003FFD10 and
+0055D890 have such runs. Nothing scores below its base.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
