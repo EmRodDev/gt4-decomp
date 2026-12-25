@@ -544,6 +544,12 @@ D513 (climb marathon 43, work/r608/marathon43.tsv): no adoptable arm. The improv
 - 0011A2D8 47-70: n++ before its use, it = it->next at the loop top, and aliases.
 - 0049BE10 71: a first-guard wrap and an early cursor store.
 
+D514 (upstream sync f18a3a7b2, ruling B): 004B86B8 is demoted from src to upstream's research near miss. Its
+77/77 form needs a plain int count, while the matched sibling 004B87F0 declares the same Group field volatile, and
+neither consistent qualifier keeps both matched (33/78, 70/99). 004B87F0 and 002A7FE0 now use upstream's typed
+sources. Policy note for the owner: 004B87F0's volatile int count is a retail-match qualifier, not MMIO/flag
+semantics.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
