@@ -502,6 +502,15 @@ also updated these near misses:
 - 003C1430: added at 38, not yet reviewed under fork policy; the fork's strict count stays 132 (D420).
 - 001024A8: added at 24; the fork's strict count stays 20.
 
+D508 (review of the upstream near misses, work/r603/nearmiss-review.tsv):
+- 003C1430: upstream's 38 is adopted (was 132). It is natural and faithful, with memory ops 55/55.
+- 004522D8: upstream's text with its two do-while macros written as static inline helpers is adopted at 16
+  (was 29); its memory ops are identical to retail.
+- 001024A8 stays 20, and 001CB3A0 stays 139 (D448 owner question).
+Climb marathon 40 (work/r603/marathon40.tsv) found no adoptable arm. The improving arms need an asm/store move
+(003E8790 9), a contrived *(&...) (004A0F68 49), a header-store rotation with aliases (004A6538 44), n++ before
+its use (0011A2D8 40) or a first-guard wrap (0049BE10 71).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
