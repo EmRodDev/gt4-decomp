@@ -318,6 +318,13 @@ that puts the branches in retail's layout (mismatched memory ops 50 -> 19), pend
 MATCH by placing D_0064A22C = cfg.h2 directly before the cfg.b0 test. That has only analogous twin support (func_00508618
 has no D_0064A244 = 1 statement), so it is held for a ruling and not merged. Every other arm was rejected (store/call
 moves, aliases, prototype changes, do-while).
+D472 RULINGS: 00508488 MATCH ACCEPTED (matched-twin shape: cfg.h2 stored last, directly before the cfg.b0 test)
+and 0038E7F8 234/512 ACCEPTED.
+
+D473 (upstream sync 6f268afdc, PRs #253-#265): upstream matched 00424F18, 00450310, 004A3498, 004A7FA8, 004A6290,
+0049B540, 0049B850, 004C4218, 003905B0, 00498B28, 004A4F48 and 004A4DE0, so their near-miss files and rows are
+removed. Upstream also updated 0036E4B8 (3/294) and 004AAAF0 (8/161), and those rows follow upstream. 00508488 is
+now in src/network/unit_00494578 as a match. 196 residuals remain.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
@@ -391,7 +398,6 @@ rotating $s3-$s7.
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
 | [004BDF68](func_004BDF68.c) | 5 (3 with the ENT address-cast mixed access, upstream #182) | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
-| [00508488](func_00508488.cpp) | 14 (6 as written: h30 stored after h32/w34, non-sequential) | 100 | default |
 | [00548E20](func_00548E20.c) | 2 (12 as the no-return-value UB form) | 97 | ee-gcc2.96-no-strict-aliasing |
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [005654E0](func_005654E0.cpp) | 3 | 110 | ee-gcc2.96-no-strict-aliasing |
