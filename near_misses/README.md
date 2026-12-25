@@ -281,6 +281,13 @@ the p+8, p+12 and p+14 word pairs through materialised base pointers (offsets 0/
 as in the matched sibling 004A6140, so a set2(u32 *d, lo, hi) inline helper is used for all three pairs; fl stays a
 direct store, as in retail. 00508488: the matched twin 00508618 stores h30 last, giving the upstream 6/100 order
 that D372 rejected; recorded as a policy question, not adopted. No other transferable idiom.
+D466 RULINGS: 004A6AF8 60/87 ACCEPTED. 00508488 twin-order form ACCEPTED as matched-sibling precedent (not a
+searched order): near_misses/func_00508488.cpp now stores h32, w34, h30 like func_00508618; 14 -> 6 of 100.
+
+D467 (climb marathon 27, work/r562/marathon27.tsv): 3 seeded runs on 003E8790, 00403260, 004992F8, 004A6AF8,
+00508488, 004A6538, 004A7FA8, 004A3308. No adoptable gain. 00508488: putting D_0064A2E0 = arg2 before D_0064A2FC (the
+matched twin 00508618's statement order) gives 5 of 100 with retail memory order unchanged; held for a ruling
+(r562/cand_00508488_5_twin_arg2_first.cpp). The rest is certified scheduling that would need lines the twin lacks.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
