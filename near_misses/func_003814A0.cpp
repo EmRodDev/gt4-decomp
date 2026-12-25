@@ -2,6 +2,8 @@
 /* NOT MATCHING: 13 of 458 instructions differ. Not part of the build. */
 /* D359 (prototype sweep): func_003FE7B0 declared in its matched definition's order (s32, V3 *, V3 *, V3 *, s32 *, f32 margin), the 0.15f margin passed last; equal count. */
 /* D92 policy audit: without the single-use pointer aliases pr, ph, pv, po, pt and py (the shared pb walker is kept) (rejected constructs) the draft is 383 of 458 (the rules count that figure). */
+/* D457 (marathon 22): the clean form with f32 zero = 0.0f declared next to f32 k = 0.1f, just before its first use, is
+ * 372 of 458 with the same memory-op order (work/r552/clean_003814A0_372.cpp). */
 /* D203 ruling: in the clean form the info test is written if (info < 0) { a.y = F(0x1B8); } else
  * { if (a.y < gy) a.y = gy; } (an equivalent branch order): 377 of 458 (work/r299/clean_003814A0_377.cpp). */
 /* Residue: register allocation and scheduling differences only; see knowledge/attempts.jsonl for 003814a0. */

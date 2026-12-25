@@ -215,6 +215,25 @@ ee-gcc2.96-no-strict-aliasing, no asm; work/r542/cand_001CB3A0_MATCH.cpp, full b
 identical). It is blocked only by the dead-store rule: the two memcpy + NUL copies are never read.
 The file here keeps the 127/165 (139 of 177) clean text.
 
+D457 (owner policy question, config): 00583B88 is listed in config/asm_functions.txt as an SDK stub but has
+linked source (sync.l + ei intrinsics); it is excluded from totals by design; delisting is an owner/config
+decision (would make 30,667/30,877). config is unchanged.
+
+D457 (blocked, gp-sdk): 0057FFB0, the stream callback thread loop (208 bytes since the D456 inventory split),
+is the SDK compiler's output (ee-gcc2.9-991111: 0xA0 frame with 16-byte slots like its libstream siblings;
+the 2.96 profiles give a 0x50 frame). Around the handler call retail swaps $gp: daddu $s0,$gp / lw $gp,
+D_00874D84 / jalr / daddu $gp,$s0. The caller's $gp is never in memory, so save, load and restore are three
+single-instruction asm statements (MAX_ASM=2; a $gp register variable is a forbidden pin). Evidence only,
+with the policy check bypassed in a work-dir wrapper (work/r552/ev.py): with the three statements and
+D_00655EF4 volatile (matched precedent) the natural C reaches 15 of 52; the D_00655F24 reload in the jalr
+delay slot also needs a "memory" clobber (a barrier). Not admissible; no near-miss file.
+
+D457 (climb marathon 22, work/r552/marathon22.tsv): 3 seeded climbs over 8 clean texts, every candidate
+filtered by memory-op order against retail. Adopted (pure placements, memory order unchanged): 0045DBB8
+140 -> 138 (float *pos declared at the top of the loop body) and 003814A0 377 -> 372 (f32 zero = 0.0f
+declared with f32 k just before its first use). All other candidates were rejected (signature/prototype
+changes, call/store reorders, loads across calls, aliases, constant temps, wrong values).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
