@@ -423,6 +423,11 @@ declaration runs and 123 moves of a declaration+initializer across call-free, no
 00403260, 004992F8, 004A0F68, 004A6538, 004A3308, 003FFD10 and 0055D890. Nothing scores below its base; declaration order
 is not the lever for these residuals.
 
+D494 (climb marathon 35, work/r589/marathon35.tsv): 004C5EC0, 004A81A8, 0038E7F8, 0045DBB8, 003814A0, 00516B40,
+00409B68, 004A6AF8. No adoptable gain. 00409B68 215 comes only from storing pos.y before pos.x, but retail stores x/y/z
+in order. 004A6AF8 53 repeats the header-store placement artifact. 004C5EC0 191 adds a prototype change and do-while
+rewrites. The rest change signatures or prototypes, add aliases, or move calls and stores.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
