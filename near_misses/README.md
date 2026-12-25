@@ -387,6 +387,13 @@ D486 (climb marathon 32, work/r581/marathon32.tsv): 00519080, 00580CD8, 004A0F68
 delay loop. 003E8790 10 changes a prototype, adds aliases and moves a VU macro. The rest add casts, aliases or prototype
 changes, or found nothing.
 
+D487 (donor/twin scan round 2, work/r582/twin-scan2.tsv): source-shape scan of the 61 residual drafts against
+15,281 matched bodies (repo-wide and same unit). The real same-unit twins were transfer-tested:
+- 004992F8: donor 00498F18's for loop in C++ scores 20/25.
+- 004A0F68: donor 004A21F0's list idioms score 50-51; consistent p->chan access scores 114.
+No gain. The other close pairs are generic in shape or were already ruled (00423DD8 D343, 004AB930 D441, 004DEDC8
+D32/D69, 004AB9C0 retail order).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
