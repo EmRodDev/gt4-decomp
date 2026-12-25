@@ -30555,3 +30555,11 @@
 {"addr": "004a5418", "time": "2026-12-25", "who": "dev", "hypothesis": "D482 climb marathon 31 (3 seeded runs, scored+blind)", "result": "no improving arm (blind 79; scored 80-84 worse); stays 79"}
 {"addr": "0011a2d8", "time": "2026-12-25", "who": "dev", "hypothesis": "D482 climb marathon 31 (3 seeded runs, scored+blind)", "result": "33/40/47 (blind) REJECTED: v_f14 alias for it->f14, the it->next step moved, and a p_p60 single-use alias; memord not better; stays 89"}
 {"addr": "0049be10", "time": "2026-12-25", "who": "dev", "hypothesis": "D482 climb marathon 31 (3 seeded runs, scored+blind)", "result": "71 (all blind) REJECTED: s->cursor = p stored before the last two emit calls update p (wrong value; memord 2 -> 4); c also splits the r declaration; scored 89 equal; stays 89"}
+{"addr": "0045dbb8", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 138"}
+{"addr": "003814a0", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 371"}
+{"addr": "003c1430", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 132"}
+{"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 234"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 172"}
+{"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 130"}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "no gain (equal); stays 107"}
+{"addr": "004a5688", "time": "2026-12-25", "who": "dev", "hypothesis": "D483 De Morgan / compound-boolean condition sweep", "result": "not applicable; stays 162"}
