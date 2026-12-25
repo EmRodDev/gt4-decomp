@@ -621,6 +621,12 @@ D523 (fresh rewrites round 2, work/r618/scratch-rewrites2.tsv): no gain.
 - 004AB9C0: stays 15.
 - 003B8530 and 004A5688: oracle review only.
 
+D524 (fresh rewrites round 3, work/r619/scratch-rewrites3.tsv): no gain.
+- 004AB930 29: the oracle certifies 8 decisions; the only 28 swaps MMIO writes (rejected).
+- 00579F38 53: increment placements; the 47 is the retracted load-across-store.
+- 004C5EC0 275: the tail loop forms give 281.
+- 0045DBB8, 00516B40, 0038E7F8, 00409B68 and 003814A0: oracle review only (241-512 instructions, structural).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
