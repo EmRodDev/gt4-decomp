@@ -378,6 +378,10 @@ D484 (bit regrouping sweep, work/r579/bit-sweep.tsv): exact rewrites on unsigned
 helper). All equal or worse: 004A3308 97-98, 004A81A8 599-604, 004C7B38 176. 0055D890, 004A6788 and 0038E7F8 only shift
 signed values, and 0045DBB8 has no bit expressions.
 
+D485 (aggregate-initializer sweep, work/r580/initlist-sweep.tsv): only 0045DBB8 has a local aggregate initialized
+member by member (Vec d in 3 branches). Vec d = { ... } in all 3 branches ties at 138; the first two only gives 158. The
+other drafts fill their aggregates through calls or pointers, and none has a brace initializer to expand.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
