@@ -662,6 +662,14 @@ D529 (stacking sweeps pass 3, work/r624/stacking-sweeps3.tsv): no adoptable gain
 - 0053D7F8: 52 loads across the same() call.
 - 0045D0E0, 003D03E0 and 004AB9C0: 0 improving.
 
+D530 (stacking sweeps pass 4, work/r625/stacking-sweeps4.tsv):
+- 004A5688 162 -> 161 (clean; work/r625/clean_004A5688_161.cpp): flags |= 0x80008 now follows the d188 copy
+  in the mask & 2 block, which puts the flags load/store where retail has it. Stacked sweeps found nothing
+  further that is clean.
+- 003B8530 140, 00409B68 219 and 004C5EC0 275: every improving hit rejected (semantic changes, a load across
+  a call, store reorders, aliases, or an added memory op).
+- 0045DBB8, 00516B40, 0038E7F8 and 003814A0: texts unchanged since the D480 pass 2, so its results stand.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
