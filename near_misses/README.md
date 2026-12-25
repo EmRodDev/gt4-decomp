@@ -275,6 +275,13 @@ D465 (climb marathon 26, work/r560/marathon26.tsv): 3 seeded runs, scored and bl
 stores, calls or packet writes, reused or aliased a local, or used a contrived expression. 0055D890: retail stores
 levelDirty after both levels, so the climb's early levelDirty store (106) contradicts retail.
 
+D466 (donor/twin scan, work/r561/twin-scan.tsv): source-shape scan of the 69 'other' residual drafts against
+28,216 matched function bodies. 004A6AF8 61 -> 60/87 (work/r561/clean_004A6AF8_60.cpp, pending ruling): retail stores
+the p+8, p+12 and p+14 word pairs through materialised base pointers (offsets 0/4), the shape of an inlined helper
+as in the matched sibling 004A6140, so a set2(u32 *d, lo, hi) inline helper is used for all three pairs; fl stays a
+direct store, as in retail. 00508488: the matched twin 00508618 stores h30 last, giving the upstream 6/100 order
+that D372 rejected; recorded as a policy question, not adopted. No other transferable idiom.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
