@@ -638,6 +638,13 @@ D526 (fresh rewrites round 4, work/r621/scratch-rewrites4.tsv): no gain.
 - 004A5418 79: final mask push forms; the value store drops the stack spill (rejected).
 - 004A6AF8, 004A6788, 00580CD8, 00519080 and 004C7B38: oracle review only.
 
+D527 (fresh rewrites round 5, work/r622/scratch-rewrites5.tsv): no score gain.
+- 003D03E0 6: one certified register decision; every operator-= form gives 6.
+- 0045D0E0 10: retail reloads vel.x after the vel.y store; every rewrite changes the memory-op count.
+- 004A8CB8 153: the 1/255 factor is 0x1.0101p-8f in retail (draft 0x1.010102p-8f); value fixed, still 153.
+- 0045DBB8 138: plain literals instead of the zero/one locals give 228.
+- 00516B40, 004C5EC0, 0038E7F8 and 00409B68: D524 oracle review carried.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
