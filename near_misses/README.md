@@ -466,6 +466,11 @@ and its 94/95 variants permute the table stores. Every other improving variant b
 - 003B8EA0 165 moves a call above loads.
 - 004A5688 157-161 moves stores and calls, or breaks the pop/use pairing.
 
+D502 (oracle-aim round 4, work/r597/oracle-aim4.tsv): of the eight, only 0011A2D8 improves, and its 47/56 move the
+list-head load above the sorting call or advance the iterator early.
+003E8790 is 2 register decisions from the original, but two dependences in its loops block the original's order.
+Its natural for/while loop forms score 54-56. The goto-rotated loop is what keeps it at 11.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
