@@ -418,6 +418,11 @@ D492 (climb marathon 34, work/r587/marathon34.tsv): 003B8530, 004A3308, 003FFD10
 memory op. 00519080 92 only permutes table stores. 003FFD10 90 moves a call. The rest add aliases, casts, prototype
 changes or the early levelDirty store.
 
+D493 (declaration-order sweep, work/r588/declorder-sweep.tsv): 231 permutations of pure, independent local
+declaration runs and 123 moves of a declaration+initializer across call-free, non-aliasing statements, over 003E8790,
+00403260, 004992F8, 004A0F68, 004A6538, 004A3308, 003FFD10 and 0055D890. Nothing scores below its base; declaration order
+is not the lever for these residuals.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
