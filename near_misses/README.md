@@ -331,6 +331,10 @@ D474 (loop-invariant hoist/sink sweep, work/r569/loopinv-sweep.tsv): 004C7B38, 0
 hoists; 004A6788 du from iu0) or worse. 0038E7F8: retail stores self->n once and never reloads it, but every local-bound
 form is much worse (289-311). 003814A0, 003C1430 and 0055D890 have no loops.
 
+D475 (common-subexpression local sweep, work/r570/cse-local-sweep.tsv): no gain. Locals were equal
+(004C7B38 flags, 0038E7F8 Dst *d) or worse (0055D890 clamp/speed/target, 004C5EC0 pool tail). The other repeats sit across
+stores or calls, or are a rejected steering form (003C1430 vx/vy/vz).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
