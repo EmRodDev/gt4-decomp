@@ -30606,3 +30606,11 @@
 {"addr": "0011a2d8", "time": "2026-12-25", "who": "dev", "hypothesis": "D489 climb marathon 33 (3 seeded runs, scored+blind)", "result": "47/52 (blind) REJECTED: prototype changes, aliases, casts (memord 7 -> 8-11); stays 89"}
 {"addr": "0049be10", "time": "2026-12-25", "who": "dev", "hypothesis": "D489 climb marathon 33 (3 seeded runs, scored+blind)", "result": "71/86 (blind) REJECTED: the D482 early s->cursor store (wrong value) and constant temps; scored 89 equal; stays 89"}
 {"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D489 climb marathon 33 (3 seeded runs, scored+blind)", "result": "104/105 (blind) REJECTED: the D465-rejected early levelDirty store, prototype, aliases; stays 107"}
+{"addr": "0045dbb8", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "no gain (worse); stays 138"}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable (retail order); stays 107"}
+{"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 234"}
+{"addr": "003c1430", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 132"}
+{"addr": "003814a0", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 371"}
+{"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 130"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 172"}
+{"addr": "004a5688", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 162"}
