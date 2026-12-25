@@ -442,6 +442,11 @@ changes the computation. Its int prototypes contradict the callees' matched void
 *(&lvalue) spelling (the natural form is 63). 0011A2D8 47 advances the list iterator before the body. 0049BE10 71 is
 the early cursor store again. 004A6538 44 adds pointer aliases.
 
+D498 (climb marathon 37, work/r593/marathon37.tsv): 004C7B38, 003C1430, 004A8CB8, 004A3308, 003FFD10, 0055D890,
+003B8530, 003B8EA0. No adoptable gain. 004C7B38 164 turns while (n--) into a do-while, which changes behaviour.
+004A8CB8 143/144 and 004A3308 87 move packet header stores. 003FFD10 92 adds a bare scope block. 003C1430 123-129 moves
+loads and stores. The rest add aliases, casts or prototype changes.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
