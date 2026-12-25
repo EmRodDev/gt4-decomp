@@ -326,6 +326,11 @@ D473 (upstream sync 6f268afdc, PRs #253-#265): upstream matched 00424F18, 004503
 removed. Upstream also updated 0036E4B8 (3/294) and 004AAAF0 (8/161), and those rows follow upstream. 00508488 is
 now in src/network/unit_00494578 as a match. 196 residuals remain.
 
+D474 (loop-invariant hoist/sink sweep, work/r569/loopinv-sweep.tsv): 004C7B38, 004C5EC0, 004A81A8, 0055D890,
+004A6788, 003C1430, 0038E7F8, 003814A0. No gain. Hoists or sinks were equal (004A81A8, which the compiler already
+hoists; 004A6788 du from iu0) or worse. 0038E7F8: retail stores self->n once and never reloads it, but every local-bound
+form is much worse (289-311). 003814A0, 003C1430 and 0055D890 have no loops.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
