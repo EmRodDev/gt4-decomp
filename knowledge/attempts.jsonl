@@ -30096,3 +30096,11 @@
 {"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D425 pointer-consistency sweep 2", "result": "1 variant (c-> pointer), 88; stays 88", "diff": null, "of": null}
 {"addr": "004a3498", "time": "2026-12-25", "who": "dev", "hypothesis": "D425 pointer-consistency sweep 2", "result": "2 variants, best 94; stays 94", "diff": null, "of": null}
 {"addr": "0036e4b8", "time": "2026-12-25", "who": "dev", "hypothesis": "D425 pointer-consistency sweep 2", "result": "14 variants (12 addr, 1 loadptr, 1 direct; 12 compiled), best 141; stays 141", "diff": null, "of": null}
+{"addr": "00498b28", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "7 variants (6 compiled), best 25; stays 25", "diff": null, "of": null}
+{"addr": "0049b850", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "2 variants, best 26; stays 26", "diff": null, "of": null}
+{"addr": "0049b540", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "2 variants, best 47; stays 47", "diff": null, "of": null}
+{"addr": "004a4de0", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "3 variants, best 13; stays 13", "diff": null, "of": null}
+{"addr": "004a4f48", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "5 variants, best 25; stays 25", "diff": null, "of": null}
+{"addr": "00579f38", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "0 candidates (byte cursors and a global table only); stays 47", "diff": null, "of": null}
+{"addr": "00579e00", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "0 candidates (byte cursors and a global table only); stays 50", "diff": null, "of": null}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D426 pointer-consistency sweep 3", "result": "19 variants (17 addr, 2 direct), best 107; stays 107", "diff": null, "of": null}
