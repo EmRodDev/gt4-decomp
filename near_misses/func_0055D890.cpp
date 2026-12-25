@@ -1,7 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 109 of 317 instructions differ. Not part of the build.
+/* NOT MATCHING: 107 of 317 instructions differ. Not part of the build.
  * D384: the pitch-update flag `int update = 0;` is declared just before the level block
  * (if (changed) ...) instead of after it; that placement alone takes the draft from 252 to 109.
+ * D400: the right level `r` is computed before the left level `l` (two side-effect-free locals
+ * whose order is free): 109 -> 107.
  * Seven mode entries follow 0055DE50 and 0055CE78; field semantics remain provisional. */
 /* Per-tick voice update (func_0055DF70 calls it for each voice under the sound lock).
  * For an enabled voice: tracks the key-on state of its SPU2 channel (counting ticks while the
@@ -173,8 +175,8 @@ extern "C" void func_0055D890(Voice *p)
             s32 v = p->currentVolume();
             s32 gainL = D_006C8AC0[pan][0];
             s32 gainR = D_006C8AC0[pan][1];
-            s32 l = v * gainL / 127 * p->scaleL >> 14;
             s32 r = v * gainR / 127 * p->scaleR >> 14;
+            s32 l = v * gainL / 127 * p->scaleL >> 14;
             p->levelL = clamp(l, -0x4000, 0x3FFF);
             p->levelR = clamp(r, -0x4000, 0x3FFF);
             if (p->bank->stereo == 0) {
