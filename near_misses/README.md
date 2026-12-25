@@ -632,6 +632,12 @@ one for 003C1430, 004522D8, 001024A8, 003E8790, 00403260, 004992F8, 004A0F68 or 
 profiles (nosched1 excluded), plus C++ mode for the C draft 004992F8. The gcc 2.9 profiles do not compile
 00403260.
 
+D526 (fresh rewrites round 4, work/r621/scratch-rewrites4.tsv): no gain.
+- 004BDF68 5: five spellings of the row+1 address all give 5; a shared slot index gives 68.
+- 004A3308 88: all 24 orders of the scissor divides and all 22 profiles give 88 or worse (retail uses div1).
+- 004A5418 79: final mask push forms; the value store drops the stack spill (rejected).
+- 004A6AF8, 004A6788, 00580CD8, 00519080 and 004C7B38: oracle review only.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
