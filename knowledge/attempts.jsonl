@@ -29951,3 +29951,11 @@
 {"addr": "00409b68", "time": "2026-12-25", "who": "dev", "hypothesis": "D407 commutative sweep 3 (pairs, families, chains, mirrored comparisons)", "result": "no improving variant; stays 246", "diff": null, "of": null}
 {"addr": "00516b40", "time": "2026-12-25", "who": "dev", "hypothesis": "D407 commutative sweep 3 (pairs, families, chains, mirrored comparisons)", "result": "no improving variant; stays 237", "diff": null, "of": null}
 {"addr": "004a9228", "time": "2026-12-25", "who": "dev", "hypothesis": "D407 commutative sweep 3 (pairs, families, chains, mirrored comparisons)", "result": "no improving variant; stays 99", "diff": null, "of": null}
+{"addr": "004a6538", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 54", "diff": null, "of": null}
+{"addr": "004a6af8", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 61", "diff": null, "of": null}
+{"addr": "00556f30", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; no sites: body is constant member stores only; stays 69", "diff": null, "of": null}
+{"addr": "00528ba8", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 157", "diff": null, "of": null}
+{"addr": "00519080", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; no sites: body is function-pointer/zero member stores only; stays 96", "diff": null, "of": null}
+{"addr": "0049be10", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 89", "diff": null, "of": null}
+{"addr": "004c4218", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 21", "diff": null, "of": null}
+{"addr": "004a3498", "time": "2026-12-25", "who": "dev", "hypothesis": "D408 commutative sweep 4", "result": "no improving variant; stays 94", "diff": null, "of": null}
