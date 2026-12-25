@@ -485,6 +485,14 @@ D505 (permuter pass, work/r600/permuter-pass.tsv): decomp-permuter ran 540 s eac
 (0052B6A0, 00548E20, 004B2CF8, 005654E0, 005786F0), 84k-291k iterations each, with no match. Its best outputs are worse at true
 length (005654E0 5, 005786F0 37). 0010D080 (structors), 00423DD8 and 00548A80 (references) are not C, so they were not run.
 
+D506 (permuter pass 2, work/r601/permuter-pass2.tsv): decomp-permuter ran 540 s each on 003E8790, 004992F8,
+004A0F68, 004A6538, 004A5418 and 0011A2D8, with no match. Four best outputs score below base at true length, and all
+four are rejected on screening:
+- 003E8790 8: u128 loses mode(TI), which is type-unfaithful, and edges is merged into kind (the D191 reuse form, 5 on its own).
+- 004992F8 6: l->items is read before the null test, plus a single-use alias and a constant temp (the temp alone gives 17).
+- 004A6538 24 and 0011A2D8 12: do { } while (0) blocks plus single-use aliases.
+004A0F68 and 004A5418 get worse. 0049BE10 (throw()) and 0055D890 (template) are not C, so they were not run.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
