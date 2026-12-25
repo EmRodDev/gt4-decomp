@@ -471,6 +471,12 @@ list-head load above the sorting call or advance the iterator early.
 003E8790 is 2 register decisions from the original, but two dependences in its loops block the original's order.
 Its natural for/while loop forms score 54-56. The goto-rotated loop is what keeps it at 11.
 
+D503 (certificate-driven rework, work/r598/cert-driven.tsv), no gain on any of the three:
+- 003E8790: its 11 rows are the e->flags lbu placement plus a kind/&pl $s1/$s4 swap. Every placement of the read is
+  11-18, and the swap is fixed by the retail store order.
+- 00403260: dt * *func_00386468(...) is 17.
+- 0011A2D8: six loop shapes all stay at 89. None keeps the fp->p60 reload in the latch the way retail does.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
