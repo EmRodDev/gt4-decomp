@@ -30590,3 +30590,11 @@
 {"addr": "004992f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D487 donor/twin scan round 2 (source-shape, same-unit donor idiom transfer)", "result": "D487 twin scan 2 (r582/twin-scan2.tsv): same-unit donor 00498F18 for-walk idiom as C++ 20 (nsa) / 25 (nogcse), no gain; stays 18"}
 {"addr": "004a0f68", "time": "2026-12-25", "who": "dev", "hypothesis": "D487 donor/twin scan round 2 (source-shape, same-unit donor idiom transfer)", "result": "D487 twin scan 2 (r582/twin-scan2.tsv): same-unit donor 004A21F0 protocol idioms: consistent p->chan access 114, if (prev) order 51, prev placement 50; no gain; stays 50"}
 {"addr": "004ab9c0", "time": "2026-12-25", "who": "dev", "hypothesis": "D487 donor/twin scan round 2 (source-shape, same-unit donor idiom transfer)", "result": "D487 twin scan 2: sibling RMW control form not applicable (retail reads chcr before the MMIO stores, as the draft); stays 15"}
+{"addr": "004ab930", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "no gain (macros worse, volatile-pointer form equal); stays 29"}
+{"addr": "004a30b0", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 95"}
+{"addr": "00409b68", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 219"}
+{"addr": "004a6af8", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 60"}
+{"addr": "004a81a8", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 599"}
+{"addr": "004c5ec0", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 275"}
+{"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 130"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D488 MMIO access-form sweep", "result": "not applicable; stays 172"}
