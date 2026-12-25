@@ -1,6 +1,9 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-/* NOT MATCHING: 273 of 556 instructions differ (local isolated check). Not part of the build.
- * Separate status, lookup result, length and cursor values; no redundant first-loose test. */
+/* NOT MATCHING: 213 of 558 instructions differ (true length, equal to retail). Not part of the build.
+ * Separate status, lookup result, length and cursor values. D535: the first-loose test is restored
+ * (retail tests the spilled first_loose before storing it, beql; without it the later scan would start
+ * at the latest loose entry instead of the first). Oracle: certified equal to the original up to register
+ * allocation; what is left is allocation (end/temporary tie at the pool check, ctx in $s5 vs $s4). */
 /* Builds the candidate list for a reading. Collects the entries func_004C80E0 and func_004C8438 find
  * for the text and for each node of func_004C0D00, then joins both lists. Without `src` the first
  * non-empty list goes to *out as it is. With `src` a copy of it is put in front, and entries that
@@ -282,7 +285,8 @@ int func_004C5EC0(Ctx *ctx, u16 *text, int *values, Entry **out, Entry *src)
                     }
                 }
                 if (!stored) {
-                    first_loose = cur;
+                    if (!first_loose)
+                        first_loose = cur;
                 } else {
                     u16 *dest = pool[i].cur;
                     const u16 *src_text = entry_text;
