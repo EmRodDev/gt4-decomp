@@ -214,6 +214,13 @@ never-read local buffers (vendor[9], product[17]) gives a 177-instruction full m
 ee-gcc2.96-no-strict-aliasing, no asm; work/r542/cand_001CB3A0_MATCH.cpp, full build with both hashes
 identical). It is blocked only by the dead-store rule: the two memcpy + NUL copies are never read.
 The file here keeps the 127/165 (139 of 177) clean text.
+
+D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
+were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
+near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
+asm 58, VU0/COP2/MMI bodies needing 4 or more asm statements 49, do-while/SET packet macros 9, volatile
+shared state or asm volatile 7, FPU accumulator ops 7, fragments 3, $gp SDK shims 3, non-C float-constant
+group 2, syscall stub tables 2, not code 1 (00616F24, a data table). No row became newly admissible.
 D238 (correction): the D237 blind 20 for 004AA168 moved alpha = color & 0xFF000000 after the
 spr->scaled store that reads alpha (a read of an uninitialised variable, UB), not just after the ppacb.
 It is not valid (work/r334/REJECTED_UB_004AA168_20.c). With the mask computed after the ppacb and before
