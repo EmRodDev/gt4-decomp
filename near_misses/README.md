@@ -413,6 +413,11 @@ func_0051B8A8 call, gives a memory-op sequence identical to retail but 237 instr
 work/r586/v/00516B40_direct_recafter.c and not adopted. 0045DBB8's typed Seg view of its I()/F() offsets ties at 138.
 The other drafts have no global accesses.
 
+D492 (climb marathon 34, work/r587/marathon34.tsv): 003B8530, 004A3308, 003FFD10, 00519080, 00580CD8, 003B8EA0,
+004A5688, 0055D890. No adoptable gain. 00580CD8 50 uses constant temps, moves a store, rewrites a delay loop and drops a
+memory op. 00519080 92 only permutes table stores. 003FFD10 90 moves a call. The rest add aliases, casts, prototype
+changes or the early levelDirty store.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
