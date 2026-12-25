@@ -706,6 +706,11 @@ D535 (full fresh rewrites round 9, work/r630/scratch-rewrites9.tsv):
 - 0038E7F8 stays 234: retail-shaped branch/copy/index forms grow the code (510-536 instructions).
 - 003E8790 11 and 00403260 16: oracle order/register remainders only.
 
+D536 (stacking sweeps pass 6 and marathon 51, work/r631/stacking-sweeps6.tsv and marathon51.tsv): no gain.
+- 004C5EC0 213: allsites/climb 177 drops the prev = 0 reset before the second walk (semantic change).
+- 003814A0 370: best hits reorder calls/stores or drop a reload.
+- 00516B40 79 and 003C1430 36: the known kc / ax-inline forms again.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
