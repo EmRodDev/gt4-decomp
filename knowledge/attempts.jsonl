@@ -30571,3 +30571,11 @@
 {"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D484 bit-manipulation regrouping / extraction sweep", "result": "not applicable; stays 130"}
 {"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D484 bit-manipulation regrouping / extraction sweep", "result": "not applicable; stays 234"}
 {"addr": "0045dbb8", "time": "2026-12-25", "who": "dev", "hypothesis": "D484 bit-manipulation regrouping / extraction sweep", "result": "not applicable; stays 138"}
+{"addr": "0045dbb8", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "no gain (equal); stays 138"}
+{"addr": "003814a0", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 371"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 172"}
+{"addr": "004a81a8", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 599"}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 107"}
+{"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 130"}
+{"addr": "003c1430", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 132"}
+{"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D485 aggregate initializer / member-init form sweep", "result": "not applicable; stays 234"}
