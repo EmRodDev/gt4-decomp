@@ -373,6 +373,11 @@ D483 (De Morgan / compound-condition sweep, work/r578/logic-sweep.tsv): the 6 co
 0038E7F8, 004C7B38 and 0055D890, rewritten by De Morgan with the same comparisons and operand order, plus the all-sites
 zero-test spelling. Every variant ties its base. 003814A0, 004A6788 and 004A5688 have no compound conditions.
 
+D484 (bit regrouping sweep, work/r579/bit-sweep.tsv): exact rewrites on unsigned or non-negative operands in 004A3308,
+004A81A8, 004C7B38 and 003814A0 (mask-first or shift-first extraction, page masks as shifts, ~ mask spelling, inlined
+helper). All equal or worse: 004A3308 97-98, 004A81A8 599-604, 004C7B38 176. 0055D890, 004A6788 and 0038E7F8 only shift
+signed values, and 0045DBB8 has no bit expressions.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
