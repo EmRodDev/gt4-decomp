@@ -477,6 +477,10 @@ D503 (certificate-driven rework, work/r598/cert-driven.tsv), no gain on any of t
 - 00403260: dt * *func_00386468(...) is 17.
 - 0011A2D8: six loop shapes all stay at 89. None keeps the fp->p60 reload in the latch the way retail does.
 
+D504 (climb marathon 39, work/r599/marathon39.tsv): 0010D080, 0052B6A0, 00548E20, 00423DD8, 005654E0, 004B2CF8,
+00548A80, 005786F0. No arm gets below its start in three seeded runs; all are equal or worse. 0052B6A0 and 00548A80
+remain certified by allocation at distance 1.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
