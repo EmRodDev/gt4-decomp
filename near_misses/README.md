@@ -511,6 +511,13 @@ Climb marathon 40 (work/r603/marathon40.tsv) found no adoptable arm. The improvi
 (003E8790 9), a contrived *(&...) (004A0F68 49), a header-store rotation with aliases (004A6538 44), n++ before
 its use (0011A2D8 40) or a first-guard wrap (0049BE10 71).
 
+D509 (oracle aim round 5, work/r604/oracle-aim5.tsv) on 003C1430, 004522D8, 001024A8, 00548E20, 0052B6A0, 00423DD8,
+005786F0 and 00548A80: no aimed, mined or blind variant and no targeted hand rewrite goes below its start.
+- 004522D8 is certified at 6 decisions. Moving the wheel reference or the screen local, or passing it to the helpers by
+  reference, stays at 16 or gets worse; a pointer gives 29.
+- 003C1430: the original has one more mul.s in the rebound else branch, which this source does not compute; in-branch
+  rebound forms change memory ops (61-72).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
