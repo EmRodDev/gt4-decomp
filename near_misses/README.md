@@ -295,6 +295,11 @@ gave no gain (004A3308, 004A6788, 004A81A8 equal; 004C5EC0, 004C7B38, 0055D890 w
 back: 0038E7F8 306 -> 235 of 512 (work/r563/clean_0038E7F8_235.cpp, pending ruling) with the copyf/scalef helpers
 written as plain element assignments at all uses. Retail reads these rows with direct field offsets, not
 per-copy base pointers. set4 stays a helper.
+D468 RULING: 0038E7F8 235/512 ACCEPTED (work/r563/clean_0038E7F8_235.cpp).
+
+D469 (inline-helper sweep 2, work/r564/helper-sweep2.tsv): 003814A0, 0045DBB8, 004AB930, 00579F38, 0053D7F8,
+004A30B0, 00409B68, 00516B40. No gain. New helpers and inline-backs were equal (003814A0 call wrappers, 004A30B0
+put2, 0053D7F8 finish/swap16) or worse (0045DBB8 project, 00579F38 unions, 00409B68 Vector4::set 270/326).
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
