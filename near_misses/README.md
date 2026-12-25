@@ -335,6 +335,10 @@ D475 (common-subexpression local sweep, work/r570/cse-local-sweep.tsv): no gain.
 (004C7B38 flags, 0038E7F8 Dst *d) or worse (0055D890 clamp/speed/target, 004C5EC0 pool tail). The other repeats sit across
 stores or calls, or are a rejected steering form (003C1430 vx/vy/vz).
 
+D476 (struct-copy sweep, work/r571/structcopy-sweep.tsv): no gain. Only 0038E7F8 has complete aggregate
+copies. V4 struct copies score 283 because retail copies each element with lwc1/swc1. A member-by-member Entry swap
+scores 332 because retail copies the struct with ldl/sdl. Both of the current forms follow retail.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
