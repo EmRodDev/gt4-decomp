@@ -1,13 +1,8 @@
-/* NOT MATCHING: 5 of 100 instructions differ. Not part of the build.
- * D467 (ruling): D_0064A2E0 = arg2 is stored before D_0064A2FC = func_005087D0, the exact statement order of
- * the matched twin func_00508618 (D_0064A2E4 = arg2; D_0064A2FC = ...): twin evidence, not search; retail
- * memory-op order unchanged; the remaining 5 differences are lui base-register allocation only.
- * D466 (ruling): the message fields are stored h32, w34, then h30 last, the exact order of the matched
- * same-unit twin func_00508618 (src/network/unit_00494578). This is matched-sibling precedent, not a
- * searched store order: the stores go to independent fields of the local message struct, whose retail
- * stack-store order is scheduler freedom. The remaining 6 differences are lui base-register allocation
- * only (6 of 100 at the time). (D372 had used offset order h30, h32, w34: 14 of 100.) */
-/* NOT MATCHING: 6 of 100 instructions differ (reported by contributor). Not part of the build. */
+/* Store order follows the matched same-unit twin func_00508618 (D466/D467/D473 rulings): the
+ * message fields are stored h32, w34, then h30; arg2 is recorded before the func_005087D0 callback;
+ * and cfg.h2 is recorded last, after the constant state stores and directly before the cfg.b0
+ * test, the same shape as the twin's D_0064A258 = cfg.h2. Retail's memory-op order is the same
+ * either way (these are independent globals and local fields). */
 /* Starts a network request: returns -5, -6 or -10 if the library is not ready, records the callback and
    the caller's settings in the library state, builds the 0x28-byte message (arguments, the global
    20-byte block and the size as count * unit) and sends it with func_0050B460. Returns 0 on success
@@ -63,8 +58,8 @@ extern "C" int func_00508488(int arg0, Cfg cfg, Callback arg2, Net *arg3) {
     }
     D_0064A2E0 = arg2;
     D_0064A2FC = func_005087D0;
-    D_0064A22C = cfg.h2;
     D_0064A244 = 1;
+    D_0064A22C = cfg.h2;
     if (cfg.b0 != 0) D_0064A234 = 1;
     m.w0 = arg3;
     m.blob = D_0064A200;

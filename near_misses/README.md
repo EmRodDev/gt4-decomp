@@ -318,6 +318,13 @@ that puts the branches in retail's layout (mismatched memory ops 50 -> 19), pend
 MATCH by placing D_0064A22C = cfg.h2 directly before the cfg.b0 test. That has only analogous twin support (func_00508618
 has no D_0064A244 = 1 statement), so it is held for a ruling and not merged. Every other arm was rejected (store/call
 moves, aliases, prototype changes, do-while).
+D472 RULINGS: 00508488 MATCH ACCEPTED (matched-twin shape: cfg.h2 stored last, directly before the cfg.b0 test)
+and 0038E7F8 234/512 ACCEPTED.
+
+D473 (upstream sync 6f268afdc, PRs #253-#265): upstream matched 00424F18, 00450310, 004A3498, 004A7FA8, 004A6290,
+0049B540, 0049B850, 004C4218, 003905B0, 00498B28, 004A4F48 and 004A4DE0, so their near-miss files and rows are
+removed. Upstream also updated 0036E4B8 (3/294) and 004AAAF0 (8/161), and those rows follow upstream. 00508488 is
+now in src/network/unit_00494578 as a match. 196 residuals remain.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
@@ -356,16 +363,10 @@ rotating $s3-$s7.
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
-| [00450310](func_00450310.cpp) | 21 | 97 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 29 (17 volatile form; 13 with do-while) | 54 | ee-gcc2.96-nsa-nosib-as2004 |
 | [001C9468](func_001C9468.cpp) | 2 | 82 | ee-gcc2.96-no-strict-aliasing |
 
-| [003905B0](func_003905B0.cpp) | 3 | 44 | ee-gcc2.96-nsa-nosib-as2004 |
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
-| [004A4DE0](func_004A4DE0.cpp) | 13 | 89 | ee-gcc2.96-no-strict-aliasing |
-| [004A4F48](func_004A4F48.cpp) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
-| [00498B28](func_00498B28.c) | 25 | 93 | ee-gcc2.96-no-strict-aliasing |
-| [004A7FA8](func_004A7FA8.cpp) | 74 | 128 | ee-gcc2.96-no-strict-aliasing |
 | [00580CD8](func_00580CD8.c) | 156 (4 as written) | 186 | ee-gcc2.9-991111 |
 | [00216988](func_00216988.cpp) | 12 | 303 | ee-gcc2.96-no-strict-aliasing |
 | [004B2CF8](func_004B2CF8.cpp) | 5 | 14 | default |
@@ -386,7 +387,6 @@ rotating $s3-$s7.
 | [00217058](func_00217058.cpp) | 2 | 471 | ee-gcc2.96-no-strict-aliasing |
 | [0041E678](func_0041E678.cpp) | 59 (41 aligned) | 601 | ee-gcc2.96-no-strict-aliasing |
 | [003814A0](func_003814A0.cpp) | 377 (13 as written) | 458 | ee-gcc2.96-nsa-nogcse |
-| [004A6290](func_004A6290.cpp) | 102 clean (12 with do-while) | 130 | ee-gcc2.96-no-strict-aliasing |
 | [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [00548A80](func_00548A80.cpp) | 5 | 167 | ee-gcc2.96-no-strict-aliasing |
 | [005B2808](func_005B2808.c) | 9 (2 mixed/non-sequential as written) | 40 | ee-gcc2.9-991111 |
@@ -396,11 +396,8 @@ rotating $s3-$s7.
 | [003FFD10](func_003FFD10.cpp) | 93 | 445 | ee-gcc2.96-no-strict-aliasing |
 | [004A81A8](func_004A81A8.cpp) | 602 (strict sequential, D317) | 585 | ee-gcc2.96-no-strict-aliasing |
 | [00423DD8](func_00423DD8.cpp) | 2 | 34 | default |
-| [0049B850](func_0049B850.cpp) | 26 (8 with do-while) | 215 | ee-gcc2.96-no-strict-aliasing |
-| [0049B540](func_0049B540.cpp) | 47 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [004BDF68](func_004BDF68.c) | 5 (3 with the ENT address-cast mixed access, upstream #182) | 275 | ee-gcc2.96-no-strict-aliasing |
 | [0052B6A0](func_0052B6A0.c) | 2 | 267 | default |
-| [00508488](func_00508488.cpp) | 14 (6 as written: h30 stored after h32/w34, non-sequential) | 100 | default |
 | [00548E20](func_00548E20.c) | 2 (12 as the no-return-value UB form) | 97 | ee-gcc2.96-no-strict-aliasing |
 | [00560778](func_00560778.cpp) | 5 | 195 | ee-gcc2.96-no-strict-aliasing |
 | [005654E0](func_005654E0.cpp) | 3 | 110 | ee-gcc2.96-no-strict-aliasing |
@@ -411,13 +408,11 @@ rotating $s3-$s7.
 | [0049CC48](func_0049CC48.cpp) | 7 | 100 | ee-gcc2.96-no-strict-aliasing |
 | [00471170](func_00471170.cpp) | 6 | 247 | ee-gcc2.96-no-strict-aliasing |
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
-| [004AAAF0](func_004AAAF0.cpp) | 13 | 161 | ee-gcc2.96-no-strict-aliasing |
+| [004AAAF0](func_004AAAF0.cpp) | 8 | 161 | ee-gcc2.96-no-strict-aliasing |
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
-| [004C4218](func_004C4218.c) | 21 | 270 | ee-gcc2.96-no-strict-aliasing |
 
-| [00424F18](func_00424F18.cpp) | 77 | 151 | ee-gcc2.96-no-strict-aliasing |
 | [0055D890](func_0055D890.cpp) | 107 | 317 | ee-gcc2.96-no-strict-aliasing |
-| [0036E4B8](func_0036E4B8.cpp) | 131 | 284 | ee-gcc2.96-no-strict-aliasing |
+| [0036E4B8](func_0036E4B8.cpp) | 3 | 294 | ee-gcc2.96-no-strict-aliasing |
 | [004C5EC0](func_004C5EC0.c) | 273 | 556 | ee-gcc2.96-no-strict-aliasing |
