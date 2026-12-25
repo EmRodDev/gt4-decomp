@@ -403,6 +403,10 @@ D489 (climb marathon 33, work/r584/marathon33.tsv): 0045DBB8, 004A6AF8, 004A3308
 artifact). 0049BE10 71 and 0055D890 104 repeat the rejected early cursor and levelDirty stores. The rest add aliases,
 casts or prototype changes.
 
+D490 (branch factoring sweep, work/r585/branch-factor-sweep.tsv): only 0045DBB8 has arms with an identical shared
+tail (pos += d; func_0045C7E8). Factoring it after the join with a named bool scores 198 (worse; retail duplicates
+the tail). 0055D890's shared levelDirty store sits mid-arm in retail. The other drafts' arms share nothing.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
