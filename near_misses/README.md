@@ -311,6 +311,13 @@ D471 (inline-helper sweep 4, work/r566/helper-sweep4.tsv): 004A5418, 0011A2D8, 0
 Quads through a materialised base (the inlined-helper signature), so it is rejected and stays 94. The macro-free
 004A5418 form (direct putq calls instead of PUSHQ) ties at 79 with an identical memory sequence and is held for a
 ruling. Other variants were equal or worse.
+D471 RULING: keep the PUSHQ form for 004A5418 (79); the plain variant is noted in the tracker only.
+
+D472 (climb marathon 28, work/r567/marathon28.tsv): 0038E7F8 235 -> 234/512 through an equivalent if/else inversion
+that puts the branches in retail's layout (mismatched memory ops 50 -> 19), pending review. 00508488 reaches a strict
+MATCH by placing D_0064A22C = cfg.h2 directly before the cfg.b0 test. That has only analogous twin support (func_00508618
+has no D_0064A244 = 1 statement), so it is held for a ruling and not merged. Every other arm was rejected (store/call
+moves, aliases, prototype changes, do-while).
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
