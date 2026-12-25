@@ -436,6 +436,12 @@ D496 (return-temp / final-local sweep, work/r591/ret-temp-sweep.tsv): there are 
 single-use locals into the final stores is worse: 004A3308 ofx/ofy 95, 004A6538 prim/rgba 55-58 and 0055D890 word 113.
 All of these move loads past stores. 0055D890 volume-chain variants are 107 or 251, and helper return expansions are equal.
 
+D497 (climb marathon 36, work/r592/marathon36.tsv): 003E8790, 00403260, 004992F8, 004A0F68, 004A6538, 004A5418,
+0011A2D8, 0049BE10. No adoptable gain. 003E8790 10 comes only from moving VU_MADDAZ after the result is read, which
+changes the computation. Its int prototypes contradict the callees' matched void definitions. 004A0F68 49 needs a
+*(&lvalue) spelling (the natural form is 63). 0011A2D8 47 advances the list iterator before the body. 0049BE10 71 is
+the early cursor store again. 004A6538 44 adds pointer aliases.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
