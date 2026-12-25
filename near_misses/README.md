@@ -676,6 +676,14 @@ D531 (stacking sweeps pass 5, work/r626/stacking-sweeps5.tsv): no adoptable gain
 - 004A5688 (new 161 text), 004A5418, 004BDF68 and 0049CC48: 0 improving.
 - 004A6AF8 and 004C7B38: texts unchanged since the D480 pass 2.
 
+D532 (full fresh rewrites round 7, work/r627/scratch-rewrites7.tsv):
+- 00516B40 235 -> 93 (clean; work/r627/clean_00516B40_93.c), memory order equal to retail. The fresh draft
+  reaches the manager state directly as D_00854038.sub, uses one argument guard, computes rec after the
+  range lookup, and loops on r->len with an inner if (slot < 0x1000) block.
+- 003B8530 stays 140: VU helpers add memory ops; visibility forms tie.
+- 003E8790 stays 11: for loops give 244.
+- 00403260 stays 16: flag-block forms tie.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
