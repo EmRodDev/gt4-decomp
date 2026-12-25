@@ -585,6 +585,16 @@ D519 (climb marathon 47, work/r614/marathon47.tsv): no adoptable arm.
 - 0049BE10 71: the first-guard wrap plus an early cursor store.
 - 00403260, 004992F8 and 004A5418 stay at their start.
 
+D520 (climb marathon 48, rotated set, work/r615/marathon48.tsv): no adoptable arm. Every gain is a rejected lever:
+- 004C5EC0 223: an added memory op.
+- 0038E7F8 232: more out-of-order memory ops.
+- 00409B68 190: two added memory ops plus aliases.
+- 003814A0 322: dropped memory ops.
+- 0045DBB8 119: a signature change plus call/store reorders.
+- 00516B40 163: swapped call arguments plus a signature change.
+- 004AB930 15: tag/VIF1_STAT store reorder.
+- 00579F38 31: a value-unfaithful loop test plus a load across a store.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
