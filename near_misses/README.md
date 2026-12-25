@@ -245,6 +245,11 @@ memory order unchanged). Held, not adopted: 004A8CB8 152/176 only with scale com
 body, although retail computes it once before the loop (the use-site placement gives 173). All other
 candidates rejected (signature changes, packet store/call reorders, unguarded do-while, D420 pair split, aliases).
 
+D460 (ruling): the 004A8CB8 152 loop-top scale placement is rejected (retail computes scale once before
+the loop); it stays 153/176. Climb marathon 24 (work/r555/marathon24.tsv), 3 fresh-seed runs over the 8
+current clean texts: no adoptable improvement; every lower candidate changed a signature or prototype,
+reordered stores or calls, used an unguarded do-while, split the D420 pair or used an inconsistent form.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
