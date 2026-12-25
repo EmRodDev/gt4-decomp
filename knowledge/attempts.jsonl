@@ -30342,4 +30342,3 @@
 {"addr": "003b8530", "time": "2026-12-25", "who": "dev", "hypothesis": "D455 blocked-residual audit", "result": "status corrected: tracker class vector-mmi -> blocker other: on config/asm_vu0.txt: VU0/COP2/MMI statements exempt from MAX_ASM; codegen near miss (clean C recorded)"}
 {"addr": "003e8790", "time": "2026-12-25", "who": "dev", "hypothesis": "D455 blocked-residual audit", "result": "status corrected: tracker class vector-mmi -> blocker other: on config/asm_vu0.txt: VU0/COP2/MMI statements exempt from MAX_ASM; codegen near miss (clean C recorded)"}
 {"addr": "00616f24", "time": "2026-12-25", "who": "dev", "hypothesis": "D455 blocked-residual audit", "result": "not code: 2800-byte data table in .text; added to the tracker (was the only residual without a row)"}
-
