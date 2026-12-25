@@ -627,6 +627,11 @@ D524 (fresh rewrites round 3, work/r619/scratch-rewrites3.tsv): no gain.
 - 004C5EC0 275: the tail loop forms give 281.
 - 0045DBB8, 00516B40, 0038E7F8, 00409B68 and 003814A0: oracle review only (241-512 instructions, structural).
 
+D525 (profile/mode sweep round 2, work/r620/profile-sweep2.tsv): no profile or language mode beats the current
+one for 003C1430, 004522D8, 001024A8, 003E8790, 00403260, 004992F8, 004A0F68 or 004A6538. The sweep covered 22
+profiles (nosched1 excluded), plus C++ mode for the C draft 004992F8. The gcc 2.9 profiles do not compile
+00403260.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
