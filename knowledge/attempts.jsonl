@@ -30387,3 +30387,11 @@
 {"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D461 strength-reduction / arithmetic-identity sweep", "result": "6 sites, best 127; >> 9 -> / 512 on (ix1 - 1) gives 127/219, but ix1 is a signed int (from (int)(x1 + 0.5f)) so / 512 is not exact for negatives, and the variant emits a slti sign fixup that retail lacks (retail: plain sra 9 at 004A6920/004A6924): alignment luck from a non-equivalent form, REJECTED. * 16 <-> << 4 on offX/offY 130; stays 130"}
 {"addr": "003c1430", "time": "2026-12-25", "who": "dev", "hypothesis": "D461 strength-reduction / arithmetic-identity sweep", "result": "2 sites, best 132; no improving site; stays 132"}
 {"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D461 strength-reduction / arithmetic-identity sweep", "result": "14 sites, best 88; no improving site; stays 88"}
+{"addr": "003814a0", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "5 variants, best 371; no improving variant; stays 371"}
+{"addr": "004ab6d8", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "8 variants, best 114; no improving variant; stays 114"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "4 variants, best 172; no improving variant; stays 172"}
+{"addr": "00580cd8", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "6 variants, best 156; no improving variant; stays 156"}
+{"addr": "004c5ec0", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "1 variants, best 275; no improving variant; stays 275"}
+{"addr": "004a81a8", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "0 variants, best None; no applicable construct; stays 599"}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "0 variants, best None; no applicable construct; stays 107"}
+{"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D462 switch / if-else-chain form sweep", "result": "0 variants, best None; no applicable construct; stays 130"}
