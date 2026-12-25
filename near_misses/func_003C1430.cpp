@@ -1,5 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 38 of 189 instructions differ. Not part of the build.
+ * D508 (fork review): adopted as the fork clean text (was 132, D420 r515). It is natural and faithful:
+ * no do-while/volatile/alias/constant temp, with memory ops 55/55. Its 4 differing blocks are scheduler choices: the
+ * life store ahead of the px store, as the source has it, and friction loaded before bounce.
+ * Five consistent placements of the ax/ay/az triple stay at 38. The climb's 25 and 27 need asymmetric forms
+ * (ay alone moved, az alone inlined; a one-off nz * pz and a single-use r2), which are rejected.
  * SparkParticle::Update: ages the particle, applies drag, gravity and random wind to its velocity, moves it,
  * and bounces it off its plane with friction. Returns 0 once its life runs out, otherwise 1. */
 struct ParticleParam {

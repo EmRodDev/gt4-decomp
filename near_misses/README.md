@@ -539,8 +539,8 @@ rotating $s3-$s7.
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
-| [004522D8](func_004522D8.cpp) | 29 (fork strict; this upstream text is 13 with do-while VU macros; 17 volatile form, D198) | 54 | ee-gcc2.96-nsa-as2004 |
-| [003C1430](func_003C1430.cpp) | 132 (fork strict, D420: work/r515/clean_003C1430_132.cpp; this upstream text is 38, not yet reviewed under fork policy) | 189 | ee-gcc2.96-no-strict-aliasing |
+| [004522D8](func_004522D8.cpp) | 16 (D508: upstream text with static inline helpers; 13 with do-while macros, rejected) | 54 | ee-gcc2.96-nsa-as2004 |
+| [003C1430](func_003C1430.cpp) | 38 (D508: upstream text adopted, policy-clean; was 132) | 189 | ee-gcc2.96-no-strict-aliasing |
 | [001024A8](func_001024A8.cpp) | 20 (fork strict, D268: work/r364/cand_001024A8_20.cpp; this upstream text is 24) | 80 | ee-gcc2.96-no-strict-aliasing |
 
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
@@ -577,7 +577,7 @@ rotating $s3-$s7.
 | [00403260](func_00403260.cpp) | 16 | 606 | ee-gcc2.96-no-strict-aliasing |
 | [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |
 
-| [001CB3A0](func_001CB3A0.cpp) | 0 (two strings never read; not accepted, D448 owner policy question) | 177 | ee-gcc2.96-no-strict-aliasing |
+| [001CB3A0](func_001CB3A0.cpp) | 139 (fork strict, D389; this upstream text is 177-identical with two never-read strings, not accepted, D448 owner question) | 177 | ee-gcc2.96-no-strict-aliasing |
 | [0049CC48](func_0049CC48.cpp) | 7 | 100 | ee-gcc2.96-no-strict-aliasing |
 | [003D03E0](func_003D03E0.cpp) | 6 | 483 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 8 | 161 | ee-gcc2.96-no-strict-aliasing |

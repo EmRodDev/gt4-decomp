@@ -1,10 +1,9 @@
 /* compiler: ee-gcc2.96-nsa-as2004 */
-/* NOT MATCHING: 13 of 54 instructions differ. Not part of the build. */
-/* Fork policy note (D87/D198, D507 sync): this upstream text reaches 13 through the do { } while (0)
- * VU_SET_VEC3 / VU_READ_VEC3 statement macros, a steering form the fork rules reject. The fork's strict
- * count for this function stays 29 of 54: its earlier volatile union VuOut form (17) was ruled non-MMIO
- * pinning in D198, and its clean form without that volatile is 29 under every allowed profile
- * (work/r293/clean_004522D8_nv.cpp). */
+/* NOT MATCHING: 16 of 54 instructions differ. Not part of the build. */
+/* D508 (fork clean text): upstream's D507 text with its two do { } while (0) statement macros
+ * (VU_SET_VEC3 / VU_READ_VEC3, 13 of 54, a rejected steering form) written as the static inline
+ * helpers vu_set_vf1 / vu_read_vf1. Memory ops are identical to retail (10/10, no differing block).
+ * No volatile local: the earlier fork forms were 29 clean, and 17 with the D198-rejected volatile union. */
 /* Projects a wheel's point to the screen, records its new screen position and returns
  * exp(-20 * distance moved since the last call); func_00451AB0 multiplies the wheel's weight by it. */
 typedef float f32;
@@ -34,10 +33,10 @@ struct Owner {
 };
 
 /* $vfN.xyz = *(p). */
-#define VU_SET_VEC3(n, p) do { u128 _v; __asm__ volatile("vnop"); __asm__("pcpyld %0, %1, %2" : "=r"(_v) : "r"(((const PackedVec3 *)(p))->z), "r"(((const PackedVec3 *)(p))->xy)); __asm__ volatile("qmtc2.ni %0, $vf" #n : : "r"(_v)); } while (0)
 /* *(p) = $vfN.xyz, stored as an unaligned doubleword and word. */
-#define VU_READ_VEC3(n, p) do { u64 _lo; u32 _hi; __asm__ volatile("qmfc2.ni %0, $vf" #n : "=r"(_lo)); __asm__("pcpyud %0, %1, %1" : "=r"(_hi) : "r"(_lo)); __asm__ volatile("usd %1, %0" : "=m"(*(u64 *)&(p)->x) : "r"(_lo)); __asm__ volatile("usw %1, %0" : "=m"(*(u32 *)&(p)->z) : "r"(_hi)); } while (0)
 
+static inline void vu_set_vf1(const Vec3 *p) { u128 v; __asm__ volatile("vnop"); __asm__("pcpyld %0, %1, %2" : "=r"(v) : "r"(((const PackedVec3 *)p)->z), "r"(((const PackedVec3 *)p)->xy)); __asm__ volatile("qmtc2.ni %0, $vf1" : : "r"(v)); }
+static inline void vu_read_vf1(Vec3 *p) { u64 lo; u32 hi; __asm__ volatile("qmfc2.ni %0, $vf1" : "=r"(lo)); __asm__("pcpyud %0, %1, %1" : "=r"(hi) : "r"(lo)); __asm__ volatile("usd %1, %0" : "=m"(*(u64 *)&p->x) : "r"(lo)); __asm__ volatile("usw %1, %0" : "=m"(*(u32 *)&p->z) : "r"(hi)); }
 static inline f32 sqrt_s(f32 x) { f32 r; __asm__("sqrt.s %0, %1" : "=f"(r) : "f"(x)); return r; }
 
 extern "C" void func_0049E3E0(void);
@@ -48,7 +47,7 @@ extern "C" f32 func_004522D8(Owner *self, const Vec3 *point, int index) {
     Wheel &wheel = self->wheels[index];
 
     func_0049E3E0();
-    VU_SET_VEC3(1, point);
+    vu_set_vf1(point);
     __asm__ volatile("vmulax.xyzw ACC, $vf24, $vf1x");
     __asm__ volatile("vmadday.xyzw ACC, $vf25, $vf1y");
     __asm__ volatile("vmaddaz.xyzw ACC, $vf26, $vf1z");
@@ -57,7 +56,7 @@ extern "C" f32 func_004522D8(Owner *self, const Vec3 *point, int index) {
     __asm__ volatile("vmini.xyzw $vf1, $vf1, $vf22");
     __asm__ volatile("vwaitq");
     __asm__ volatile("vmulq.xyzw $vf1, $vf1, Q");
-    VU_READ_VEC3(1, &screen);
+    vu_read_vf1(&screen);
 
     f32 dx = screen.x - wheel.screenX;
     f32 dy = screen.y - wheel.screenY;
