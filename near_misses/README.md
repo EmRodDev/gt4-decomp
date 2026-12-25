@@ -595,6 +595,15 @@ D520 (climb marathon 48, rotated set, work/r615/marathon48.tsv): no adoptable ar
 - 004AB930 15: tag/VIF1_STAT store reorder.
 - 00579F38 31: a value-unfaithful loop test plus a load across a store.
 
+D521 (climb marathon 49, rotated set, work/r616/marathon49.tsv): no adoptable arm.
+- 003C1430 25/27: ax-alone, or an operand swap plus a moved call.
+- 001024A8 19: aliases that reorder the out stores.
+- 004AA168 16: the split mask.
+- 004A3308 84: an alias plus type changes.
+- 003B8530 127: two added memory ops.
+- 003B8EA0 156: a signature change plus the call swap.
+- 004522D8 and 004AB9C0 stay at their start.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
