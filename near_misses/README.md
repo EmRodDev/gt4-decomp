@@ -524,6 +524,14 @@ D510 (climb marathon 41, work/r605/marathon41.tsv): no adoptable arm.
 - 001024A8: 19 needs single-use aliases and reorders the out[] stores against retail.
 - The other six stay at their start.
 
+D511 (permuter pass 3, work/r606/permuter-pass3.tsv): 540 s each, with no match. Four best outputs score below base,
+and all four are rejected:
+- 00119F28 4: a constant temp new_var = 2 for both func_00430A58 calls.
+- 003E8790 8: u128 without mode(TI), plus a dead store kind = edges = ....
+- 004A6538 43: a constant temp, a do-while, an alias and mixed access.
+- 0011A2D8 12: a do-while plus aliases.
+001024A8, 00549258, 004992F8 and 004A0F68 get no gain.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
