@@ -604,6 +604,14 @@ D521 (climb marathon 49, rotated set, work/r616/marathon49.tsv): no adoptable ar
 - 003B8EA0 156: a signature change plus the call swap.
 - 004522D8 and 004AB9C0 stay at their start.
 
+D522 (fresh rewrites guided by the retail asm, work/r617/scratch-rewrites.tsv): one gain.
+- 003C1430 38 -> 36: the friction product is written t->friction * (e + e) * vn. Memory ops stay 55/55 and the
+  out-of-order blocks drop from 4 to 2.
+- 004992F8: no natural loop gives retail's separate byte-offset counter.
+- 004A0F68: a single-view draft is far worse.
+- 004A6538: the int view is equal; the float view is type-unfaithful.
+- 004522D8, 003E8790, 00403260 and 001024A8: no fresh form beats the current text.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
@@ -642,7 +650,7 @@ rotating $s3-$s7.
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 16 (D508: upstream text with static inline helpers; 13 with do-while macros, rejected) | 54 | ee-gcc2.96-nsa-as2004 |
-| [003C1430](func_003C1430.cpp) | 38 (D508: upstream text adopted, policy-clean; was 132) | 189 | ee-gcc2.96-no-strict-aliasing |
+| [003C1430](func_003C1430.cpp) | 36 (D522: friction product order; D508 upstream text 38, was 132) | 189 | ee-gcc2.96-no-strict-aliasing |
 | [001024A8](func_001024A8.cpp) | 20 (fork strict, D268: work/r364/cand_001024A8_20.cpp; this upstream text is 24) | 80 | ee-gcc2.96-no-strict-aliasing |
 
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
