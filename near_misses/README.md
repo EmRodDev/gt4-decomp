@@ -577,6 +577,14 @@ D518 (climb marathon 46, work/r613/marathon46.tsv): no adoptable arm.
 - 003B8EA0 163: a swapped allocation-call order.
 - 004AB9C0, 001CD5F8, 004AAAF0 and 004A5418 stay at their start.
 
+D519 (climb marathon 47, work/r614/marathon47.tsv): no adoptable arm.
+- 003E8790 9: a signature change, an alias and an asm move.
+- 004A0F68 49: the *(&...) spelling.
+- 004A6538 44: aliases plus a signature change.
+- 0011A2D8 47: the loop-top advance or an early n++, plus a signature change and an alias; drops a memory op.
+- 0049BE10 71: the first-guard wrap plus an early cursor store.
+- 00403260, 004992F8 and 004A5418 stay at their start.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
