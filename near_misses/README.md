@@ -221,6 +221,12 @@ near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two
 asm 58, VU0/COP2/MMI bodies needing 4 or more asm statements 49, do-while/SET packet macros 9, volatile
 shared state or asm volatile 7, FPU accumulator ops 7, fragments 3, $gp SDK shims 3, non-C float-constant
 group 2, syscall stub tables 2, not code 1 (00616F24, a data table). No row became newly admissible.
+
+D456 (climb marathon 21, work/r551/marathon21.tsv): 3 seeded climbs over 8 clean texts, every candidate filtered
+by memory-op order against retail. Adopted: 00516B40 236 -> 235 (rec address computed after the mgr == 0 check;
+memory order unchanged). Held for a ruling: 004A6290 99/130 at retail length with only b split as
+u32 b = (y + h) << 16; b |= lx; (the consistent a/b split gives 106). All other candidates were rejected
+(signature changes, store/call reorders, loads across stores, constant temps, wrong values).
 D238 (correction): the D237 blind 20 for 004AA168 moved alpha = color & 0xFF000000 after the
 spr->scaled store that reads alpha (a read of an uninitialised variable, UB), not just after the ppacb.
 It is not valid (work/r334/REJECTED_UB_004AA168_20.c). With the mask computed after the ppacb and before
