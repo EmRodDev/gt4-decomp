@@ -493,6 +493,15 @@ four are rejected on screening:
 - 004A6538 24 and 0011A2D8 12: do { } while (0) blocks plus single-use aliases.
 004A0F68 and 004A5418 get worse. 0049BE10 (throw()) and 0055D890 (template) are not C, so they were not run.
 
+D507 (upstream sync, 38034e349): upstream matched 005654E0, 004B2CF8, 0055D890, 004A81A8, 001C9468, 00560778
+(as part of func_00560770), 00471170 and 0057CF10; their rows and near-miss files are gone. Upstream's 004A81A8 uses
+do { } while (0) SET64 macros and 001C9468 uses volatile Printer fields; both are flagged for owner awareness. Upstream
+also updated these near misses:
+- 001CB3A0: now 177 identical with the two never-read strings, not accepted (D448).
+- 004522D8: now 13 with do-while VU macros; the fork's strict count stays 29.
+- 003C1430: added at 38, not yet reviewed under fork policy; the fork's strict count stays 132 (D420).
+- 001024A8: added at 24; the fork's strict count stays 20.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
