@@ -30152,3 +30152,11 @@
 {"addr": "0049b540", "time": "2026-12-25", "who": "dev", "hypothesis": "D431 declaration-initialiser/assignment-form sweep 2", "result": "41 variants (19 split_init, 19 direct_init, 3 group), all 47; stays 47", "diff": null, "of": null}
 {"addr": "004a5688", "time": "2026-12-25", "who": "dev", "hypothesis": "D431 declaration-initialiser/assignment-form sweep 2", "result": "6 variants (3 split_init, 3 direct_init), all 162; stays 162", "diff": null, "of": null}
 {"addr": "004a0f68", "time": "2026-12-25", "who": "dev", "hypothesis": "D431 declaration-initialiser/assignment-form sweep 2", "result": "18 variants (9 split_init, 9 direct_init), all 50; stays 50", "diff": null, "of": null}
+{"addr": "00498b28", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "9 variants (3 flip, 6 zero), all 25; stays 25", "diff": null, "of": null}
+{"addr": "0049b850", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "9 variants (4 flip, 5 zero), all 26; stays 26", "diff": null, "of": null}
+{"addr": "004a7fa8", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "1 variant (flip of the for condition), 74; stays 74", "diff": null, "of": null}
+{"addr": "0049b540", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "7 variants (2 flip, 5 zero), all 47; stays 47", "diff": null, "of": null}
+{"addr": "004a4de0", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "3 variants (zero), all 13; stays 13", "diff": null, "of": null}
+{"addr": "004a4f48", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "3 variants (zero), all 25; stays 25", "diff": null, "of": null}
+{"addr": "00579f38", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "3 variants (2 flip, 1 zero), all 47; stays 47", "diff": null, "of": null}
+{"addr": "004a9228", "time": "2026-12-25", "who": "dev", "hypothesis": "D432 relational/boolean-condition form sweep", "result": "1 variant (zero), 99; stays 99", "diff": null, "of": null}
