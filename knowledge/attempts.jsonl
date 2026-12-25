@@ -30168,3 +30168,11 @@
 {"addr": "004a6538", "time": "2026-12-25", "who": "dev", "hypothesis": "D433 integer regrouping/associativity sweep", "result": "0 integer chains of 3+ terms; stays 54", "diff": null, "of": null}
 {"addr": "004a6af8", "time": "2026-12-25", "who": "dev", "hypothesis": "D433 integer regrouping/associativity sweep", "result": "0 integer chains of 3+ terms (bx + x0 * 16 etc. are 2-term); stays 61", "diff": null, "of": null}
 {"addr": "00556f30", "time": "2026-12-25", "who": "dev", "hypothesis": "D433 integer regrouping/associativity sweep", "result": "0 integer chains of 3+ terms; stays 69", "diff": null, "of": null}
+{"addr": "004a7fa8", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "15 variants (9 drop, 4 widen, 2 narrow; 10 compiled): 4 at 74 (neutral), rest 75-103; stays 74", "diff": null, "of": null}
+{"addr": "0049b850", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "36 variants (22 drop, 6 widen, 8 narrow; 19 compiled): 8 at 26, rest 27-125; stays 26", "diff": null, "of": null}
+{"addr": "0049b540", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "41 variants (24 drop, 7 widen, 10 narrow; 32 compiled): 14 at 47, rest 48-185; stays 47", "diff": null, "of": null}
+{"addr": "004a4de0", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "6 variants (4 drop, 2 widen; 4 compiled): all 13; stays 13", "diff": null, "of": null}
+{"addr": "004a4f48", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "9 variants (6 drop, 3 widen; 4 compiled): all 25; stays 25", "diff": null, "of": null}
+{"addr": "00498b28", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "8 variants (7 drop, 1 widen; 6 compiled): 4 at 25, 2 at 93; stays 25", "diff": null, "of": null}
+{"addr": "00579f38", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "0 candidates (no explicit casts in the draft); stays 47", "diff": null, "of": null}
+{"addr": "004a9228", "time": "2026-12-25", "who": "dev", "hypothesis": "D434 cast-expression form sweep", "result": "12 variants (11 drop, 1 widen; 9 compiled): all 99; stays 99", "diff": null, "of": null}
