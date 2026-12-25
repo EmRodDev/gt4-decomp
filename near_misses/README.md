@@ -270,6 +270,11 @@ D464 (if-assign / ternary form sweep, work/r559/ifassign-sweep.tsv): 21 equivale
 No gain: if/else <-> ternary, x = c ? a : x, the chained clamp ternary and assignment-in-condition are equal or worse
 (0045DBB8 j/k forms 148-188; 0055D890 clamp 261).
 
+D465 (climb marathon 26, work/r560/marathon26.tsv): 3 seeded runs, scored and blind, on 004A0F68, 004A3308,
+003FFD10, 004A3498, 0055D890, 004A6788, 003B8EA0, 004A5688. No adoptable gain: every improving candidate reordered
+stores, calls or packet writes, reused or aliased a local, or used a contrived expression. 0055D890: retail stores
+levelDirty after both levels, so the climb's early levelDirty store (106) contradicts retail.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
