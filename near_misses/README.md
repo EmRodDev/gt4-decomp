@@ -261,6 +261,10 @@ D462 (switch / if-else-chain form sweep, work/r557/switch-sweep.tsv): 24 hand-bu
 No gain: switch -> if/else-if chains, numeric case order and dropping redundant labels are worse; default
 position, a final break and else-if nesting are code-identical.
 
+D463 (climb marathon 25, work/r558/marathon25.tsv): 3 seeded runs, scored and blind, on 00450310, 004A6AF8,
+004A6538, 00556F30, 004A5418, 0011A2D8, 0049BE10, 00519080. No adoptable gain: every improving candidate reordered
+stores or calls, changed a signature, added a constant temp, or aliased one Pair block of four (004A6538).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
