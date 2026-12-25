@@ -13,6 +13,10 @@
  * volatile int count, and neither consistent qualifier keeps both matched (004B86B8 with volatile is
  * 33/78; 004B87F0 non-volatile is 70/99). The fork followed upstream PR #286 and demoted this function
  * to this research near miss: 30,687 -> 30,686 matched. */
+/* D515 evidence (work/r610/qualifier-rework.tsv): a volatile count is 33/77 in every loop shape. Retail
+ * re-reads count on the continue path (the loop test duplicated onto the type-1 skip edge), which gcc does
+ * not do for a volatile read. Conversely 004B87F0 with a plain count is at best 6/101 (one register
+ * decision). */
 /*
  * Fetches the next entry of the active group and moves the cursor past it. Entries are scanned from
  * the cursor up to the group's count; type-1 entries are skipped when the group's mode is 2. The

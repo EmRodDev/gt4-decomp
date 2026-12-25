@@ -550,6 +550,13 @@ neither consistent qualifier keeps both matched (33/78, 70/99). 004B87F0 and 002
 sources. Policy note for the owner: 004B87F0's volatile int count is a retail-match qualifier, not MMIO/flag
 semantics.
 
+D515 (qualifier rework, work/r610/qualifier-rework.tsv): no coherent count qualifier exists.
+- 004B87F0 with a plain int count is at best 6/101 (a cached count reloaded at the latch), one register decision
+  short; the direct form is 72.
+- 004B86B8 with a volatile count is 33/77 in every shape. Retail re-reads count on the continue path (the loop test
+  duplicated), and gcc does not duplicate a volatile read.
+This is codegen evidence for the D514 demotion.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
