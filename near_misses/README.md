@@ -256,6 +256,11 @@ gain. The only improving sites (004A6788 >> 9 -> / 512: 127; 004A81A8 i & 3 -> i
 or modulo to signed operands, are not exact for negatives, and add sign fixups that retail does not have (plain
 sra / andi in retail), so the shift and mask forms stay.
 
+D462 (switch / if-else-chain form sweep, work/r557/switch-sweep.tsv): 24 hand-built equivalent variants over the
+5 drafts with a switch or else-if (003814A0, 004AB6D8, 004C7B38, 00580CD8, 004C5EC0; the other 3 have none).
+No gain: switch -> if/else-if chains, numeric case order and dropping redundant labels are worse; default
+position, a final break and else-if nesting are code-identical.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
