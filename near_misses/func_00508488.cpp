@@ -1,6 +1,9 @@
-/* NOT MATCHING: 14 of 100 instructions differ. Not part of the build.
- * D372: upstream #245 form with the message fields stored in offset order (h30 before h32/w34);
- * as written upstream (h30 stored last, a non-sequential store order) it is 6 of 100. */
+/* NOT MATCHING: 6 of 100 instructions differ. Not part of the build.
+ * D466 (ruling): the message fields are stored h32, w34, then h30 last, the exact order of the matched
+ * same-unit twin func_00508618 (src/network/unit_00494578). This is matched-sibling precedent, not a
+ * searched store order: the stores go to independent fields of the local message struct, whose retail
+ * stack-store order is scheduler freedom. The remaining 6 differences are lui base-register allocation
+ * only. (D372 had used offset order h30, h32, w34: 14 of 100.) */
 /* NOT MATCHING: 6 of 100 instructions differ (reported by contributor). Not part of the build. */
 /* Starts a network request: returns -5, -6 or -10 if the library is not ready, records the callback and
    the caller's settings in the library state, builds the 0x28-byte message (arguments, the global
@@ -64,8 +67,8 @@ extern "C" int func_00508488(int arg0, Cfg cfg, Callback arg2, Net *arg3) {
     m.blob = D_0064A200;
     m.w28 = D_0064A214;
     m.w2C = 2;
-    m.h30 = cfg.h4 * cfg.h6;
     m.h32 = cfg.h6;
     m.w34 = arg0;
+    m.h30 = cfg.h4 * cfg.h6;
     return func_0050B460(1, 0xE0, 0x28, &m) == 0 ? 0 : -7;
 }
