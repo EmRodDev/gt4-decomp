@@ -452,6 +452,11 @@ D499 (climb marathon 38, work/r594/marathon38.tsv): 004AB930, 00579F38, 0053D7F8
 c = src[0] ^ ..., which reads the wrong byte. Their other pieces alone are 54/55. 004AB930 15-22 reorders VIF1_STAT/GS_BUSDIR
 writes. 00409B68 151 repeats the pos.y-first store and reads an uninitialized area.
 
+D500 (oracle-aim round 2, work/r595/oracle-aim2.tsv): only 004A6AF8 has a certificate that names sites, and its five
+59 variants rotate the packet header stores. 00516B40 232 wraps the body in if (out != 0) instead of the first early
+return. It is equivalent with unchanged memory order, but inconsistent with the sibling guards. It is not adopted and is
+raised as a policy question (work/r595/00516B40_firstguard_wrap_232.c).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
