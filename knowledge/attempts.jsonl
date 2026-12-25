@@ -30614,3 +30614,11 @@
 {"addr": "004a6788", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 130"}
 {"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 172"}
 {"addr": "004a5688", "time": "2026-12-25", "who": "dev", "hypothesis": "D490 branch common-prefix/suffix factoring sweep", "result": "not applicable; stays 162"}
+{"addr": "00516b40", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "no gain (order-faithful direct form 237 recorded as work/r586/v/00516B40_direct_recafter.c; not adopted, count worse); stays 235"}
+{"addr": "0045dbb8", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "no gain (equal); stays 138"}
+{"addr": "003814a0", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "not applicable; stays 371"}
+{"addr": "00409b68", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "not applicable; stays 219"}
+{"addr": "004c7b38", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "not applicable; stays 172"}
+{"addr": "0038e7f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "not applicable; stays 234"}
+{"addr": "004a81a8", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "not applicable; stays 599"}
+{"addr": "004c5ec0", "time": "2026-12-25", "who": "dev", "hypothesis": "D491 global-address / field-access form sweep", "result": "not applicable; stays 275"}
