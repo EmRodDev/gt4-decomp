@@ -288,6 +288,13 @@ D467 (climb marathon 27, work/r562/marathon27.tsv): 3 seeded runs on 003E8790, 0
 00508488, 004A6538, 004A7FA8, 004A3308. No adoptable gain. 00508488: putting D_0064A2E0 = arg2 before D_0064A2FC (the
 matched twin 00508618's statement order) gives 5 of 100 with retail memory order unchanged; held for a ruling
 (r562/cand_00508488_5_twin_arg2_first.cpp). The rest is certified scheduling that would need lines the twin lacks.
+D467 RULING: 00508488 5 of 100 ACCEPTED (twin statement order); near_misses/func_00508488.cpp updated.
+
+D468 (inline-helper / repeated-sequence sweep, work/r563/helper-sweep.tsv): new helpers for repeated runs
+gave no gain (004A3308, 004A6788, 004A81A8 equal; 004C5EC0, 004C7B38, 0055D890 worse). Inlining existing helpers
+back: 0038E7F8 306 -> 235 of 512 (work/r563/clean_0038E7F8_235.cpp, pending ruling) with the copyf/scalef helpers
+written as plain element assignments at all uses. Retail reads these rows with direct field offsets, not
+per-copy base pointers. set4 stays a helper.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
