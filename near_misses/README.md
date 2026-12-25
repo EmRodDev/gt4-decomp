@@ -538,6 +538,12 @@ D512 (climb marathon 42, work/r607/marathon42.tsv): no adoptable arm.
 - 004AAAF0: the current text (8) uses a do { } while (0) LIST_REMOVE macro from an earlier upstream sync (087f7a1e9).
   That is a rejected form; the fork's strict count stays 13 with the static inline helpers.
 
+D513 (climb marathon 43, work/r608/marathon43.tsv): no adoptable arm. The improving arms repeat rejected classes:
+- 004A0F68 49: the *(&...) spelling.
+- 004A6538 44/46: pointer aliases, a tag rotation and a signature change.
+- 0011A2D8 47-70: n++ before its use, it = it->next at the loop top, and aliases.
+- 0049BE10 71: a first-guard wrap and an early cursor store.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
