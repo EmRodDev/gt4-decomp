@@ -382,6 +382,11 @@ D485 (aggregate-initializer sweep, work/r580/initlist-sweep.tsv): only 0045DBB8 
 member by member (Vec d in 3 branches). Vec d = { ... } in all 3 branches ties at 138; the first two only gives 158. The
 other drafts fill their aggregates through calls or pointers, and none has a brace initializer to expand.
 
+D486 (climb marathon 32, work/r581/marathon32.tsv): 00519080, 00580CD8, 004A0F68, 004A6538, 003E8790, 00403260,
+004992F8, 003B8EA0. No adoptable gain. 00519080 89 only permutes table stores. 00580CD8 81 moves a call and breaks the
+delay loop. 003E8790 10 changes a prototype, adds aliases and moves a VU macro. The rest add casts, aliases or prototype
+changes, or found nothing.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
