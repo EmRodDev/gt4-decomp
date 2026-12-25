@@ -670,6 +670,12 @@ D530 (stacking sweeps pass 4, work/r625/stacking-sweeps4.tsv):
   a call, store reorders, aliases, or an added memory op).
 - 0045DBB8, 00516B40, 0038E7F8 and 003814A0: texts unchanged since the D480 pass 2, so its results stand.
 
+D531 (stacking sweeps pass 5, work/r626/stacking-sweeps5.tsv): no adoptable gain.
+- 004A3308: the 87s move the p[1]/p[3] header stores against retail order (p[0], p[2], p[3], p[1]).
+- 004A6788: the 123 makes u/nu long with no 64-bit retail evidence (type steering); narrowings truncate.
+- 004A5688 (new 161 text), 004A5418, 004BDF68 and 0049CC48: 0 improving.
+- 004A6AF8 and 004C7B38: texts unchanged since the D480 pass 2.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
