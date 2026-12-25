@@ -698,6 +698,14 @@ D534 (deep push on 00516B40, work/r629/516b40-93-deep.tsv and marathon50.tsv):
 - Marathon 50 (3 seeds) on 00516B40, 004A5688 and 003C1430 found only rejected forms (constant temps,
   call reorders, aliases, the ax-alone inline).
 
+D535 (full fresh rewrites round 9, work/r630/scratch-rewrites9.tsv):
+- 004C5EC0 275 -> 213 (clean; func_004C5EC0.c updated). The first-loose test is restored: retail tests
+  first_loose before storing it, so the duplicate scan starts at the first loose entry. Length is now 558 = 558,
+  memory equal, oracle-certified up to register allocation.
+- 003814A0 371 -> 370 (clean, work/r630/clean_003814A0_370.cpp): sclv scales x, y, z.
+- 0038E7F8 stays 234: retail-shaped branch/copy/index forms grow the code (510-536 instructions).
+- 003E8790 11 and 00403260 16: oracle order/register remainders only.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
