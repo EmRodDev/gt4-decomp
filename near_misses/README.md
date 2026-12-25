@@ -265,6 +265,11 @@ D463 (climb marathon 25, work/r558/marathon25.tsv): 3 seeded runs, scored and bl
 004A6538, 00556F30, 004A5418, 0011A2D8, 0049BE10, 00519080. No adoptable gain: every improving candidate reordered
 stores or calls, changed a signature, added a constant temp, or aliased one Pair block of four (004A6538).
 
+D464 (if-assign / ternary form sweep, work/r559/ifassign-sweep.tsv): 21 equivalent variants over 5 drafts
+(003B8530, 003C1430, 0045DBB8, 004A6788, 0055D890; 004A3308, 004A3498 and 004A5688 have no conditional assignment).
+No gain: if/else <-> ternary, x = c ? a : x, the chained clamp ternary and assignment-in-condition are equal or worse
+(0045DBB8 j/k forms 148-188; 0055D890 clamp 261).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
