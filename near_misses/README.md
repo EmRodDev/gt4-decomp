@@ -692,6 +692,12 @@ D533 (full fresh rewrites round 8, work/r628/scratch-rewrites8.tsv): no gain.
 - 00409B68 219: Unit/LightDef locals 377.
 - 004C5EC0, 0038E7F8 and 003814A0: not attempted (450-556 instructions).
 
+D534 (deep push on 00516B40, work/r629/516b40-93-deep.tsv and marathon50.tsv):
+- 00516B40 93 -> 79 (clean; work/r629/clean_00516B40_79.c). The manager is read before the argument guard
+  (80) and the slot is written slot = i + r->start (79); memory order is still equal to retail.
+- Marathon 50 (3 seeds) on 00516B40, 004A5688 and 003C1430 found only rejected forms (constant temps,
+  call reorders, aliases, the ax-alone inline).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
