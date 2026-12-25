@@ -353,6 +353,12 @@ D479 (climb marathon 30, work/r574/marathon30.tsv): 004AB930, 00579F38, 0053D7F8
 VIF1_STAT store, 0055D890 104 is the D465-rejected early levelDirty store, and 003814A0 318 moves calls. The rest add
 aliases, casts or prototype changes.
 
+D480 (stacking sweeps 2, work/r575/stacking-sweeps2.tsv): the 13 sweeps plus the bound sweep on 0038E7F8 234, 004A6AF8 60,
+003814A0 371, 0045DBB8 138, 00516B40 235, 003C1430 132, 004A8CB8 153, 004C7B38 172. No adoptable gain. 00516B40 173 reads
+r->len before the null check, and 181 loads rec->size before gs->sub.top (retail loads top first). 0045DBB8 123 changes the
+return type, and its and-swap tests c2 first (retail tests c1 first). 004C7B38 164 is a do-while that runs once more.
+The rest reorder header stores, move calls or locals, or change types.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
