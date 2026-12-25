@@ -301,6 +301,10 @@ D469 (inline-helper sweep 2, work/r564/helper-sweep2.tsv): 003814A0, 0045DBB8, 0
 004A30B0, 00409B68, 00516B40. No gain. New helpers and inline-backs were equal (003814A0 call wrappers, 004A30B0
 put2, 0053D7F8 finish/swap16) or worse (0045DBB8 project, 00579F38 unions, 00409B68 Vector4::set 270/326).
 
+D470 (inline-helper sweep 3, work/r565/helper-sweep3.tsv): 003E8790, 00216988, 004AAAF0, 001CD5F8, 004A4DE0,
+004AA168, 004522D8, 003B8530. No gain. 003E8790 with distance() written out scores 9 but drops retail's pl.a load
+through &pl (memord 1 block), so it is rejected and stays 11. Other variants were equal or worse.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
