@@ -30654,3 +30654,11 @@
 {"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D495 pure-statement order permutation sweep", "result": "no gain (0 pure-statement orders, none below base); stays 88"}
 {"addr": "003ffd10", "time": "2026-12-25", "who": "dev", "hypothesis": "D495 pure-statement order permutation sweep", "result": "no gain (1 pure-statement orders, none below base); stays 93"}
 {"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D495 pure-statement order permutation sweep", "result": "no gain (1 pure-statement orders, none below base); stays 107"}
+{"addr": "003e8790", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 11"}
+{"addr": "00403260", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 16"}
+{"addr": "004992f8", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 18"}
+{"addr": "004a0f68", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 50"}
+{"addr": "004a6538", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 54"}
+{"addr": "004a3308", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 88"}
+{"addr": "003ffd10", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 93"}
+{"addr": "0055d890", "time": "2026-12-25", "who": "dev", "hypothesis": "D496 return-temp / final-local folding sweep", "result": "no gain; stays 107"}

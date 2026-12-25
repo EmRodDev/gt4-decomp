@@ -432,6 +432,10 @@ D495 (pure-statement order sweep, work/r590/purestmt-sweep.tsv): 50 orders of in
 runs, including consistent repeated-idiom combos, over the same 8 drafts as D493. Only 003E8790, 00403260, 003FFD10 and
 0055D890 have such runs. Nothing scores below its base.
 
+D496 (return-temp / final-local sweep, work/r591/ret-temp-sweep.tsv): there are few real return temps. Folding
+single-use locals into the final stores is worse: 004A3308 ofx/ofy 95, 004A6538 prim/rgba 55-58 and 0055D890 word 113.
+All of these move loads past stores. 0055D890 volume-chain variants are 107 or 251, and helper return expansions are equal.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
