@@ -208,6 +208,12 @@ matches.
 D218 (ruling): 004AA168 (tracker row, no file here) scored 22 of 27 only with __asm__ volatile on its
 pextlb/ppacb intrinsics, the same scheduling-barrier class as D212; its clean count is 28 of 27 (true
 length, work/r314/best_004AA168_28.c). Same owner policy question.
+
+D448 (ruling): owner policy question. 001CB3A0: the faithful retail status-first sequence with two
+never-read local buffers (vendor[9], product[17]) gives a 177-instruction full match (profile
+ee-gcc2.96-no-strict-aliasing, no asm; work/r542/cand_001CB3A0_MATCH.cpp, full build with both hashes
+identical). It is blocked only by the dead-store rule: the two memcpy + NUL copies are never read.
+The file here keeps the 127/165 (139 of 177) clean text.
 D238 (correction): the D237 blind 20 for 004AA168 moved alpha = color & 0xFF000000 after the
 spr->scaled store that reads alpha (a read of an uninitialised variable, UB), not just after the ppacb.
 It is not valid (work/r334/REJECTED_UB_004AA168_20.c). With the mask computed after the ppacb and before
