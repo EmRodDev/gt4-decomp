@@ -726,6 +726,12 @@ D539 (marathon 53, work/r634/marathon53.tsv): no gain.
 - Only candidate: 0058B8E8 91, with i++ of case 0xFA split from rel++. It is not adopted (asymmetric form);
   a policy question is open.
 
+D540 (work/r635/528ba8-deep.tsv, marathon54.tsv):
+- 0058B8E8 91 is rejected (asymmetric split of the paired increments); the 102 text stays.
+- 00528BA8 stays 157: retail rotates the allocation test to the bottom, which only the rejected for (;;) gives.
+- 004DEDC8 247 -> 95 (clean, work/r635/clean_004DEDC8_95.cpp). The verbatim body is compiled as C++ with the
+  same throw() declarations as the matched normal_scanLt. What is left is the 4th dispatch table address.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
