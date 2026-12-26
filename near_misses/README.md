@@ -722,6 +722,10 @@ D538:
   float limit declared with t, which puts both limits in $f1 as in retail.
 - 0058B8E8 ruling: the 102 text stays. Its named masks and guarded goto loop are accepted forms.
 
+D539 (marathon 53, work/r634/marathon53.tsv): no gain.
+- Only candidate: 0058B8E8 91, with i++ of case 0xFA split from rel++. It is not adopted (asymmetric form);
+  a policy question is open.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
