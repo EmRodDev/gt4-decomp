@@ -732,6 +732,12 @@ D540 (work/r635/528ba8-deep.tsv, marathon54.tsv):
 - 004DEDC8 247 -> 95 (clean, work/r635/clean_004DEDC8_95.cpp). The verbatim body is compiled as C++ with the
   same throw() declarations as the matched normal_scanLt. What is left is the 4th dispatch table address.
 
+D541 (work/r636/4dedc8-95-deep.tsv, marathon55.tsv):
+- The 004DEDC8 95 context is approved. Its siblings are compiled the same way, so it is the natural library context.
+- No variation goes below 95: all 22 profiles (gcse off included) and all 128 throw() subsets give 95 or 247.
+  Retail hoists the 4th table address in gcse; no context reproduces that.
+- 00579E00 stays 50: the only gain is the rejected dst + n loop bound.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
