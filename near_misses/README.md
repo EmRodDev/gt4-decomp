@@ -836,6 +836,10 @@ the shared dma_channel.h table. Scores are unchanged. Every argument-count confl
 func_0044CB10, 001CB3A0 func_005543A0) is confirmed by the retail call sites; the matched definitions just ignore
 or lack the parameter.
 
+D555 (work/r650/marathon60.tsv): marathon 60 found nothing adoptable on 8 rows. The lows (004AB930 15, 00579F38
+31/47, 004A30B0 85, 003E8790 10) repeat the known rejected classes: moved MMIO, packet or VU0 stores, the src++
+early read, constant temps, or return-type changes.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
