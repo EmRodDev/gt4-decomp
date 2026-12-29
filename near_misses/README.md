@@ -790,6 +790,13 @@ retail's registers. Every source form of the %F bias is folded to one 64-bit con
 constant temp. Still open: the prefix loop's index copy and delay-slot/caller-save placement. Marathon 56
 (r643/marathon56.tsv) found nothing clean.
 
+D549 (work/r644/0057de48-draft4.tsv): 0057DE48 is now work/r644/clean_0057DE48_partial.cpp (aligned diff 163,
+oracle unaligned 12 -> 10). Declaring the decimal parser throw() removes the EH edge that kept $v0 live, so both
+digit tests become retail's beqz. Octal and hex are separate case labels joined by goto, as retail's dispatch shows.
+A diagnostic-only copy with retail's fmt[1] lookahead equalises memory ops (119) and aligns the loop head. Retail
+loads fmt[1] before the NUL test, which gcc never hoists, so a full match needs the UB pre-read: an owner policy
+question.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
