@@ -215,6 +215,12 @@ ee-gcc2.96-no-strict-aliasing, no asm; work/r542/cand_001CB3A0_MATCH.cpp, full b
 identical). It is blocked only by the dead-store rule: the two memcpy + NUL copies are never read.
 The file here keeps the 127/165 (139 of 177) clean text.
 
+D549 (ruling): owner policy question. 0057DE48: a strict match requires loading fmt[1] before the NUL test
+(retail 0057DE88 lb $a0, 0x1($a1) runs before beqz $t3; gcc 2.96 never hoists a load above the branch). The
+lookahead reads one byte past the terminator (UB). A diagnostic copy with it (work/r644/f/diag_UB_d2.cpp, not
+adopted) gives memory ops 119 = 119 and aligns the loop head. The safe text work/r644/clean_0057DE48_partial.cpp
+(d2) stays a near miss: aligned diff 163, register-blind 62, oracle unaligned 10.
+
 D457 (owner policy question, config): 00583B88 is listed in config/asm_functions.txt as an SDK stub but has
 linked source (sync.l + ei intrinsics); it is excluded from totals by design; delisting is an owner/config
 decision (would make 30,667/30,877). config is unchanged.
@@ -796,6 +802,12 @@ digit tests become retail's beqz. Octal and hex are separate case labels joined 
 A diagnostic-only copy with retail's fmt[1] lookahead equalises memory ops (119) and aligns the loop head. Retail
 loads fmt[1] before the NUL test, which gcc never hoists, so a full match needs the UB pre-read: an owner policy
 question.
+
+D550 (work/r645/stacking-sweeps6.tsv): stacking sweeps pass 6. 004A6AF8, 0058B8E8 and 001CB3A0 got all 13 sweeps
+plus bound/forsweep/declmove/purestmt/sr. 0045DBB8, 004A8CB8, 003B8530 and 004A30B0 got the 5 extra sweeps only
+(their texts are byte-identical to texts already swept). 004DEDC8 was skipped (identical to the D541 swept text).
+Every improving variant moves a store across a possibly aliasing load, splits i++/rel++ (D540 rejected), or
+reorders a call. No change.
 
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
