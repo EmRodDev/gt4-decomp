@@ -1080,6 +1080,10 @@ goto block layout is needed there.
 D613 (work/r708/marathon90.tsv): climb marathon 90 adopted nothing. 0049FF38 reached 9 by reading the cfc2 status after
 the ctc2. 003E8790 reached 9 by moving VU_MADDW after VU_QMFC2 and retyping color. Both are rejected classes.
 
+D614 (work/r709/taildup-sweep.tsv): a second shared-tail pass (duplicating or factoring common tails and returns) found
+nothing below base. 003E8790 with the fallback duplicated scores 22; 0045DBB8 with tails factored scores 183-194;
+0058B8E8 with the increments in every case scores 118.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
