@@ -747,6 +747,14 @@ D542 (upstream sync with 819d40a10, work/r637/):
   - 001FDE68, 0049D970, 004A03C0 and 004A5688 use multi-statement do-while(0) macros.
   - 0057FFB0 declares two thread-shared globals volatile.
 
+D543 (work/r638/recon.tsv, scratch-rewrites11.tsv):
+- Reconciliation:
+  - 003F8D70 is matched upstream (DynamicsConductorLicense::LicenseRunTimeJudge): row and file removed.
+  - 004AC400 is asm-listed upstream: row kept with a note.
+  - Counts corrected: 001024A8 upstream text 14; 003B8EA0 166 clean; 003B8530 140 clean.
+- Fresh rewrites of 0010D080, 003EC2B8, 005B94A0, 00336068, 0049FF38, 00216988, 00579E00 and 004A5418 found no
+  gain. 003EC2B8 is certified as one register-allocation decision.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
@@ -785,7 +793,7 @@ rotating $s3-$s7.
 |---|---:|---:|---|
 | [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 16 (D508: upstream text with static inline helpers; 13 with do-while macros, rejected) | 54 | ee-gcc2.96-nsa-as2004 |
-| [001024A8](func_001024A8.cpp) | 20 (fork strict, D268: work/r364/cand_001024A8_20.cpp; this upstream text is 24) | 80 | ee-gcc2.96-no-strict-aliasing |
+| [001024A8](func_001024A8.cpp) | 20 (fork strict, D268: work/r364/cand_001024A8_20.cpp; this upstream text is 14) | 80 | ee-gcc2.96-no-strict-aliasing |
 
 | [003EC2B8](func_003EC2B8.cpp) | 7 | 29 | default |
 | [00580CD8](func_00580CD8.c) | 156 (4 as written) | 186 | ee-gcc2.9-991111 |
@@ -794,21 +802,20 @@ rotating $s3-$s7.
 | [004AB6D8](func_004AB6D8.cpp) | 114 (6 as written; upstream's newer draft [func_004AB6D8.c](func_004AB6D8.c), 6 as written, kept beside it) | 150 | ee-gcc2.96-no-strict-aliasing |
 | [005786F0](func_005786F0.cpp) | 6 | 43 | default |
 | [004A0F68](func_004A0F68.cpp) | 50 | 117 | ee-gcc2.96-nogcse |
-| [003B8EA0](func_003B8EA0.cpp) | 166 (7 as written) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
+| [003B8EA0](func_003B8EA0.cpp) | 166 clean (work/r628/t/003B8EA0.cpp; this upstream text is 0 with an unsupported `volatile`) | 218 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0011A2D8](func_0011A2D8.cpp) | 89 (8 with do-while) | 122 | ee-gcc2.96-no-strict-aliasing |
 | [005B94A0](func_005B94A0.c) | 8 | 42 | ee-gcc2.9-991111 |
 | [00578598](func_00578598.cpp) | 10 (asm-only, out of scope) | 22 | ee-gcc2.9-991111 |
-| [003B8530](func_003B8530.cpp) | 0 (119 without an unsupported `volatile`) | 198 | ee-gcc2.96-nsa-nosib-as2004 |
+| [003B8530](func_003B8530.cpp) | 140 clean (work/r415/clean_003B8530_140.cpp; this upstream text is 0 with an unsupported `volatile`, 119 without) | 198 | ee-gcc2.96-nsa-nosib-as2004 |
 | [0049FF38](func_0049FF38.cpp) | 13 | 25 | default |
 | [0010D080](func_0010D080.cpp) | 2 | 152 | ee-gcc2.96-no-strict-aliasing |
 | [00336068](func_00336068.cpp) | 8 (2 contrived compare as written) | 98 | ee-gcc2.96-no-strict-aliasing |
-| [004AC400](func_004AC400.cpp) | 3 | 7 | ee-gcc2.96-no-strict-aliasing |
 | [003E8790](func_003E8790.cpp) | 11 (5 with the reused kind) | 262 | ee-gcc2.96-nsa-nosib-as2004 |
-| [003F8D70](func_003F8D70.cpp) | 113 | 169 | ee-gcc2.96-no-strict-aliasing |
 
 | [001CB3A0](func_001CB3A0.cpp) | 139 (fork strict, D389; this upstream text is 177-identical with two never-read strings, not accepted, D448 owner question) | 177 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 13 (fork strict, static inline helpers: work/r607/clean_004AAAF0_13.cpp; this text is 8 with a do-while LIST_REMOVE macro, rejected) | 161 | ee-gcc2.96-no-strict-aliasing |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
+| [004AC400](func_004AC400.cpp) | 3 (asm-listed upstream in f1cf565bc as an SDK break stub; not counted as a residual) | 7 | ee-gcc2.96-no-strict-aliasing |
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
