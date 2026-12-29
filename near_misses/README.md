@@ -942,6 +942,10 @@ closer but scores 82.
 D581 (work/r676/marathon70.tsv): climb marathon 70's lows change semantics. 00579F38 31 never leaves its loop, 00579F38
 47 reads src after the increment, and 0049FF38 9 reads the status before it is written. The other rows do not move.
 
+D582 (work/r677/boundary-audit.tsv, marathon71.tsv): the boundary audit of all 146 residuals finds no wrong symbol
+size or split. Its only anomaly is 00100000, the known crt0 nop fragment. Gaps between symbols are listed assembly
+functions or alignment padding, and the .word lines are cvt.w.s. Climb marathon 71's lows are rejected.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
