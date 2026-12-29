@@ -3,16 +3,17 @@
  * D382 (ruling): the wait loop is a guarded real do-while, if (flag) { count = 0x78; do { ... }
  * while (flag); }, an accepted natural loop shape (count is set and used only inside the guard).
  * D385 (ruling): Node *self_node = &local is a multi-use pointer to the local node (list insert
- * and removal identity compare); local's fields stay direct. Without it the draft is 52. */
+ * and removal identity compare); local's fields stay direct. Without it the draft is 52.
+ * D554 type audit: the DMA channel table is the shared include/dma_channel.h declaration
+ * (volatile GraphicsDmaChannel *D_00629DC8[3], as in the matched func_004A0D00/004A1140/004ABA50). */
 #include "spr.h"
 typedef unsigned char u8;
+#include "dma_channel.h"
 struct Node { Node *next; int id; };
 struct Chan { char a; u8 flag; char pad[2]; Node *head; int sema; };
 struct Sub { char pad[0x1C]; Chan chan[3]; };
 struct Spr { char pad[0x50]; Sub sub; };
 struct Spr2 { char pad[0x6C]; Chan chan[3]; };
-struct Dma { volatile unsigned int control; };
-extern Dma *D_00629DC8[];
 extern "C" int func_005ADB90();
 extern "C" int func_005ADBC0();
 extern "C" void func_005ADBF0(int);
@@ -39,7 +40,7 @@ extern "C" int func_004A0F68(int ch) {
         count = 0x78;
         do {
             if (--count < 0) {
-                Dma *d = D_00629DC8[ch];
+                volatile GraphicsDmaChannel *d = D_00629DC8[ch];
                 ((Spr2 *)s)->chan[ch].flag = 0;
                 ((Spr2 *)s)->chan[ch].head = 0;
                 while (d->control & 0x100) d->control &= ~0x100;

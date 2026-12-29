@@ -1,4 +1,8 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
+/*
+ * D554 type audit: func_00578560 / func_00578B10 now come from include/ee_time.h (matched definition returns
+ * unsigned long long); retail compares the elapsed time signed (dsubu; slti 0x1770), so the difference is
+ * cast to long. Score unchanged. */
 /* D313 correction: two = 2 is an accepted named constant; only count > one - 1 is rejected. Clean count 8 of 98:
  * work/r405/6068/ge_one.cpp (count >= one, one/two named constants). */
 /* D309 ruling: count > one - 1 is a contrived compare and two a single-use constant; the natural
@@ -29,8 +33,7 @@
 struct Net { char p0[0xA4]; unsigned fA4; char pA8[0x210 - 0xA8]; int f210; char p214[0x67E0 - 0x214]; unsigned count; };
 struct Mgr { char p0[0x54]; unsigned f54; char p58[4]; unsigned f5C; Net *net; char p64[4]; int host; char p6C[4];
              unsigned ok; int state; int f78; unsigned f7C; unsigned f80; };
-extern "C" long func_00578560(void);
-extern "C" void func_00578B10(int);
+#include "ee_time.h"
 extern "C" void func_004EFB58(Net *);
 extern "C" void func_0055EDD8(Mgr *);
 extern "C" void func_004EFAA8(Net *);
@@ -60,7 +63,7 @@ extern "C" void func_00336068(Mgr *m) {
                     count = m->net->count;
                     m->ok = count != 0;
                     if (m->ok) break;
-                    if (func_00578560() - t >= 6000) break;
+                    if ((long)(func_00578560() - t) >= 6000) break;
                     func_00578B10(1000);
                 }
             }
