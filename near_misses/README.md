@@ -885,6 +885,10 @@ ends. 0058B8E8 90 makes i++ unreachable. 004A6AF8 55 changes return types. 003B8
 D566 (work/r661/marathon64.tsv): marathon 64 lows were all rejected (added memory ops, changed call arguments,
 constant temps, return types). With a 400 s budget, 004DEDC8 climbs but never steps below 96.
 
+D567 (work/r662/sharedlocal-sweep.tsv): the 0036E4B8 shared-local pattern applies to only three rows, and no
+shared form helps. 001024A8's q scores 20/25, 0045D0E0's nrm 33 or worse, and 00336068's lim 8/26 (gcse still
+folds the constant).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
