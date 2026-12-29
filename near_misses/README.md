@@ -906,6 +906,10 @@ D571 (work/r666/0057de48-draft5.tsv): 0057DE48's safe partial (work/r666/clean_0
 sval and mask it for val, as retail does, and l sets size = 2 before testing for ll. A match still needs the UB fmt[1]
 pre-read (owner question). Also open: the base/sval and digits/q register order and the fixed-block movz.
 
+D572 (work/r667/0057de48-draft6.tsv): no further gain on 0057DE48 (stays 156/55). In the prefix loop,
+while (i++ < plen) gives retail's loop shape, but gcc still copies i before the call instead of after it. The other
+blockers stay compiler-bound: the register order, the movz select and the %F constant shifts.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
