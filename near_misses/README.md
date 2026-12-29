@@ -975,6 +975,9 @@ D590 (work/r685/marathon77.tsv): climb marathon 77 adopted nothing. 0058B8E8 rea
 skip, with i++ before the do-while and rel++ after it. Both symmetric placements score 113-115. The other lows reorder
 stores, change signatures, add memory ops or change the semantics.
 
+D591 (work/r686/marathon78.tsv): climb marathon 78 adopted nothing. 0049FF38 reaches 9 only by reading $vi28 after the
+ctc2, as before. 003E8790 reaches 10 only by moving VU_MADDAZ after VU_MADDW, which changes the result.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
