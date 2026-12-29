@@ -946,6 +946,9 @@ D582 (work/r677/boundary-audit.tsv, marathon71.tsv): the boundary audit of all 1
 size or split. Its only anomaly is 00100000, the known crt0 nop fragment. Gaps between symbols are listed assembly
 functions or alignment padding, and the .word lines are cvt.w.s. Climb marathon 71's lows are rejected.
 
+D583 (work/r678/marathon72.tsv): climb marathon 72 adopted nothing. 001024A8 reaches 19 only through single-use
+aliases. Without aliases, writing its case-1 stores in retail's order scores 20 and index order scores 45.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
