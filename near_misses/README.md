@@ -1043,6 +1043,11 @@ repeat rejected classes.
 D605 (work/r700/marathon89.tsv): climb marathon 89 adopted nothing. The only lows were 0049FF38 9 (uninitialized
 read) and 003E8790 10 (the VU_MADDAZ accumulator reorder).
 
+D606 (work/r701/cf-search2.tsv): the control-flow form search MATCHED 0045D0E0, now in src. Its loop ended in
+`if (a) { if (b) { ...; continue; } } p->maskFlags(i, ~1);`. Writing the release call in the else arm of both ifs
+instead of skipping it with continue gives retail's code; the semantics are the same because the call was the last
+statement of the loop body. The other seven rows have nothing below base.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
@@ -1105,7 +1110,6 @@ rotating $s3-$s7.
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 
-| [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
 
 ## Archived research (not a C/C++ target)
 
