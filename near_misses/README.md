@@ -1055,6 +1055,13 @@ drafts. Hand-written switch, guard and ternary forms tie or are worse.
 D608 (work/r703/combined-search.tsv): combining the control-flow, expression, declaration and statement-order
 families scored 7,288 pairs and triples on eight rows. Nothing went below base; the families do not compound.
 
+D609 (work/r704/combined-search2.tsv): a second combined search scored 13,018 combinations on eight more rows and
+adopted two exact forms. 00579F38 goes from 53 to 50: src++ now follows the dst store, and the divisor is computed
+before m. Those are independent loads that retail interleaves, and the dst store still issues first. Draft 0045DBB8 goes
+from 138 to 134 by commuting both l2 sums to uy * uy + ux * ux. All lows for 004AB930 (they swap volatile loads or move
+the VIF1_STAT store) and 004A8CB8 (they hoist the per-pass colour reset, reset out inside the loop, or move the scale
+division into the loop) were rejected.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
@@ -1091,7 +1098,7 @@ rotating $s3-$s7.
 
 | Function | Differing | Instructions | Compiler profile |
 |---|---:|---:|---|
-| [00579F38](func_00579F38.cpp) | 53 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
+| [00579F38](func_00579F38.cpp) | 50 (draft 1 short) | 72 | ee-gcc2.96-no-strict-aliasing |
 | [004522D8](func_004522D8.cpp) | 16 (D508: upstream text with static inline helpers; 13 with do-while macros, rejected) | 54 | ee-gcc2.96-nsa-as2004 |
 | [001024A8](func_001024A8.cpp) | 20 (fork strict, D268: work/r364/cand_001024A8_20.cpp; this upstream text is 14) | 80 | ee-gcc2.96-no-strict-aliasing |
 
