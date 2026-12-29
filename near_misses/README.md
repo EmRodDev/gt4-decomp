@@ -849,6 +849,10 @@ D557 (work/r652/scratch-rewrites15.tsv): fresh rewrites round 15 on the eight lo
 make 0049FF38 20. Inverting 00336068's count test breaks the block layout (55). Reading 003E8790's flags at its use
 gives 15.
 
+D558 (work/r653/marathon61.tsv): marathon 60/61 lows are not adoptable. 0045DBB8 116 adds the old d to pos before
+recomputing it; retail stores m * d and reloads it. Its legitimate pieces (tail store order, a multi-use pr[1]
+local) give 138-139. 004A30B0 86-94 and 004AB930 15 change the return type and move stores.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
