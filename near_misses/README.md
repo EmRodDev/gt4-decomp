@@ -1062,6 +1062,11 @@ from 138 to 134 by commuting both l2 sums to uy * uy + ux * ux. All lows for 004
 the VIF1_STAT store) and 004A8CB8 (they hoist the per-pass colour reset, reset out inside the loop, or move the scale
 division into the loop) were rejected.
 
+D610 (work/r705/combined-search3.tsv): the third combined search scored 7,312 combinations on eight rows. The 004A30B0
+work draft goes from 95 to 94 by declaring u32 *dma = (u32 *)c->cur before if (qwc). Retail loads 0x1F8 in the delay
+slot of the non-likely beqz, so the load runs on both paths, and the single-load form from D446 is kept. The six aligned-diff
+lows on 0057DE48 all hoist int digit = 0 out of the digit loop and were rejected. 004DEDC8 has no compilable context site.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
