@@ -822,6 +822,13 @@ func_003B8460 with the four parameters of its matched definition (140 unchanged)
 without volatile scores 125 but loads through uld/ulw inline asm, which the approved lists do not cover. 004A30B0
 is structurally much closer under ee-gcc2.9-O1 (register-blind 46 against 80) but not row by row. Others unchanged.
 
+D553 (work/r648/4a6788-deep.tsv, 4a30b0-o1.tsv, marathon58.tsv): 004A6788 stays 109; every lower sweep or climb text
+reorders the strip vertices. The 004A30B0 ee-gcc2.9-O1 lead is rejected. Its unit (0x494578) is ee-gcc 2.96
+throughout, sibling 004A3498 matched under 2.96, and O1 folds the per-block A+D bases that retail keeps. O1 only
+looks closer because it does not schedule. ee-gcc 2.96 with scheduling off comes closest (register-blind 42) but
+is not an approved profile and does not match. Marathon 58 lows on 003B8530 and 003E8790 reorder VU0 instructions
+or stores.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
