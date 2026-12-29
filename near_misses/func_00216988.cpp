@@ -1,10 +1,10 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 /* NOT MATCHING: 12 of 303 instructions differ. Not part of the build.
- * D360 (D359 ruling): func_004A6668 declared void, as its matched definition and three matched
- * callers declare it (the old f32 return gave 3 but is an unfaithful signature); 12 is the clean count.
- * D359 (prototype sweep): func_004A2808 takes signed char and func_004A29A8 unsigned char, as their matched definitions declare (func_004A6668: see D360); equal count.
  *
- * What's left: the projected y value. The original keeps it in $f3 for its whole life (its only three
+ * Nine of them are the order in which the arguments of func_004A6668 are set up. An earlier version of
+ * this draft declared that function as returning f32, which hid them (3 of 303); it returns nothing.
+ *
+ * The other three: the projected y value. The original keeps it in $f3 for its whole life (its only three
  * uses are `lwc1 $f3,0x114($sp)`, `neg.s $f20,$f3` and `div.s $f21,$f0,$f3`); this source puts it in
  * $f21, sharing a variable with the quotient `a`. Given its own variable it gets $f2 and z moves to $f3.
  *
@@ -56,8 +56,8 @@ extern "C" void func_00216660(Mtx *, Mtx *);
 extern "C" void func_00216748(Tex *, Tex *);
 extern "C" void func_0049B850(s32, Vec3 *, Vec2 *, s32);
 extern "C" void func_004A1638(s32);
-extern "C" void func_004A2808(signed char, f32);
-extern "C" void func_004A29A8(unsigned char);
+extern "C" void func_004A2808(s32, f32);
+extern "C" void func_004A29A8(s32);
 extern "C" void func_004A2A10(s32);
 extern "C" void func_004A5348(s32);
 extern "C" void func_004A53F8();

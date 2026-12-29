@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-nogcse */
-typedef int s32;
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "types.h"
+#include "sync_session.h"
+#include "peer_message.h"
 
 struct Obj;
 
@@ -15,20 +15,9 @@ struct VtB {
     char pad0[0x38];
     void (*f38)(s32);
 };
-struct VtC {
-    char pad0[0x60];
-    void (*f60)(s32);
-};
 struct VtD {
     char pad0[0x1C];
     int (*f1C)(s32);
-    char pad20[0x6C - 0x20];
-    void (*f6C)(void *);
-};
-struct Sys {
-    char pad0[0x50];
-    char blk[8];
-    s32 unk58;
 };
 struct Arg {
     Obj *self;
@@ -56,15 +45,11 @@ struct Obj {
 
 extern VtA *D_0064B4AC;
 extern VtB *D_0064B4B8;
-extern VtC *D_0064B4BC;
 extern VtD *D_0064B4A8;
-extern VtD *D_0064B4B0;
-extern Sys *D_0064B47C;
 extern s32 D_0064B4F0;
-extern s32 D_0064B4F4;
 
 extern "C" {
-s32 func_00535A48(Obj *);
+s32 func_00535A48(SyncSession *);
 int func_0053A860(void *);
 int func_0053A890(void *, u32 *);
 void *func_005A48D8(void *, int, unsigned int);
@@ -89,7 +74,7 @@ extern "C" s32 func_005354B8(Obj *o)
                 func_0053A860(timer);
                 for (;;) {
                     u32 sp20;
-                    D_0064B4BC->f60(D_0064B4F4);
+                    D_0064B4BC->service(D_0064B4F4);
                     func_0053A890(timer, &sp20);
                     if (sp20 >= 0x1F4) break;
                 }
@@ -112,10 +97,10 @@ extern "C" s32 func_005354B8(Obj *o)
             }
         }
         if (o->unk17C == 0) {
-            func_00535A48(o);
+            func_00535A48((SyncSession *)o);
         }
     }
-    D_0064B4B0->f6C(D_0064B47C->blk);
-    D_0064B47C->unk58 = 0;
+    D_0064B4B0->clear(&D_0064B47C->address50);
+    D_0064B47C->port58 = 0;
     return 0;
 }

@@ -12,6 +12,7 @@
  * them into the received-frame queue and sends one acknowledgement back.
  */
 #include "types.h"
+#include "ack_queue.h"
 
 extern "C" void *memcpy(void *, const void *, unsigned int);
 extern "C" void *memset(void *, int, unsigned int);
@@ -25,25 +26,14 @@ struct MutexLock {
     ~MutexLock() { func_005767C0(m); }
 };
 
-struct IntrSection { s32 depth; s32 enabled; };
-extern "C" void func_00576100(IntrSection *s);
-extern "C" void func_00576140(IntrSection *s);
-struct IntrLock {
-    IntrSection *const s;
-    IntrLock(IntrSection *section) : s(section) { func_00576100(section); }
-    ~IntrLock() { func_00576140(s); }
-};
-
 struct Input { s32 frame; char data[0x7C]; };
 struct Frame { s32 frame; Input inputs[16]; };
 
-struct InputQueue; struct FrameQueue; struct AckQueue;
+struct InputQueue; struct FrameQueue;
 extern "C" void func_0060F378(InputQueue *q, s32 n);
 extern "C" void func_0060F3C8(InputQueue *q, s32 n);
 extern "C" void func_0060F3F0(FrameQueue *q, s32 n);
 extern "C" void func_005F3268(FrameQueue *q, s32 n);
-extern "C" void func_0060F3A0(AckQueue *q, s32 n);
-extern "C" void func_005F3290(AckQueue *q, s32 n);
 struct InputQueue {
     u32 write; u32 read; s32 count; Input entries[8]; s32 pad; IntrSection cs;
     Input &front() { return entries[read]; }
@@ -64,14 +54,6 @@ struct FrameQueue {
     void push(const Frame &f) { IntrLock intr(&cs); back() = f; func_0060F3F0(this, 1); }
     void pop(const s32 &n) { IntrLock intr(&cs); func_005F3268(this, n); }
 };
-struct AckQueue {
-    u32 write; u32 read; s32 count; s32 entries[16]; s32 pad; IntrSection cs;
-    s32 capacity() { return 16; }
-    s32 space() { return capacity() - count; }
-    void commit(const s32 &n) { IntrLock intr(&cs); func_0060F3A0(this, n); }
-    void pop(const s32 &n) { IntrLock intr(&cs); func_005F3290(this, n); }
-};
-
 struct Connection { s32 semaphore; void *inner; };
 extern "C" s32 func_005043F0(Connection *c, void *data, s32 size);
 
@@ -108,7 +90,7 @@ struct Event { char pad[0x30]; };
 extern "C" void func_00574EB0(Event *e);
 extern "C" void func_00574E78(Event *e);
 
-extern "C" long func_00578560();
+#include "ee_time.h"
 extern "C" void func_00578B10(s32 usec);
 inline void sleepFor(const s32 &usec) { func_00578B10(usec); }
 
@@ -261,10 +243,10 @@ extern "C" void func_005024B0(Sync *self)
                 MutexLock lock(&self->mutex);
                 for (Node *node = self->clients.first(); node != 0; node = node->next) {
                     Peer *peer = node->peer;
-                    long start = func_00578560();
+                    long start = (long)func_00578560();
                     s32 ok = 1;
                     while (!peer->send(buf, frameSize)) {
-                        if (func_00578560() - start >= 5000000) {
+                        if ((long)func_00578560() - start >= 5000000) {
                             ok = 0;
                             break;
                         }
@@ -322,7 +304,7 @@ extern "C" void func_005024B0(Sync *self)
             AckQueue *acks = &self->acks;
             s32 ok = 1;
             if (acks->count != 0) {
-                s32 *ack = &acks->entries[acks->read];
+                Ack *ack = &acks->front();
                 Node *node = self->server;
                 if (node != 0) {
                     Peer *peer = node->peer;
