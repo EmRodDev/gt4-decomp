@@ -33,6 +33,8 @@ extern "C" float func_0057D788(float x, float y) {
         mx <<= 1;
         ex--;
     }
+    // Normalize in pairs; the original has a peeled first step followed by
+    // two shift/decrement/test steps in the loop, each checking underflow.
     while (mx <= 0x7FFFFF) {
         mx <<= 1;
         if (--ex == 0)
