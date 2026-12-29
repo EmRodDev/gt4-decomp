@@ -1077,6 +1077,9 @@ D612 (work/r707/bcgen.tsv): a sweep of exact break/continue/loop forms on seven 
 003E8790's goto loops as while/for scores 54-244, and 0058B8E8's goto loop as do/for/while(1) scores 112-120. Retail's
 goto block layout is needed there.
 
+D613 (work/r708/marathon90.tsv): climb marathon 90 adopted nothing. 0049FF38 reached 9 by reading the cfc2 status after
+the ctc2. 003E8790 reached 9 by moving VU_MADDW after VU_QMFC2 and retyping color. Both are rejected classes.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
