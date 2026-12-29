@@ -1048,6 +1048,10 @@ D606 (work/r701/cf-search2.tsv): the control-flow form search MATCHED 0045D0E0, 
 instead of skipping it with continue gives retail's code; the semantics are the same because the call was the last
 statement of the loop body. The other seven rows have nothing below base.
 
+D607 (work/r702/cf-search3.tsv): the control-flow search on 14 more drafts found nothing below base (215 variants).
+cf2.py now has a general cont_else kind, which reproduces the 0045D0E0 match automatically but has no site in these
+drafts. Hand-written switch, guard and ternary forms tie or are worse.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
