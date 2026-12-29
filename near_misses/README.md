@@ -882,6 +882,9 @@ D565 (work/r660/marathon63.tsv): marathon 63 lows were all rejected. 00579F38 31
 ends. 0058B8E8 90 makes i++ unreachable. 004A6AF8 55 changes return types. 003B8530 128 adds memory ops.
 004DEDC8 needs more than the 200 s per-row budget to compile once.
 
+D566 (work/r661/marathon64.tsv): marathon 64 lows were all rejected (added memory ops, changed call arguments,
+constant temps, return types). With a 400 s budget, 004DEDC8 climbs but never steps below 96.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
