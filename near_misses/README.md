@@ -929,6 +929,9 @@ excluded nosched1 profile. Climb marathon 68's lows (0049FF38 9, 003E8790 9/10) 
 D577 (work/r672/loopform-sweep.tsv): exact loop rewrites (for, while or do-while; != against <; countdowns) scored
 equal or worse on every row. 003E8790's goto loops still beat for/while (54).
 
+D578 (work/r673/langmode-sweep.tsv): full C/C++ conversions under every profile. 00216988, 004AB930, 004A6AF8
+and 003B8530 score equal as C. 003E8790 (60), 0045D0E0 (281), 00579F38 (55) and 004A5418 as C++ (206) are worse.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
