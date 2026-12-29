@@ -1,7 +1,9 @@
 # Near misses
 
 Drafts that are close but do **not** match yet. They are not built, not linked and not counted
-as progress. Help closing any of them is welcome.
+as progress. Help closing the remaining C/C++ targets is welcome. Check the
+[live coverage report](https://github.com/gustavocanepa/gt4-decomp/blob/progress/report.json)
+and [coverage map](../knowledge/coverage-map.md) before choosing an address.
 
 To try one:
 
@@ -11,7 +13,7 @@ Notes on what has already been tried are in `knowledge/attempts.jsonl` (search f
 in lowercase); please read them first. When a function matches, send a pull request that adds the
 source under `src/` and removes the draft here. The rules in `tools/asm_policy.py` apply.
 
-This is a snapshot from 2026-12-05.
+The table is a historical draft snapshot (not a fresh compiler check or the current backlog).
 
 The drafts for 00498B28 and 004A7FA8 reproduce the bytes only with a steering form
 (do { } while (0) wrappers, SET64 packet macros, single-use pointer helpers); the counts in the
@@ -1025,8 +1027,14 @@ rotating $s3-$s7.
 | [001CB3A0](func_001CB3A0.cpp) | 139 (fork strict, D389; this upstream text is 177-identical with two never-read strings, not accepted, D448 owner question) | 177 | ee-gcc2.96-no-strict-aliasing |
 | [004AAAF0](func_004AAAF0.cpp) | 13 (fork strict, static inline helpers: work/r607/clean_004AAAF0_13.cpp; this text is 8 with a do-while LIST_REMOVE macro, rejected) | 161 | ee-gcc2.96-no-strict-aliasing |
 | [004AB9C0](func_004AB9C0.c) | 15 | 35 | ee-gcc2.96-no-strict-aliasing |
-| [004AC400](func_004AC400.cpp) | 3 (asm-listed upstream in f1cf565bc as an SDK break stub; not counted as a residual) | 7 | ee-gcc2.96-no-strict-aliasing |
 | [005803E0](func_005803E0.c) | 2 | 21 | ee-gcc2.9-991111 |
 
 | [0045D0E0](func_0045D0E0.cpp) | 10 | 283 | ee-gcc2.96-no-strict-aliasing |
+
+## Archived research (not a C/C++ target)
+
+- [004AC400](func_004AC400.cpp): historical three-instruction-off VU0 random-float draft.
+  The original routine is classified as handwritten assembly in
+  [config/asm_functions.txt](../config/asm_functions.txt) after extensive compiler trials.
+  The draft is retained for reference; it is not an open C/C++ matching task or progress credit.
 
