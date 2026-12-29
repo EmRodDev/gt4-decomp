@@ -992,6 +992,10 @@ below base on 0010D080, 00336068, 003EC2B8, 0049FF38, 004AAAF0, 005B94A0, 004A54
 dependency-respecting order of each straight-line run with memory order held fixed, every legal declaration slot,
 declaration/initializer splits and their combination, about 11,000 variants in all. These rows' gaps are not ordering.
 
+D594 (work/r689/expr-search.tsv): an equivalent-expression search found nothing below base on the same eight rows. It
+tried commutative swaps, bitwise regroups, comparison flips, zero-test forms and compound-assignment forms, as single
+sites and within- and cross-line combinations, about 4,800 variants in all. 003EC2B8 has no operator to rewrite.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
