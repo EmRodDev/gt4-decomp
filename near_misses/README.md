@@ -1013,6 +1013,10 @@ D598 (work/r693/marathon82.tsv): climb marathon 82 adopted nothing. 0049FF38 9 i
 004A6788 103 needs a single-use alias and a loop update of iu0 that changes the interpolation; its clean parts alone
 stay at 109.
 
+D599 (work/r694/marathon83.tsv): climb marathon 83 adopted nothing. Every low came from store or VU reorders,
+aliases, signature changes, added loads, a non-terminating loop or changed semantics: 003B8530 130, 0045DBB8 116,
+004A30B0 85, 00579F38 31/47, 0058B8E8 90, 003E8790 9. The clean part of the 003E8790 low stays at 11.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
