@@ -815,6 +815,13 @@ tie needs a fourth ret reference (return-by-value is identical). 0045D0E0's velo
 forms changed nothing or made it worse. Marathon 57 lows were all semantic, UB, type or temp forms: 0049FF38 9
 reads cfc2 after ctc2, and 003E8790 8 moves VU_MADDAZ after the result read.
 
+D552 (work/r647/scratch-rewrites14.tsv): 004A6788 improves 130 -> 109 clean with the matched sibling 004A3498's
+DMA/VIF header idiom (count expression repeated in the test and the tag words, size local, cur = cur + size + 0x10):
+retail tests 2n == -5 and adds (n << 5) + 0x60, which only that form gives. The 003B8530 clean text now calls
+func_003B8460 with the four parameters of its matched definition (140 unchanged). The near_misses 003B8530 text
+without volatile scores 125 but loads through uld/ulw inline asm, which the approved lists do not cover. 004A30B0
+is structurally much closer under ee-gcc2.9-O1 (register-blind 46 against 80) but not row by row. Others unchanged.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
