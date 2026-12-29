@@ -769,6 +769,14 @@ D545 (work/r640/scratch-rewrites13.tsv):
   break 0,7 is the divide-by-zero trap after div. It needs no asm statement; there is no draft yet.
 - 004A6788, 004A30B0 and 004A8CB8 found no gain.
 
+D546 (work/r641/0057de48-draft.tsv):
+- 004A6AF8 59/87 clean is accepted. The unused set2 helper was removed and the score is unchanged
+  (work/r641/clean_004A6AF8_59.cpp).
+- 0057DE48 has a first complete draft: 896/930, memory ops 119 = 119, oracle 75 unaligned
+  (work/r641/clean_0057DE48_partial.cpp). It is ee-gcc2.96 C++: the sink is a class whose vtable has format() at
+  0x10 and put() at 0x18. What remains is register allocation (retail keeps ap in $fp and spills prefix, expch,
+  plen and rpad), the order of the %F exponent-bias shifts, the prefix loop's compare, and delay-slot branch choices.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
