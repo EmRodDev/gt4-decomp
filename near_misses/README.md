@@ -1017,6 +1017,13 @@ D599 (work/r694/marathon83.tsv): climb marathon 83 adopted nothing. Every low ca
 aliases, signature changes, added loads, a non-terminating loop or changed semantics: 003B8530 130, 0045DBB8 116,
 004A30B0 85, 00579F38 31/47, 0058B8E8 90, 003E8790 9. The clean part of the 003E8790 low stays at 11.
 
+D600 (work/r695/): consistency checkpoint and residual audit. The build report, progress measures, README line, tests
+(157 OK) and source inventory agree with the canonical hashes, so no rebuild was needed. The audit refreshes all 146
+residuals in blocked-audit.tsv, fixing 29 stale fields. Blocker classes (blocker-summary.tsv): hand-written 55,
+vector-mmi 43, other 27, fpu-acc 7, volatile-shared 5, packet-macro 3, fragment 2, non-C 2, gp-sdk 2. Climb marathon
+84 adopted nothing: 004A0F68 49 comes only from a *(&...) steering spelling, and 004A8CB8 132 calls func_004A8BB0
+out of retail's order.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
