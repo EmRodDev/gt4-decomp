@@ -893,6 +893,10 @@ D568 (work/r663/marathon65.tsv): deep marathon 65 (16/60/6/6, 400 s per arm) on 
 lows, both wrong. 003E8790 8 moves VU_MADDAZ after the result read, and 0049FF38 9 reads VU0 status after
 writing it. Their memory order matches, but the computation changes. The other six rows did not improve.
 
+D569 (work/r664/scratch-rewrites17.tsv): object/method rewrites (member functions, small classes, inline helpers in
+each unit's style) score equal when they fully inline (00216988 12, 003E8790 11, 004AB9C0 15) and worse otherwise.
+004AAD78, a matched sibling of 004AAAF0, uses the if (old >= 0) append form.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
