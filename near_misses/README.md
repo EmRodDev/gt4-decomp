@@ -901,6 +901,11 @@ D570 (work/r665/oracle-aim7.tsv): oracle-aim round 7 wrote 399 variants for eigh
 0049FF38 the 12s reorder statements that the oracle certifies as already in retail order, and in 00579F38 the lows
 read the wrong byte or move a table load across the byte store. 00216988's order notes are all in the prologue.
 
+D571 (work/r666/0057de48-draft5.tsv): 0057DE48's safe partial (work/r666/clean_0057DE48_partial.cpp) improves from
+163/62 to 156/55 aligned/register-blind (oracle aligned 135 -> 131). The int and short arms now load straight into
+sval and mask it for val, as retail does, and l sets size = 2 before testing for ll. A match still needs the UB fmt[1]
+pre-read (owner question). Also open: the base/sval and digits/q register order and the fixed-block movz.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
