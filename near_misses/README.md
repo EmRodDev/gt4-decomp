@@ -1084,6 +1084,10 @@ D614 (work/r709/taildup-sweep.tsv): a second shared-tail pass (duplicating or fa
 nothing below base. 003E8790 with the fallback duplicated scores 22; 0045DBB8 with tails factored scores 183-194;
 0058B8E8 with the increments in every case scores 118.
 
+D615 (work/r710/cert-liveness2.tsv): oracle certificates and 26 natural drafts aimed at the certified allocation and
+priority decisions found nothing below base. 003EC2B8 and 005B94A0 need a priority change that no natural form gives.
+0049FF38's address pair, 004AA168's mask complement and 001024A8's word loads do not follow from any tried spelling.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
