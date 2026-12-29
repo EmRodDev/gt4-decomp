@@ -829,6 +829,13 @@ looks closer because it does not schedule. ee-gcc 2.96 with scheduling off comes
 is not an approved profile and does not match. Marathon 58 lows on 003B8530 and 003E8790 reorder VU0 instructions
 or stores.
 
+D554 (work/r649/type-audit2.tsv): a prototype and type audit of the 28 other residual clean texts against matched
+sources and include/ headers found two unfaithful declarations. 00336068 declared func_00578560 as long; it now
+uses include/ee_time.h (u64) and casts the elapsed time to long, as retail's signed slti needs. 004A0F68 now uses
+the shared dma_channel.h table. Scores are unchanged. Every argument-count conflict (0010D080 func_004F8770 and
+func_0044CB10, 001CB3A0 func_005543A0) is confirmed by the retail call sites; the matched definitions just ignore
+or lack the parameter.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
