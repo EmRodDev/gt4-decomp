@@ -858,6 +858,9 @@ comparing count against an uninitialised variable (UB). That confirms retail com
 compiler cannot prove is 1. 0049FF38 8 reuses status for the constant 4. 00216988 cannot be fed to the permuter
 (class constructor).
 
+D560 (work/r655/marathon62.tsv): marathon 62 repeated the known rejected classes. 001024A8 19 needs a single-use alias
+that reorders the case-1 stores. 0045DBB8 118, 004A30B0 87 and 004AB930 15 change the return type and move stores.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
