@@ -865,6 +865,10 @@ D561 (work/r656/oracle-aim6.tsv): oracle-aim round 6 found no gain on the eight 
 improving variant (004A30B0 93) declares the void function int without a return. Hand rewrites at the named sites
 gave equal or worse scores. These were 004A0F68's unlink branch order and loop form, and 004A6AF8's coordinate placement.
 
+D562 (work/r657/twin-scan3.tsv): donor scan round 3 on the 26 "other" rows found three new same-unit donors.
+These are 004A5688, 004A6290 and 004A7FA8, all macro donors. Their idioms gave equal or worse scores: 004A6788's
+header order 109, 004A5418's Unaligned32 mask push 155, and 004A8CB8's SET32 registers (extra stores) or for loop 169.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
