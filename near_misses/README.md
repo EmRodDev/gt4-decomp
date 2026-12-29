@@ -952,6 +952,9 @@ aliases. Without aliases, writing its case-1 stores in retail's order scores 20 
 D584 (work/r679/marathon73.tsv): climb marathon 73 adopted nothing. Its lows on 0049FF38, 004A6AF8, 00579F38 and
 004A6788 reorder stores or calls, change signatures, add aliases or change semantics.
 
+D585 (work/r680/const-sweep.tsv): const qualifiers on read-only pointers, backed by matched prototypes, score
+exactly equal on all 8 rows. Pointer const does not change code generation here.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
