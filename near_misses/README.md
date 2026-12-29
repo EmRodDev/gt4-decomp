@@ -878,6 +878,10 @@ is retail's if (last >= 0) blocks[last].next = k; else freeHead = k. That form s
 also has an unexplained nop after that store. 0045D0E0's original reloads vel.x/vel.y after storing them; no tested
 form reproduces that.
 
+D565 (work/r660/marathon63.tsv): marathon 63 lows were all rejected. 00579F38 31 loops on dst != dst + n, which never
+ends. 0058B8E8 90 makes i++ unreachable. 004A6AF8 55 changes return types. 003B8530 128 adds memory ops.
+004DEDC8 needs more than the 200 s per-row budget to compile once.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
