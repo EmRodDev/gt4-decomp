@@ -978,6 +978,15 @@ stores, change signatures, add memory ops or change the semantics.
 D591 (work/r686/marathon78.tsv): climb marathon 78 adopted nothing. 0049FF38 reaches 9 only by reading $vi28 after the
 ctc2, as before. 003E8790 reaches 10 only by moving VU_MADDAZ after VU_MADDW, which changes the result.
 
+D592 (work/r687/45d0e0-cleanroom.tsv, 004a30b0-facts.tsv, marathon79.tsv): a from-scratch 0045D0E0 reaches 256 of 283.
+It ends up with the current draft's structure (V2 operators, a dir reference, the same frame and induction registers).
+The current draft's 10 come from two places. In 8 of them retail reloads vel.x and vel.y through &vel after the vel.y
+store, where the draft reuses the register. The other 2 are the -2 mask and the obj+8 base swapping $s3 and $s4. None of
+the natural respellings tried (set(), a vel reference, direct fields, a constructor) fixes either. Each one disturbs
+register allocation (57-271); an if/else form scores the same 10. 004A30B0's symbol is 384 bytes, 96 instructions, and
+ends with the dirty store in the jr delay slot. D574's boundary note was wrong: the draft is 93 instructions long.
+Climb marathon 79 adopted nothing.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
