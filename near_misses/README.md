@@ -1032,6 +1032,10 @@ D602 (work/r697/marathon86.tsv): climb marathon 86 adopted nothing. 0058B8E8 98 
 (rejected class; the symmetric form scores 113), and 0058B8E8 90 places i++ after break. The 004A6AF8, 004A8CB8 and
 004A6788 lows change signatures, store order, the loop-invariant division or the interpolation.
 
+D603 (work/r698/marathon87.tsv): climb marathon 87 adopted nothing. The lows repeat rejected classes: the 004A0F68
+*(&...) spelling, store reorders, signature changes, constant temps and the 004A8CB8 loop-invariant move. All six
+orders of 004A8CB8's three reciprocals score 153.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
