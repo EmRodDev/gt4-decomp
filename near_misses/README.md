@@ -844,6 +844,11 @@ D556 (work/r651/stacking-sweeps7.tsv): stacking sweeps pass 7 gave 0 improving c
 004A6788 (extra sweeps only) and 004A5418. 004A6AF8, 004DEDC8, 0045DBB8 and 004A30B0 were skipped as byte-identical
 to texts swept in D541/D550.
 
+D557 (work/r652/scratch-rewrites15.tsv): fresh rewrites round 15 on the eight lowest rows gained nothing.
+005B94A0 stays an allocation-only 8 (cursor, scoped entry and handler-local forms 8-18). Up-front register pointers
+make 0049FF38 20. Inverting 00336068's count test breaks the block layout (55). Reading 003E8790's flags at its use
+gives 15.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
