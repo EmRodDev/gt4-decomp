@@ -1,96 +1,78 @@
 /* compiler: ee-gcc2.96-nsa-g */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-struct G { char pad[0x104]; u32 id; };
-struct Range { char pad[0x10]; u32 base; u32 count; };
-struct T { char pad[0xa5f8]; int flags[256]; };
-struct Clock { char pad[0x5C]; int now; };
-struct Sub { char b[8]; };
-struct Rec {
-    u8 state, z1, z2, type, z4, z5;
-    char pad6[2];
-    u32 owner;
-    char padC[4];
-    char *start, *end, *limit;
-    char pad1C[4];
-    int rate;
-    char pad24[2];
-    u16 chunk;
-    int stamp;
-    Sub sub;
-    u32 size;
-    char pad38[4];
-    char *source;
-};
-extern G *D_00854150;
-extern T *D_0064B4B4;
-extern Clock *D_0064B47C;
-extern char D_00853E38[];
-extern "C" Range *func_0051B8A8(G *, u32);
-extern "C" int func_00515F98(u32 *, G *);
-extern "C" Rec *func_00515EE8(int);
-extern "C" int func_00538530(Sub *, u32 *);
-extern "C" int func_00518418(char *, int, int);
-extern "C" int func_00532588(G *, u32, int, int, char *);
-extern "C" int func_005380D8(Sub *, u32);
-extern "C" int func_00538418(Sub *, int);
-extern "C" void *func_005A4724(void *, const void *, u32);
-extern "C" void func_00531738(char **);
-extern "C" void func_00538068(Sub *);
-extern "C" void func_00518540(u32, u32);
+#include "sync_entry.h"
+#include "player_range.h"
+#include "peer_message.h"
 
-static inline Clock *&clock() { return D_0064B47C; }
+/* Sends the data waiting in the local player's streams (inferred). Each open stream is given at
+ * most one message (type 0xE), of no more than its chunk size and 0xFF bytes, and only when that
+ * stays within its byte rate, plus 2%, for the time since the last one. A stream that is marked
+ * as closing and has nothing left to send is released and announced with func_00518540. */
+extern SyncSession *D_00854150;
+extern char D_00853E38[];
+extern "C" PlayerRange *func_0051B8A8(void *, unsigned int);
+extern "C" int func_00515F98(int *, SyncSession *);
+extern "C" StreamRecord *func_00515EE8(unsigned int);
+extern "C" int func_00538530(void *, unsigned int *);
+extern "C" int func_00518418(char *, int, int);
+extern "C" int func_00532588(void *, int, int, int, const void *);
+extern "C" int func_005380D8(void *, unsigned int);
+extern "C" int func_00538418(void *, int);
+extern "C" void *func_005A4724(void *, const void *, unsigned int);
+extern "C" void func_00531738(void *);
+extern "C" int func_00538068(void *);
+extern "C" void func_00518540(unsigned int, unsigned int);
 
 extern "C" void func_005186A8(void) {
-    u32 id = 0x100;
-    u32 n;
-    u32 i;
-    u32 size;
-    Range *range;
-    G *g = D_00854150;
-    if (g == 0) return;
-    range = func_0051B8A8(g, g->id);
+    int host = 0x100;
+    unsigned int waiting;
+    unsigned int i;
+    SyncSession *session = D_00854150;
+    if (session == 0) return;
+    PlayerRange *range = func_0051B8A8(session, session->id);
     if (range == 0) return;
-    if (range->base >= 0x200) return;
-    if (func_00515F98(&id, g) != 0) return;
-    if (id >= 0x40) return;
+    if (range->start >= 0x200) return;
+    if (func_00515F98(&host, session) != 0) return;
+    if ((unsigned int)host >= 0x40) return;
     for (i = 0; i < range->count; i++) {
-        u32 index = i + range->base;
-        Rec *rec = func_00515EE8(index);
-        if (rec == 0) continue;
-        if (rec->state != 2) continue;
-        u32 owner = rec->owner;
-        if (D_0064B4B4->flags[rec->type] && g->id != id) {
-            owner = rec->z5 ? id : owner;
+        unsigned int index = i + range->start;
+        StreamRecord *record = func_00515EE8(index);
+        if (record == 0) continue;
+        if (record->state != 2) continue;
+        unsigned int target = record->owner;
+        if (D_0064B4B4->hostedStreams[record->type] && session->id != host) {
+            if (record->viaHost) target = host;
         }
-        if (&rec->sub == 0) continue;
-        Sub *sub = &rec->sub;
-        n = 0;
-        if (func_00538530(sub, &n) != 0) continue;
-        if (n != 0) {
-            u32 chunk = rec->chunk;
-            int stamp = rec->stamp;
-            if (!(chunk < n)) chunk = n;
-            u32 length = 0xFF;
+        /* Defensive embedded-stream check retained by the original compiler.
+         * The same comparison against record + 0x2C occurs in 00518620 and
+         * 00518C80; for a valid record this cannot reject it. The exact
+         * original source spelling is not known. */
+        if (&record->stream == 0) continue;
+        waiting = 0;
+        if (func_00538530(&record->stream, &waiting) != 0) continue;
+        if (waiting != 0) {
+            int elapsed = D_0064B47C->time - record->stamp;
+            unsigned int chunk = record->chunk < waiting ? record->chunk : waiting;
+            unsigned int length;
             if (chunk < 0x100) length = chunk;
-            int elapsed = clock()->now - stamp;
-            n = length;
-            size = length;
-            if (size * 1000 < rec->rate * elapsed * 1.02) {
-                if (func_00532588(g, owner, 0xE, func_00518418(D_00853E38, index, length), D_00853E38) == 0) {
-                    rec->stamp = clock()->now;
-                    size = func_005380D8(sub, n);
-                    func_00538418(sub, 1);
-                    func_005A4724(rec->start, rec->source, rec->size);
+            else length = 0xFF;
+            waiting = length;
+            /* Bytes to send: the data alone for the rate check, then with the packet header. */
+            unsigned int size = length;
+            if (size * 1000 < record->rate * elapsed * 1.02) {
+                size = func_00518418(D_00853E38, index, size);
+                if (func_00532588(session, target, 0xE, size, D_00853E38) == 0) {
+                    record->stamp = D_0064B47C->time;
+                    func_005380D8(&record->stream, waiting);
+                    func_00538418(&record->stream, 1);
+                    func_005A4724(record->base, record->stream.data, record->stream.capacity);
                 }
             }
-        } else if (rec->z4 != 0) {
-            func_00531738(&rec->start);
-            func_00538068(sub);
-            rec->start = 0;
-            rec->state = 1;
-            func_00518540(owner, index);
+        } else if (record->closing != 0) {
+            func_00531738(&record->base);
+            func_00538068(&record->stream);
+            record->base = 0;
+            record->state = 1;
+            func_00518540(target, index);
         }
     }
 }

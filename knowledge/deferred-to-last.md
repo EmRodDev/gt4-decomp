@@ -23,7 +23,7 @@ tries anyway). When their turn comes:
 |---|---|---|
 | 0058a280, 0058a4a8, 0058a5f8, 0058a668, 0058ab08 | inflate: bit reader and main loop | borrow `s5`-`s7`, jump into each other; one function cut in pieces? gzip/zlib source |
 | 0058ac20 | fragment | uses caller's `s3`-`s7` and `ra` |
-| 0058b2b0, 0058b370 | syscall stub tables | `break` / `addiu $zero,n` pairs: check against `config/asm_functions.txt` |
+| 0058b2b0, 0058b370 | syscall stub tables | Verified original hand-written trap runs on 2026-12-27; excluded from C targets, see [break-stub audit](break-stub-audit.md). No new source recovery. |
 | 0057f768 | soft-double divide | trapping `daddi`/`dsub`, `movz` chains, `t5`-`t9`; ~100 instructions off whatever the profile |
 | 0057f3c0 | saturating double bits to u64 | fully if-converted `daddi`/`movz`/`movn` |
 | 0057fa98 | `fixdfsi` | trapping `daddi`/`dsub`, branchless `movz` chains |
@@ -36,7 +36,6 @@ tries anyway). When their turn comes:
 | 004a7438 | fragment of the VU0 graphics code | keeps `ra` in `$t2` and returns with `jr $t2` |
 | 004a74a0, 004a747c, 004a7454, 004a7890, 004a7844, 004a7a54, 004a7a00, 004a7988, 004a79b0, 004a79d8, 004a5f00 | libvu0 (`sceVu0*`): unit matrix, transpose matrix, sincos, ... | Opus (V2, oracle) 2026-10-18: hand-scheduled; `lui`/`addiu`/`sb` and `ld ra` sit between VU instructions that are scheduling barriers for ee-gcc 2.96; local-alloc gives `$v0` to the constant (priority 10000) over the base (3333). Probably Sony's libvu0, multi-instruction inline asm in the SDK source. |
 | 004a7350 | hand-written assembly called by 004a7988 | `ori $t0,$t0,0x0`, fixed registers, same file as the 004a7438 fragment |
-| 005b2808 | SDK (ee-gcc2.9) handler install: `old = h.func; h.arg = arg; h.func = func; D_00889A80 = $gp` | opus-solo 2026-10-23: 2 of 40 off, build/drafts/func_005B2808.v2.c. The original's `sw $gp` sits in a branch delay slot; reorg never puts an asm insn in a delay slot, so the original read `$gp` through a global register variable (`register void *gp asm("$28")`), which tools/asm_policy.py refuses as register pinning. A one-instruction `asm("sw $gp, %0" : "=m"(...))` gives everything else; whether a global `$gp` variable is acceptable for SDK code is the owner's call. |
 
 ## Assembly-looking functions found 2026-10-23 (opus-solo), left open
 
@@ -60,7 +59,6 @@ flags, and a permuter sweep), so re-attempting from source shape is not worth tr
 |---|---|---|
 | 0058d140 | `(x>>4)*6`: original `mult $zero,$v1,$a0` + `mflo $v1` (product through HI/LO); ours `mult $v1,$v1,$a0` (R5900 3-operand, one instruction shorter). | ee-gcc 2.96 and 2.9-both-assemblers emit the 3-op form; `-march=` is rejected (ee-gcc is EE-hardcoded); no plain MIPS gcc is installed. Permuter plateau = exactly 60 (one reordering). *Partly useful:* a variable factor (`u16 six=6`) forces `mult` over strength-reduced shifts (4/8 → 6/7) — but that is a source note, not a match. |
 | 004c5018 | loop test rotated to the bottom (`bltzl` back-edge) where retail keeps a top test (`bgez` exit + `b` back); retail re-reads `*p` twice (`lhu $v0` test, `lhu $a0` arg) and returns `n` from two sites; ours CSEs one `lhu` and merges the return. | nine loop shapes (`while`, `if(*)while`, `for(;;)`, early-return, `do{}while(1)`, compound `*p && f(*p++)<0`, explicit `goto`, double-`return n`); `nogcse`/`nsa` markers. gcc rotates them all. Best 11/19. |
-| [00549258](00549258/README.md) | The second field address uses `$a0` instead of `$v0`. | A shared cursor and tied unaligned loads recover the instruction order. Three register fields differ in 28 instructions. |
 
 **Permuter metric (why a "10/28" draft scores ~1150 there):** the permuter scores penalty
 edit-distance (INSERTION/DELETION 100, REORDERING 60, REGALLOC 5) over the full alignment, not the

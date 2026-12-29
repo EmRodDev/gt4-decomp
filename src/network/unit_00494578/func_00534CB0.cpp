@@ -1,14 +1,14 @@
-struct Pair { unsigned int a,b; };
-struct Entry { Pair p; int n,z,arg,time; int *obj; unsigned int idx; };
+#include "peer_message.h"
+#include "sync_session.h"
+
+struct Entry { PeerAddress p; int n,z,arg,time; int *obj; unsigned int idx; };
 struct Msg { int a; signed char idx,kind; char pad[10]; };
-struct Global { char pad[0x6c]; int n; };
 extern Entry D_008A05B0[];
-extern Global *D_0064B47C;
 extern "C" int func_00534A08() throw();
 extern "C" int func_00531CA8() throw();
 extern "C" int func_0052EAF8(signed char,int *,unsigned int,int,int,int,Msg *) throw();
-extern "C" Pair *func_00535C88(int *,unsigned int);
-extern "C" Pair func_00535D78(int *);
+extern "C" SyncPeer *func_00535C88(SyncSession *,unsigned int);
+extern "C" PeerAddress func_00535D78(int *);
 extern "C" int func_00534CB0(int *obj,unsigned int idx,int arg) {
     Msg m;
     if (!obj) return 23;
@@ -22,18 +22,18 @@ extern "C" int func_00534CB0(int *obj,unsigned int idx,int arg) {
     func_0052EAF8(-128,obj,idx,0,1,8,&m);
     int n;
     if (idx == 65535) {
-        Pair p = func_00535D78(obj);
-        Global *g = D_0064B47C;
+        PeerAddress p = func_00535D78(obj);
+        NetworkSettings *g = D_0064B47C;
         e->obj=0;
         e->p=p;
-        n=g->n;
+        n=g->messagePort;
         e->idx=64;
     } else {
-        Pair *p = func_00535C88(obj,idx);
+        SyncPeer *p = func_00535C88((SyncSession *)obj,idx);
         if (!p) return 23;
-        e->p=*p;
+        __builtin_memcpy(&e->p,&p->address,8);
         e->obj=obj;
-        n=*((int *)(p+1));
+        n=p->word8;
         e->idx=idx;
     }
     e->n=n; e->arg=arg; e->z=0;

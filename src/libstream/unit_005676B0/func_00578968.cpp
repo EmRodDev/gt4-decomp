@@ -1,72 +1,66 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
-struct Range { unsigned start, size; };
-struct P8 { char *a; int b; P8() {} P8(char *x, int y) : a(x), b(y) {} };
-struct ThreadParam {
+/* Creates a thread object for a callback. The thread's stack is the given buffer, or a newly allocated block when the
+ * buffer has no address (0x2000 bytes when it has no size). The block is aligned to 16 bytes and the thread object
+ * itself is placed at the top of it. The EE thread is created, retrying until the kernel accepts it. Returns the
+ * object; its id is the kernel thread id tagged with a 16-bit generation count, which func_00578618 checks. */
+#include "libstream/thread.h"
+
+typedef unsigned int size_t;
+inline void *operator new(size_t, void *where) throw() { return where; }
+
+struct ThreadParameters {
     int status;
     void (*entry)(void *);
-    char *stack;
-    int stackSize;
-    void *gp;
-    int priority;
-    char pad18[0x18];
+    void *stack;
+    int stack_size;
+    void *global_pointer;
+    int priority, initial_priority;
+    unsigned int attributes;
+    const char *option;
+    int wait_type, wait_id, wakeup_count;
 };
-struct Thread {
-    char pad0[0x30];
-    unsigned handle;
-    char pad34[4];
-    P8 arg;
-    char pad40[4];
-    int ownsStack;
-    P8 stack;
-};
-extern "C" Range *func_00579CB8(Range *out, const Range *in, unsigned align);
-extern "C" void *func_00578CF0(int a, int b);
-extern "C" int func_005785F0(int priority);
-extern "C" void func_00574FC8(Thread *t, int v);
-extern "C" void func_00577F80(void);
-extern "C" int func_005ADAA0(ThreadParam *param);
-extern "C" void *func_005A48D8(void *, int, unsigned);
-extern "C" void func_005786F0(void *);
+extern int D_00874950[];
 extern char D_006DDDF0[];
-extern unsigned D_00874950[];
+extern "C" void func_005786F0(void *thread);
+extern "C" void *memcpy(void *, const void *, unsigned int);
+extern "C" void *memset(void *, int, unsigned int);
+extern "C" int func_005ADAA0(ThreadParameters *param);
+extern "C" void func_00577F80(void);
 
-/* Creates a thread whose control block sits at the top of its (optionally allocated) stack. */
-extern "C" Thread *func_00578968(const P8 *arg, const Range *stack, int priority) {
-    int owns = 0;
-    char *base = (char *)stack->start;
-    unsigned size = stack->size;
-    if (size == 0) size = 0x2000;
-    if (base == 0) {
-        base = (char *)func_00578CF0(0x10, size);
-        owns = 1;
+extern "C" Thread *func_00578968(const ThreadDescriptor &callback, const StackWords &buffer, int priority) {
+    unsigned size = buffer.byteSize;
+    char *mem = reinterpret_cast<char *>(buffer.baseAddress);
+    int owned = 0;
+    if (size == 0)
+        size = 0x2000;
+    if (mem == 0) {
+        mem = (char *)func_00578CF0(0x10, size);
+        owned = 1;
     }
-    Range want;
-    want.start = (unsigned)base;
-    want.size = size;
-    Range got;
-    func_00579CB8(&got, &want, 0x10);
-    ThreadParam param;
-    unsigned header = 0x50;
-    unsigned usable = 0;
-    if (got.size > header) usable = got.size - header;
-    char *top = (char *)got.start;
-    func_005A48D8(&param, 0, sizeof(param));
+    MemoryRange block(mem, size);
+    MemoryRange aligned = func_00579CB8(block, 0x10);
+    unsigned objectSize = sizeof(Thread);
+    unsigned stackSize = aligned.size > objectSize ? aligned.size - objectSize : 0;
+    char *stack = aligned.start;
+    ThreadParameters param;
+    memset(&param, 0, sizeof(param));
     param.entry = func_005786F0;
-    param.gp = D_006DDDF0;
-    param.stack = top;
-    param.stackSize = usable;
-    Thread *t = (Thread *)(top + usable);
+    param.stack = stack;
+    param.stack_size = stackSize;
+    param.global_pointer = D_006DDDF0;
     param.priority = func_005785F0(priority);
-    if (t) func_00574FC8(t, 0);
+    Thread *t = new (stack + stackSize) Thread(0);
     int id;
     while ((id = func_005ADAA0(&param)) == -1)
         func_00577F80();
-    unsigned gen = D_00874950[id];
+    int gen = D_00874950[id];
     gen = (gen + 1) & 0xFFFF;
     D_00874950[id] = gen;
-    t->handle = id | (gen << 8);
-    t->arg = *arg;
-    t->ownsStack = owns;
-    t->stack = P8(base, usable);
+    t->id = id | (gen << 8);
+    // Copy the two EE address words into the typed callback object (both size 8).
+    // This is the creation ABI, not a claim that addresses are 32-bit on a native PC.
+    memcpy(&t->callback, &callback, sizeof(callback));
+    t->ownsStack = owned;
+    t->stack = MemoryRange(mem, stackSize);
     return t;
 }

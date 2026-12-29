@@ -1,7 +1,7 @@
 /* compiler: ee-gcc2.96-no-strict-aliasing */
 typedef int s32; typedef unsigned int u32; typedef unsigned char u8;
 extern "C" void free(int) throw();
-extern "C" char *func_00575E60(int, unsigned);
+extern "C" void *func_00575E60(int align, unsigned size);
 extern "C" char *func_005CDD50(char *, unsigned, const char *);
 struct Vec {
  int allocator; char *first,*last,*limit; char spare[16];
@@ -11,7 +11,7 @@ struct Vec {
 static inline int get(const int &v) {return v;}
 static inline char *init(Vec *v,unsigned n) {
  v->first=0; v->last=0;v->limit=0;
- char *p=n ? func_00575E60(64,n) : 0;
+ char *p=n ? (char *)func_00575E60(64,n) : 0;
  v->first=p; v->last=p;v->limit=p+n;
  return p;
 }
@@ -31,7 +31,7 @@ extern "C" s32 func_004359A8(void *);
 extern "C" void func_00435630(void *);
 extern "C" s32 func_001CE868(void *, void *, void *, s32, s32) throw();
 extern "C" char *func_001CE460(void *, char *) throw();
-extern "C" unsigned long func_00578560(void);
+#include "ee_time.h"
 extern "C" u32 func_00572C90(void *, u32);
 extern "C" int func_005792E8(void *, s32);
 extern "C" u32 func_00579330(void *);
