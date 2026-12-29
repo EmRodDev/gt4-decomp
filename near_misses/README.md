@@ -935,6 +935,10 @@ and 003B8530 score equal as C. 003E8790 (60), 0045D0E0 (281), 00579F38 (55) and 
 D579 (work/r674/marathon69.tsv): climb marathon 69 adopted nothing. Every low (003E8790 8, 004A6AF8 55, 0058B8E8 89,
 004A6788 101, 0045DBB8 119, 004A8CB8 143) changes a signature, reorders stores or VU ops, or changes semantics.
 
+D580 (work/r675/slots-sweep.tsv): oracle slots finds no source-level branch form behind the remaining gaps, and the
+exact branch rewrites score equal or worse. In 004A5418, PUSH(u32, p, &mask) as the final copy brings memory order
+closer but scores 82.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
