@@ -747,6 +747,14 @@ D542 (upstream sync with 819d40a10, work/r637/):
   - 001FDE68, 0049D970, 004A03C0 and 004A5688 use multi-statement do-while(0) macros.
   - 0057FFB0 declares two thread-shared globals volatile.
 
+D543 (work/r638/recon.tsv, scratch-rewrites11.tsv):
+- Reconciliation:
+  - 003F8D70 is matched upstream (DynamicsConductorLicense::LicenseRunTimeJudge): row and file removed.
+  - 004AC400 is asm-listed upstream: row kept with a note.
+  - Counts corrected: 001024A8 upstream text 14; 003B8EA0 166 clean; 003B8530 140 clean.
+- Fresh rewrites of 0010D080, 003EC2B8, 005B94A0, 00336068, 0049FF38, 00216988, 00579E00 and 004A5418 found no
+  gain. 003EC2B8 is certified as one register-allocation decision.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
