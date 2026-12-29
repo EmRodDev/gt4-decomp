@@ -869,6 +869,10 @@ D562 (work/r657/twin-scan3.tsv): donor scan round 3 on the 26 "other" rows found
 These are 004A5688, 004A6290 and 004A7FA8, all macro donors. Their idioms gave equal or worse scores: 004A6788's
 header order 109, 004A5418's Unaligned32 mask push 155, and 004A8CB8's SET32 registers (extra stores) or for loop 169.
 
+D563 (work/r658/context-sweep.tsv): compile context does not move these rows. throw() on callee declarations changes
+nothing, because none of the eight has EH cleanups. 00216988 already declares throw() exactly as its sibling 00216748.
+Project-header forms (types.h, dma_channel.h) score equal. 004A5418 as C++ is 151.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
