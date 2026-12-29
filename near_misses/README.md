@@ -897,6 +897,10 @@ D569 (work/r664/scratch-rewrites17.tsv): object/method rewrites (member function
 each unit's style) score equal when they fully inline (00216988 12, 003E8790 11, 004AB9C0 15) and worse otherwise.
 004AAD78, a matched sibling of 004AAAF0, uses the if (old >= 0) append form.
 
+D570 (work/r665/oracle-aim7.tsv): oracle-aim round 7 wrote 399 variants for eight rows; every low breaks a rule. In
+0049FF38 the 12s reorder statements that the oracle certifies as already in retail order, and in 00579F38 the lows
+read the wrong byte or move a table load across the byte store. 00216988's order notes are all in the prologue.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
