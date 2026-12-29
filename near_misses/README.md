@@ -996,6 +996,10 @@ D594 (work/r689/expr-search.tsv): an equivalent-expression search found nothing 
 tried commutative swaps, bitwise regroups, comparison flips, zero-test forms and compound-assignment forms, as single
 sites and within- and cross-line combinations, about 4,800 variants in all. 003EC2B8 has no operator to rewrite.
 
+D595 (work/r690/marathon80.tsv): climb marathon 80 adopted nothing. 0049FF38 reaches 9 only with status read
+uninitialized. 004A6788 reaches 101 only by reordering the vertex stores and reusing iu0 as the running u, which
+changes the interpolation.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
