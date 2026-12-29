@@ -1000,6 +1000,11 @@ D595 (work/r690/marathon80.tsv): climb marathon 80 adopted nothing. 0049FF38 rea
 uninitialized. 004A6788 reaches 101 only by reordering the vertex stores and reusing iu0 as the running u, which
 changes the interpolation.
 
+D596 (work/r691/lastmile.tsv, marathon81.tsv): the last-mile work changed neither row. 003EC2B8 stays 7: no natural
+form gives ret a fourth reference or lengthens value's live range, so value (2 refs, live 13) is still allocated
+before ret (3 refs, live 22). 0010D080 stays 2: every coherent pointer or reference form stores part[0].a through the
+copy base $a2. Climb marathon 81 found only the known rejected 0049FF38 9.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
