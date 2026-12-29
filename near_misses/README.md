@@ -873,6 +873,11 @@ D563 (work/r658/context-sweep.tsv): compile context does not move these rows. th
 nothing, because none of the eight has EH cleanups. 00216988 already declares throw() exactly as its sibling 00216748.
 Project-header forms (types.h, dma_channel.h) score equal. 004A5418 as C++ is 151.
 
+D564 (work/r659/scratch-rewrites16.tsv): fresh rewrites round 16 gained nothing. 004AAAF0's appendFree branch sense
+is retail's if (last >= 0) blocks[last].next = k; else freeHead = k. That form scores 28 against 13 because retail
+also has an unexplained nop after that store. 0045D0E0's original reloads vel.x/vel.y after storing them; no tested
+form reproduces that.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
