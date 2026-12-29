@@ -861,6 +861,10 @@ compiler cannot prove is 1. 0049FF38 8 reuses status for the constant 4. 0021698
 D560 (work/r655/marathon62.tsv): marathon 62 repeated the known rejected classes. 001024A8 19 needs a single-use alias
 that reorders the case-1 stores. 0045DBB8 118, 004A30B0 87 and 004AB930 15 change the return type and move stores.
 
+D561 (work/r656/oracle-aim6.tsv): oracle-aim round 6 found no gain on the eight recently changed texts. The only
+improving variant (004A30B0 93) declares the void function int without a return. Hand rewrites at the named sites
+gave equal or worse scores. These were 004A0F68's unlink branch order and loop form, and 004A6AF8's coordinate placement.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
