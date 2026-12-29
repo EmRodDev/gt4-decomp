@@ -853,6 +853,11 @@ D558 (work/r653/marathon61.tsv): marathon 60/61 lows are not adoptable. 0045DBB8
 recomputing it; retail stores m * d and reloads it. Its legitimate pieces (tail store order, a multi-use pr[1]
 local) give 138-139. 004A30B0 86-94 and 004AB930 15 change the return type and move stores.
 
+D559 (work/r654/permuter-pass4.tsv): permuter pass 4 found nothing adoptable. 00336068 reaches 1/98 only by
+comparing count against an uninitialised variable (UB). That confirms retail compares against a register the
+compiler cannot prove is 1. 0049FF38 8 reuses status for the constant 4. 00216988 cannot be fed to the permuter
+(class constructor).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
