@@ -755,6 +755,13 @@ D543 (work/r638/recon.tsv, scratch-rewrites11.tsv):
 - Fresh rewrites of 0010D080, 003EC2B8, 005B94A0, 00336068, 0049FF38, 00216988, 00579E00 and 004A5418 found no
   gain. 003EC2B8 is certified as one register-allocation decision.
 
+D544 (work/r639/blocked-audit.tsv, scratch-rewrites12.tsv):
+- The 146 residuals were re-audited under the synced tools/config (asm_policy hardware helpers, the new asm_vu0 and
+  asm_hardware entries). Asm counts are unchanged, and no residual is newly on an approved list. Status is unchanged:
+  34 admissible, 112 blocked.
+- Rewrites of 001024A8, 0045D0E0, 004AB930, 00579F38 and 004A0F68 found no gain. 004AB930 is certified as
+  8 register and scheduler decisions.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
