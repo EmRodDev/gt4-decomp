@@ -809,6 +809,12 @@ plus bound/forsweep/declmove/purestmt/sr. 0045DBB8, 004A8CB8, 003B8530 and 004A3
 Every improving variant moves a store across a possibly aliasing load, splits i++/rel++ (D540 rejected), or
 reorders a call. No change.
 
+D551 (work/r646/cert-deep2.tsv, marathon57.tsv): fresh drafts aimed at the certified decisions found no natural form.
+0010D080's retail shape (sp-relative field stores, copy source through $a2) needs mixed access. 003EC2B8's priority
+tie needs a fourth ret reference (return-by-value is identical). 0045D0E0's velocity forms and 00216988's argument
+forms changed nothing or made it worse. Marathon 57 lows were all semantic, UB, type or temp forms: 0049FF38 9
+reads cfc2 after ctc2, and 003E8790 8 moves VU_MADDAZ after the result read.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
