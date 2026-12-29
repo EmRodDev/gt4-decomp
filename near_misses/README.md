@@ -910,6 +910,10 @@ D572 (work/r667/0057de48-draft6.tsv): no further gain on 0057DE48 (stays 156/55)
 while (i++ < plen) gives retail's loop shape, but gcc still copies i before the call instead of after it. The other
 blockers stay compiler-bound: the register order, the movz select and the %F constant shifts.
 
+D573 (work/r668/marathon66.tsv): climb marathon 66 (3 seeds, 8 rows); every low breaks a rule. 004AB930 15 moves a
+store across an MMIO store, 004A8CB8 143 reorders the DMA packets, 00579F38 31-48 reads the wrong byte, and 0058B8E8
+90 changes a signature. 004A30B0 85 adds memory ops, and 004A6788 108 and 004A6AF8 55 move memory ops.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
