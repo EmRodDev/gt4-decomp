@@ -922,6 +922,10 @@ D575 (work/r670/marathon67.tsv): climb marathon 67 found nothing usable. 0045DBB
 but changes the return type and swaps two stores, and the other lows repeat D573's rejected kinds. 004DEDC8's scored
 search cannot finish its first evaluation within 400 s.
 
+D576 (work/r671/scratch-rewrites19.tsv, marathon68.tsv): alternative representations of each low row's gap gave no
+gain (register pointers or macros, loop and compare forms, member access). 003EC2B8 reaches 4 only under the
+excluded nosched1 profile. Climb marathon 68's lows (0049FF38 9, 003E8790 9/10) change semantics.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
