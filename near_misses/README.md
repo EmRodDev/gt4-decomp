@@ -987,6 +987,11 @@ register allocation (57-271); an if/else form scores the same 10. 004A30B0's sym
 ends with the dirty store in the jr delay slot. D574's boundary note was wrong: the draft is 93 instructions long.
 Climb marathon 79 adopted nothing.
 
+D593 (work/r688/order-search.tsv): an exhaustive declaration-placement and pure-statement order search found nothing
+below base on 0010D080, 00336068, 003EC2B8, 0049FF38, 004AAAF0, 005B94A0, 004A5418 or 004A6788. It tried every
+dependency-respecting order of each straight-line run with memory order held fixed, every legal declaration slot,
+declaration/initializer splits and their combination, about 11,000 variants in all. These rows' gaps are not ordering.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
