@@ -1009,6 +1009,10 @@ D597 (work/r692/addrsweep2.tsv): a second address/field spelling sweep found not
 field versus offset cast, index versus pointer arithmetic, struct pointer versus register macros or a reference, and
 packet-base indexing: 20 variants on 7 rows, all equal or worse. 004A5418 has no site to respell.
 
+D598 (work/r693/marathon82.tsv): climb marathon 82 adopted nothing. 0049FF38 9 is the known uninitialized read.
+004A6788 103 needs a single-use alias and a loop update of iu0 that changes the interpolation; its clean parts alone
+stay at 109.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
