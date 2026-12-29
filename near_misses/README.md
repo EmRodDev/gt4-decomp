@@ -1040,6 +1040,9 @@ D604 (work/r699/marathon88.tsv): climb marathon 88 adopted nothing. 004AB930 rea
 GS_BUSDIR stores, and 15 by moving self->tag above the tag loads. Both are against retail memory order. The other lows
 repeat rejected classes.
 
+D605 (work/r700/marathon89.tsv): climb marathon 89 adopted nothing. The only lows were 0049FF38 9 (uninitialized
+read) and 003E8790 10 (the VU_MADDAZ accumulator reorder).
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
