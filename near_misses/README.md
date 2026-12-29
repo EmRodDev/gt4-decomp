@@ -958,6 +958,10 @@ exactly equal on all 8 rows. Pointer const does not change code generation here.
 D586 (work/r681/marathon74.tsv): climb marathon 74 adopted nothing. 004A6AF8 55 moves a store, 0058B8E8 89-98 drops a
 memory op or breaks the semantics, and 004A8CB8 143/144 moves a store or changes a signature.
 
+D587 (work/r682/marathon75.tsv): climb marathon 75 adopted nothing. 004AB930 drops to 15 only by moving the tag loads
+past the self->tag store, against retail's order. The draft already has retail's memory order, so its remaining 29 are
+register allocation.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
