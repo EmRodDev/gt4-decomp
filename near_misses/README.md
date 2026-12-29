@@ -1073,6 +1073,10 @@ adopted. On 00579E00, writing bits()/real() as union locals scores 43, but ours 
 reloads it, where retail uses mtc1. Every 0045DBB8 low needs the ruled-out D61 placement. The D610 004A30B0 94 form was
 accepted.
 
+D612 (work/r707/bcgen.tsv): a sweep of exact break/continue/loop forms on seven rows found nothing below base. Rewriting
+003E8790's goto loops as while/for scores 54-244, and 0058B8E8's goto loop as do/for/while(1) scores 112-120. Retail's
+goto block layout is needed there.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
