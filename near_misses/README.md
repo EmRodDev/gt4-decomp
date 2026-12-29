@@ -967,6 +967,10 @@ register allocation.
 D588 (work/r683/marathon76.tsv): climb marathon 76 adopted nothing. 00579E00 reaches 26 only with a loop that never
 ends, as 00579F38 did. 004DEDC8 run alone at 450 s per arm finds no step.
 
+D589 (work/r684/cleanroom-rewrites.tsv): from-scratch rewrites of seven drafts all scored worse than the current
+texts: 004A30B0 95, 0058B8E8 116, 0045DBB8 235, 00579F38 65, 004A6788 206, 004A5418 154 and 003B8530 179. 0045D0E0
+(10 of 283) was analysed but not redrafted.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
