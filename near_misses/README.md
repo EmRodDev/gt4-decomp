@@ -777,6 +777,12 @@ D546 (work/r641/0057de48-draft.tsv):
   0x10 and put() at 0x18. What remains is register allocation (retail keeps ap in $fp and spills prefix, expch,
   plen and rpad), the order of the %F exponent-bias shifts, the prefix loop's compare, and delay-slot branch choices.
 
+D547 (work/r642/0057de48-draft2.tsv): 0057DE48 aligned diff 528 -> 260 (register-blind 216 -> 91, oracle 75 -> 15
+unaligned), work/r642/clean_0057DE48_partial.cpp. The format loop no longer reads past the terminator (ruling). With
+one prec reference fewer, ap gets $fp. Retail reuses the integer n and i for the float shift, zeros, exponent, buffer
+index and pad, so the draft does too. Every register now matches retail except that n and i are swapped. Still open:
+the %F bias constants, the prefix loop's compare, and delay slots.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
