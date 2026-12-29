@@ -914,6 +914,10 @@ D573 (work/r668/marathon66.tsv): climb marathon 66 (3 seeds, 8 rows); every low 
 store across an MMIO store, 004A8CB8 143 reorders the DMA packets, 00579F38 31-48 reads the wrong byte, and 0058B8E8
 90 changes a signature. 004A30B0 85 adds memory ops, and 004A6788 108 and 004A6AF8 55 move memory ops.
 
+D574 (work/r669/scratch-rewrites18.tsv): retail-order-first rewrites scored equal or worse on seven rows. Reordering
+004A6AF8's coordinates changes nothing (the scheduler decides). A sibling-style 004A5418 orders memory closer to
+retail but runs longer. The retail 004A30B0 symbol ends before its final dirty store. 004DEDC8 was not re-run.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
