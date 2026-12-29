@@ -1067,6 +1067,12 @@ work draft goes from 95 to 94 by declaring u32 *dma = (u32 *)c->cur before if (q
 slot of the non-likely beqz, so the load runs on both paths, and the single-load form from D446 is kept. The six aligned-diff
 lows on 0057DE48 all hoist int digit = 0 out of the digit loop and were rejected. 004DEDC8 has no compilable context site.
 
+D611 (work/r706/helper-combined.tsv): the helper families (repeated-run helpers at every occurrence, small helpers
+inlined back at every use) were combined with the four generator families, 10,099 candidates on six rows. Nothing was
+adopted. On 00579E00, writing bits()/real() as union locals scores 43, but ours stores the divisor to the stack and
+reloads it, where retail uses mtc1. Every 0045DBB8 low needs the ruled-out D61 placement. The D610 004A30B0 94 form was
+accepted.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
