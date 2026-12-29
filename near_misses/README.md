@@ -783,6 +783,13 @@ one prec reference fewer, ap gets $fp. Retail reuses the integer n and i for the
 index and pad, so the draft does too. Every register now matches retail except that n and i are swapped. Still open:
 the %F bias constants, the prefix loop's compare, and delay slots.
 
+D548 (work/r643/0057de48-draft3.tsv): 0057DE48 aligned diff 260 -> 162 (register-blind 91 -> 62, oracle 15 -> 12
+unaligned), work/r643/clean_0057DE48_partial.cpp. Retail computes the zeros count as prec + 2 (or e + prec + 2) and
+subtracts len in a shared tail. Writing it as n = prec + 2; n -= len puts n above i in priority, so n and i now get
+retail's registers. Every source form of the %F bias is folded to one 64-bit constant: compiler-blocked without a
+constant temp. Still open: the prefix loop's index copy and delay-slot/caller-save placement. Marathon 56
+(r643/marathon56.tsv) found nothing clean.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
