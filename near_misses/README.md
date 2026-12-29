@@ -962,6 +962,9 @@ D587 (work/r682/marathon75.tsv): climb marathon 75 adopted nothing. 004AB930 dro
 past the self->tag store, against retail's order. The draft already has retail's memory order, so its remaining 29 are
 register allocation.
 
+D588 (work/r683/marathon76.tsv): climb marathon 76 adopted nothing. 00579E00 reaches 26 only with a loop that never
+ends, as 00579F38 did. 004DEDC8 run alone at 450 s per arm finds no step.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
