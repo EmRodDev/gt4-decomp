@@ -840,6 +840,10 @@ D555 (work/r650/marathon60.tsv): marathon 60 found nothing adoptable on 8 rows. 
 31/47, 004A30B0 85, 003E8790 10) repeat the known rejected classes: moved MMIO, packet or VU0 stores, the src++
 early read, constant temps, or return-type changes.
 
+D556 (work/r651/stacking-sweeps7.tsv): stacking sweeps pass 7 gave 0 improving candidates on 00336068, 004A0F68,
+004A6788 (extra sweeps only) and 004A5418. 004A6AF8, 004DEDC8, 0045DBB8 and 004A30B0 were skipped as byte-identical
+to texts swept in D541/D550.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
