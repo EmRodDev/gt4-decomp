@@ -762,6 +762,13 @@ D544 (work/r639/blocked-audit.tsv, scratch-rewrites12.tsv):
 - Rewrites of 001024A8, 0045D0E0, 004AB930, 00579F38 and 004A0F68 found no gain. 004AB930 is certified as
   8 register and scheduler decisions.
 
+D545 (work/r640/scratch-rewrites13.tsv):
+- 004A6AF8 60 -> 59 (clean, work/r640/clean_004A6AF8_59.cpp). The draft now writes the packet entries through a
+  cursor.
+- 0057DE48 is reclassified as C-expressible. Its lq/sq pairs are compiler caller-save spills around calls, and
+  break 0,7 is the divide-by-zero trap after div. It needs no asm statement; there is no draft yet.
+- 004A6788, 004A30B0 and 004A8CB8 found no gain.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
