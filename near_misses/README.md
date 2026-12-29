@@ -1036,6 +1036,10 @@ D603 (work/r698/marathon87.tsv): climb marathon 87 adopted nothing. The lows rep
 *(&...) spelling, store reorders, signature changes, constant temps and the 004A8CB8 loop-invariant move. All six
 orders of 004A8CB8's three reciprocals score 153.
 
+D604 (work/r699/marathon88.tsv): climb marathon 88 adopted nothing. 004AB930 reaches 17 by swapping the VIF1_STAT and
+GS_BUSDIR stores, and 15 by moving self->tag above the tag loads. Both are against retail memory order. The other lows
+repeat rejected classes.
+
 D455 (blocked-residual audit, work/r550/blocked-audit.tsv): all 210 unmatched functions in progress/report.json
 were re-checked against tools/asm_policy.py (MAX_ASM=2, config/asm_vu0.txt, owner ruling 1). Blockers: codegen
 near miss with admissible clean C 69 (one of them, 0057DE48, needs more than two asm statements), hand-written
